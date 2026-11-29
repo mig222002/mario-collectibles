@@ -1234,7 +1234,7 @@ html.ios #uniDock.is-ap .ud-volrow{display:none}
 .mir-stat{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:8px 0 14px}
 .mir-steps{margin:16px 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--text)}.mir-steps b{color:var(--gold-hi)}
 .mir-fail{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(224,82,79,.45);background:rgba(224,82,79,.08);font-size:13px}
-.mir-fail summary{cursor:pointer;font-weight:600}.mir-fail ul{margin:8px 0 0 18px;max-height:200px;overflow:auto}.mir-fail a{color:var(--gold-hi)}
+.mir-fail summary{cursor:pointer;font-weight:600}.mir-ok{font-size:13px;color:var(--muted);margin-top:10px}.mir-ok b{color:#7ee2a0}.mir-chk{font-size:13px;color:var(--muted);margin-top:10px}.mir-fail ul{margin:8px 0 0 18px;max-height:200px;overflow:auto}.mir-fail a{color:var(--gold-hi)}
 /* ===== NAVEGACIÓN FICHA ===== */
 .overlay{flex-direction:column;gap:14px}
 .overlay.has-nav .modal{max-height:calc(100vh - 110px)}
@@ -1524,7 +1524,7 @@ body.public .foot .priv-only{display:none}
 <section class="view" id="view-personajes">
   <div class="wrap sec-pad">
     <div class="ch-head"><div><div class="eyebrow" style="margin:0">Personajes</div><h2 class="sec-title" style="margin-top:6px">El salón de la fama</h2>
-      <p>Los personajes con más piezas en la bóveda (con al menos 3 figuras). Toca uno para entrar en su colección… con su banda sonora.</p></div></div>
+      <p>Los personajes con más piezas en la bóveda (con al menos 5 figuras). Toca uno para entrar en su colección… con su banda sonora.</p></div></div>
     <div id="charsBox"></div>
   </div>
 </section>
@@ -1789,7 +1789,7 @@ const SPOTIFY_REDIRECT = "https://mig222002.github.io/mario-collectibles/";
    am: canción en Apple Music (muestra de 30 s en móvil/visitantes) · sp: canción en Spotify (completa en tu ordenador).
    cover: referencia(s) de la pieza para su foto. Sale en el ranking si tiene CHAR_MIN piezas o más. */
 const CHAR_MIN = 5;
-const CHAR_FIG = 3;   /* mínimo de figuras para entrar en el ranking (no basta con salir en cómics) */
+const CHAR_FIG = 5;   /* mínimo de figuras para entrar en el ranking (no basta con salir en cómics) */
 const CHARACTERS = [
   { id:"daredevil",   name:"Daredevil",        rx:/daredevil|matt murdock/,                 c:"205,30,40",  hi:"255,125,115", deep:"#6e0d14", font:"Bebas Neue", fw:400, mood:"dark",   am:"1443156309", sp:"4il2U822ztOyzLFcIpDCTe", cover:"" },
   { id:"batman",      name:"Batman",           rx:/batman|bruce wayne|batmobile|batcycle/,  c:"250,204,21", hi:"255,232,140", deep:"#5c4a00", font:"Oswald", fw:700, mood:"dark",       am:"1612897598", sp:"0hs3unYvc0bFG2NgheFdkO", cover:"" },
@@ -2066,14 +2066,29 @@ fetch("imagenes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{i
 /* si una copia no carga, vuelve al enlace original */
 document.addEventListener("error",e=>{const i=e.target;if(!i||i.tagName!=="IMG"||i.dataset.mfb)return;const o=MIR.orig.get(i.src);if(!o)return;
   i.dataset.mfb="1";e.stopImmediatePropagation();i.src=o},true);
-/* estado de la copia (solo propietario, en Stats) */
+/* estado de la copia (solo propietario, en Stats).
+   Los enlaces que la copia no pudo guardar se comprueban en tu navegador: si la imagen se ve, solo es que esa web
+   no deja descargar desde los servidores de GitHub (Whakoom, Fandom…) y sigue mostrándose con su enlace. */
+const MIRCHK={key:"",res:null,run:false};
+function mirCheck(){const key=MIR.made+"|"+MIR.fails.length;if(MIRCHK.run||MIRCHK.key===key)return;
+  try{const c=JSON.parse(localStorage.getItem("mc-mirchk")||"null");if(c&&c.key===key){MIRCHK.key=key;MIRCHK.res=c.res;return}}catch(_){}
+  MIRCHK.run=true;const L=MIR.fails.slice(),res={};let k=0,done=0;
+  const test=u=>new Promise(r=>{const i=new Image();const t=setTimeout(()=>{i.src="";r(false)},15000);i.onload=()=>{clearTimeout(t);r(i.naturalWidth>1)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});
+  const w=async()=>{while(k<L.length){const f=L[k++];res[f.url]=await test(f.url);done++;if(done%25===0)renderMirState()}};
+  Promise.all(Array.from({length:8},w)).then(()=>{MIRCHK.run=false;MIRCHK.key=key;MIRCHK.res=res;try{localStorage.setItem("mc-mirchk",JSON.stringify({key,res}))}catch(_){}renderMirState()})}
 function renderMirState(){const box=document.getElementById("mirState");if(!box)return;
   const withImg=DATA.filter(d=>d._img0||d.imagen),have=withImg.filter(d=>MIR.orig.has(d.imagen)).length;
-  if(!MIR.map){box.innerHTML=`<b>Copia de seguridad de imágenes</b><p>Aún no hay copia en el repositorio. Cuando subas la tarea automática, cada lunes guardará una copia ligera de todas las fotos (también puedes lanzarla a mano desde la pestaña <i>Actions</i> de GitHub).</p>`;return}
-  const pend=withImg.length-have;
-  box.innerHTML=`<b>Copia de seguridad de imágenes</b><p><em>${have}</em> de ${withImg.length} fotos guardadas en tu GitHub${MIR.made?` · última copia: ${esc(MIR.made)}`:""}${pend?` · ${pend} pendientes (se copian el próximo lunes)`:" · todo al día ✓"}.</p>`+
-    (MIR.fails.length?`<details class="mir-fail"><summary>${MIR.fails.length} ${MIR.fails.length>1?"enlaces rotos o bloqueados: cámbialos":"enlace roto o bloqueado: cámbialo"} en el Sheet</summary><ul>${MIR.fails.map(f=>`<li>${esc(f.nombre||"")} · <a href="${esc(f.url)}" target="_blank" rel="noopener">enlace</a>${f.error?` <small>(${esc(f.error)})</small>`:""}</li>`).join("")}</ul></details>`:"")}
-
+  if(!MIR.map){box.innerHTML=`<b>Copia de seguridad de imágenes</b><p>Aún no hay copia en el repositorio. La tarea automática de GitHub la hace cada lunes (también puedes lanzarla a mano desde la pestaña <i>Actions</i>).</p>`;return}
+  const cur=new Set(withImg.map(d=>d._img0||d.imagen)),F=MIR.fails.filter(f=>cur.has(f.url));
+  if(OWNER&&F.length)mirCheck();
+  const R=MIRCHK.res,broken=R?F.filter(f=>R[f.url]===false):[],shown=R?F.filter(f=>R[f.url]):[];
+  const hosts={};shown.forEach(f=>{let h="";try{h=new URL(f.url).hostname.replace(/^(www|i\d|static)\./,"")}catch(_){}hosts[h]=(hosts[h]||0)+1});
+  const hs=Object.entries(hosts).sort((a,b)=>b[1]-a[1]).map(([h,n])=>`${esc(h)} (${n})`).join(", ");
+  const pend=withImg.length-have-F.length;
+  box.innerHTML=`<b>Copia de seguridad de imágenes</b><p><em>${have}</em> de ${withImg.length} fotos guardadas en tu GitHub${MIR.made?` · última copia: ${esc(MIR.made)}`:""}${pend>0?` · ${pend} nuevas pendientes (se copian el lunes)`:""}.</p>`+
+    (!F.length?"":!R?`<p class="mir-chk">Comprobando las ${F.length} fotos que no se pudieron copiar…</p>`:
+      (shown.length?`<p class="mir-ok">✓ <b>${shown.length}</b> fotos se siguen viendo bien con su enlace original; esas webs no dejan descargar desde GitHub, así que no tienen copia: ${hs}.</p>`:"")+
+      (broken.length?`<details class="mir-fail" open><summary>${broken.length} ${broken.length>1?"enlaces rotos de verdad: cámbialos":"enlace roto de verdad: cámbialo"} en el Sheet</summary><ul>${broken.map(f=>`<li>${esc(f.nombre||"")} · <a href="${esc(f.url)}" target="_blank" rel="noopener">enlace</a> <small>(${esc(f.error||"")})</small></li>`).join("")}</ul></details>`:`<p class="mir-ok">✓ Ningún enlace roto.</p>`))}
 function markSigned(list){applyMirror(list);list.forEach(d=>{
   const src=[d.nombre,d.descripcion].join(" ");const m=src.match(SIGN_RE);
   d.fotos=String(d.fotoFirma||"").split(/\s*[|\n]\s*|\s+(?=https?:|firmas\/)/).map(s=>s.trim()).filter(Boolean);
