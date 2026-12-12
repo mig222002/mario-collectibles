@@ -101,6 +101,7 @@ body[data-cat="Figuras y Réplicas"] #ambient::before{opacity:.55;background:
 .emblem{position:relative;z-index:1;width:60%;filter:drop-shadow(0 4px 18px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(var(--gold-rgb),.3))}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+.wm-text{width:auto!important;font-family:var(--sten);font-size:clamp(40px,9vw,84px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;text-align:center;background:linear-gradient(180deg,var(--gold-lt),var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:min(760px,92vw)}
 .wordmark{width:min(360px,78vw);margin:14px auto 0;filter:drop-shadow(0 6px 26px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(var(--gold-rgb),.18));animation:rise .8s .12s both}
 .hero-tag{margin-top:6px;color:var(--muted);font-size:15px;max-width:54ch;margin-inline:auto;animation:rise .8s .1s both}
 .readouts{display:flex;justify-content:center;gap:clamp(18px,4vw,46px);flex-wrap:wrap;margin-top:clamp(26px,4vw,40px);animation:rise .8s .2s both}
@@ -1228,13 +1229,35 @@ html.ios #uniDock.is-ap .ud-volrow{display:none}
 
 /* copia de imágenes */
 .mir-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:16px 18px;border-radius:18px;border:1px dashed var(--gold-deep);background:rgba(var(--gold-rgb),.05)}
-.mir-cta{display:block}.mir-cta em{font-style:normal;color:var(--gold-hi);font-weight:700}.mir-cta b{font-family:var(--disp);font-size:16px}.mir-cta p{font-size:13px;color:var(--muted);margin-top:4px;max-width:620px}
+.mir-cta{display:block}.inv-cta{display:flex!important;margin-bottom:12px}.mir-cta em{font-style:normal;color:var(--gold-hi);font-weight:700}.mir-cta b{font-family:var(--disp);font-size:16px}.mir-cta p{font-size:13px;color:var(--muted);margin-top:4px;max-width:620px}
 .mir-info{font-size:14px;margin-bottom:8px}.mir-info b{color:var(--gold-hi)}
 .mir-prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.mir-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi));transition:width .3s}
 .mir-stat{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:8px 0 14px}
 .mir-steps{margin:16px 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--text)}.mir-steps b{color:var(--gold-hi)}
 .mir-fail{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(224,82,79,.45);background:rgba(224,82,79,.08);font-size:13px}
 .mir-fail summary{cursor:pointer;font-weight:600}.mir-ok{font-size:13px;color:var(--muted);margin-top:10px}.mir-ok b{color:#7ee2a0}.mir-chk{font-size:13px;color:var(--muted);margin-top:10px}.mir-fail ul{margin:8px 0 0 18px;max-height:200px;overflow:auto}.mir-fail a{color:var(--gold-hi)}
+/* plantilla: secciones que se ocultan si no hay canal / acceso de dueño */
+body.no-yt [data-view="videos"],body.no-yt .yt-only{display:none!important}
+body.no-yt-link #navSub,body.no-yt-link #chSub{display:none!important}
+body.no-owner #reLogin,body.no-owner #loginBtn{display:none!important}
+body.no-about .about-only,body.no-about #chAboutMe{display:none!important}
+body.no-yt-link .canal{display:none!important}
+.nav-links a{white-space:nowrap}
+/* piezas relacionadas (ficha) */
+.m-rel{margin-top:22px;display:flex;flex-direction:column;gap:16px}
+.m-rel h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:400}
+.m-rel h4 b{color:var(--gold-hi);font-weight:400}
+.mr-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.mr-it{flex:none;width:74px;scroll-snap-align:start;padding:0;border:0;background:none;color:var(--text);cursor:pointer;text-align:left}
+.mr-it span{display:block;width:74px;height:98px;border-radius:9px;overflow:hidden;background:#17171c;border:1px solid var(--line);transition:transform .18s,border-color .18s}
+.mr-it img{width:100%;height:100%;object-fit:cover}
+.mr-it:hover span{transform:translateY(-3px);border-color:var(--gold)}
+.mr-it small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;line-height:1.25;color:var(--muted);margin-top:5px}
+/* idioma */
+.nav-lang{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em}
+.foot-lang{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold-hi);background:transparent;border:1px solid var(--gold-deep);border-radius:999px;padding:5px 12px;cursor:pointer}
+.foot-lang:hover{background:var(--gold);color:#1a1400}
+@media(max-width:640px){.nav-lang{display:none}}
 /* ===== NAVEGACIÓN FICHA ===== */
 .overlay{flex-direction:column;gap:14px}
 .overlay.has-nav .modal{max-height:calc(100vh - 110px)}
@@ -1430,7 +1453,7 @@ body.public .foot .priv-only{display:none}
     <div class="next-grid" id="nextGrid"></div>
   </div>
 
-  <div class="wrap home-block">
+  <div class="wrap home-block yt-only">
     <div class="eyebrow">Vídeos destacados</div>
     <div id="chVideos"></div>
   </div>
@@ -1511,6 +1534,7 @@ body.public .foot .priv-only{display:none}
     <div class="stat-grid" id="statGrid"></div>
     <div class="block-head" style="margin-top:44px"><div><div class="eyebrow" style="margin:0">Logros</div><p class="stat-note" id="achNote"></p></div></div>
     <div class="ach-grid" id="achGrid"></div>
+    <div class="mir-cta owner-only inv-cta"><div><b>Inventario para el seguro</b><p>Un documento con todas tus piezas, sus fotos, precios de compra y el valor total, listo para guardar como PDF o imprimir. Si algún día pasa algo en casa, es lo que te pedirá el seguro.</p></div><button type="button" class="x-btn main" id="invOpen">Crear inventario</button></div>
     <div class="mir-cta owner-only" id="mirState"></div>
     <div class="block-head" style="margin-top:44px">
       <div><div class="eyebrow" style="margin:0">Series</div><p class="stat-note">Detectadas por la numeración del nombre (#N o N/M) y contrastadas con los datos reales de cada edición española (números totales, si está cerrada o en publicación). Datos a fecha de <span id="seriesAsof"></span>.</p></div>
@@ -1556,7 +1580,7 @@ body.public .foot .priv-only{display:none}
       </div>
       <p class="about" id="chAbout"></p>
     </div>
-    <div class="eyebrow" style="margin-top:38px">Sobre mí</div>
+    <div class="eyebrow about-only" style="margin-top:38px">Sobre mí</div>
     <div class="about about-me" id="chAboutMe" style="max-width:72ch"></div>
     <div class="eyebrow ask-only" style="margin-top:38px">Escríbeme</div>
     <div class="ask-cta ask-only">
@@ -1581,6 +1605,7 @@ body.public .foot .priv-only{display:none}
     <div class="f2-bottom"><button class="foot-snd snd" id="footSound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sw-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sw-off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonidos</span></button><span class="sync">Sincronización: <b id="syncMode">datos embebidos</b><em id="syncTime"></em></span>
       <button class="login-btn" id="loginBtn" title="Acceso del mantenedor"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.3 12 2.3 6.6 2.3 2.3 6.6 2.3 12S6.6 21.7 12 21.7c5.6 0 9.3-3.9 9.3-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>Acceso</button>
       <button class="owner-tag" id="ownerTag" title="Cerrar sesión de mantenedor">🔑 Mantenedor · salir</button>
+      <button class="foot-lang" id="footLang" data-noi18n></button>
       <span class="f2-soc" id="footSoc"></span></div>
   </div>
 </footer>
@@ -1684,6 +1709,142 @@ body.public .foot .priv-only{display:none}
 </div>
 
 <script>
+/* ====== CONFIG DEL SITIO ======
+   Todo lo que hace que esta web sea «de Mario» está en este bloque y en los de debajo (canal, datos, universos…).
+   Para que otra persona tenga su propia copia, basta con cambiar estos valores (ver PLANTILLA.md). */
+const SITE = {
+  name: "Mario Collectibles",                                   // nombre de la colección (cabecera, pie, imágenes que se comparten)
+  owner: "Mario",                                               // nombre del dueño (saludo al entrar)
+  url: "https://mig222002.github.io/mario-collectibles/",       // dirección pública de la web (con / al final)
+  contact: "https://www.instagram.com/mariocollectibles/",      // enlace para que te escriban (sección «Lo que busco»)
+  analytics: ""                                                 // código de GoatCounter (p. ej. "mariocollectibles"); vacío = sin estadísticas
+};
+
+/* ===================== IDIOMA (español / inglés) =====================
+   La web se escribe en español. En inglés, este módulo traduce los textos de la interfaz en cuanto aparecen
+   (los nombres de las piezas, series y notas se quedan tal cual, como en el Sheet).
+   Para añadir una traducción: I18N["Texto en español"]="English text". Si lleva números, usa {n}. */
+const I18N={
+"Home":"Home","Inicio":"Home","Colección":"Collection","Personajes":"Characters","Firmas":"Signatures","Stats":"Stats","Vídeos":"Videos","El Canal":"The Channel","Canal":"Channel",
+"Suscríbete":"Subscribe","Instalar app":"Install app","Sonidos":"Sounds","Activar sonidos":"Turn on sounds","Sonidos activados":"Sounds on","Sonidos desactivados":"Sounds off",
+"Cambiar tema":"Change theme","Cambiar tema (Oro / Stark)":"Change theme (Gold / Stark)","Modo vitrina":"Showcase mode","Pieza al azar":"Random piece","Secciones":"Sections","Tema":"Theme",
+"El refugio del canal y de la colección: figuras, réplicas, cómics y manga, todos los vídeos, y las últimas piezas que entran en la bóveda.":"The home of the channel and the collection: figures, replicas, comics and manga, every video, and the latest pieces entering the vault.",
+"Valor total":"Total value","Piezas":"Pieces","Figuras":"Figures","Cómics":"Comics","Mangas":"Manga","Firmados":"Signed","Valor":"Value",
+"Figuras y Réplicas":"Figures & Replicas","Figuras / Réplicas":"Figures / Replicas","Figuras y réplicas":"Figures & replicas","Cómics y mangas":"Comics & manga",
+"Explorar la colección":"Explore the collection","Explora por universo":"Explore by universe","Pieza del día":"Piece of the day","Ver ficha":"View details","Ver en la colección":"See in the collection",
+"Vídeos destacados":"Featured videos","Novedades en la bóveda":"New in the vault","Anteriores":"Previous","Siguientes":"Next","Anterior":"Previous","Siguiente":"Next",
+"Próximos números":"Upcoming issues","Lo que sale en las series que sigo. Toca una para ver la estantería.":"What's coming out in the series I follow. Tap one to see the shelf.",
+"¡Ya a la venta!":"Out now!","Sale mañana":"Out tomorrow","hoy":"today",
+"Juega con la bóveda":"Play with the vault","Portadas pixeladas":"Pixelated covers","Zoom a la figura":"Figure zoom",
+"Adivina el cómic o manga mientras la portada se va aclarando.":"Guess the comic or manga as the cover comes into focus.",
+"Empezamos muy cerca de un detalle… ¿qué figura es?":"We start really close to a detail… which figure is it?",
+"Minijuego":"Mini-game","Pulsa 1-4 o toca la respuesta":"Press 1-4 or tap the answer","Puntos":"Points","Puntuación":"Score","¡NUEVO RÉCORD!":"NEW RECORD!",
+"Jugar otra vez":"Play again","Compartir resultado":"Share result","Ver resultado":"See result","¡Se acabó el tiempo!":"Time's up!","¡Casi!":"So close!","¡Casi! Era":"So close! It was","Era":"It was","¡Correcto!":"Correct!",
+"¡Eres un auténtico guardián de la bóveda!":"You're a true guardian of the vault!","¡Muy bien! Conoces la colección.":"Well done! You know the collection.","Nada mal… ¡a por la revancha!":"Not bad… go for a rematch!","La bóveda guarda muchos secretos 😅":"The vault keeps many secrets 😅",
+"No se ha podido cargar la imagen, pasamos a la siguiente…":"Couldn't load the image, moving on to the next one…","No hay piezas suficientes para este juego":"Not enough pieces for this game",
+"La Colección":"The Collection","La Colección · Universo":"The Collection · Universe","La Colección · Personaje":"The Collection · Character",
+"Buscar: nombre, autor, personaje, firma, evento… (sin importar tildes)":"Search: name, author, character, signature, event…","Todas las marcas":"All brands","Orden: catálogo":"Sort: catalogue",
+"Nombre A → Z":"Name A → Z","Precio ↑":"Price ↑","Precio ↓":"Price ↓","Todo":"All","Todas":"All","Quitar filtro":"Clear filter","Quitar filtros":"Clear filters","Búsqueda:":"Search:",
+"Vista":"View","Cuadrícula":"Grid","Compacta":"Compact","Lista":"List","Saltar por letra":"Jump to letter","toda la colección":"the whole collection",
+"sin precio":"no price","Imagen no disponible":"Image not available","Sin imagen todavía":"No image yet",
+"Nada por aquí… ni en la bóveda secreta":"Nothing here… not even in the secret vault","Esta vitrina está vacía":"This showcase is empty","Ni con el visor de Stark aparece":"Not even Stark's visor can find it",
+"Esto no está en la colección… todavía":"This isn't in the collection… yet","Búsqueda fallida, el reactor sigue girando":"Search failed, the reactor keeps spinning",
+"No hay piezas con estos filtros.":"No pieces match these filters.","Prueba otra cosa o déjate sorprender.":"Try something else or let yourself be surprised.",
+"Universo":"Universe","Personaje":"Character","← Todos los universos":"← All universes","← Todos los personajes":"← All characters","Ambiente":"Ambience","Ambiente apagado":"Ambience off",
+"Banda sonora":"Soundtrack","Banda sonora oficial":"Official soundtrack","Escuchar en Spotify":"Listen on Spotify","Conectar mi Spotify":"Connect my Spotify","Ver canción":"Show song","Ocultar canción":"Hide song","Sonando · cerrar":"Playing · close",
+"Pieza estrella":"Star piece","Serie más completa:":"Most complete series:","Lo último:":"Latest:","firmadas":"signed","firmada":"signed","firmados":"signed","piezas":"pieces","figuras":"figures","cómics":"comics","mangas":"manga",
+"En pausa":"Paused","Sonando":"Playing","muestra de 30 s":"30 s preview","Pausa":"Pause","Reproducir":"Play","Parar música":"Stop music","Ocultar tarjeta":"Hide card","Ver la canción que suena":"Show the song that's playing","Volumen de la música":"Music volume",
+"El salón de la fama":"Hall of fame","Todavía no hay personajes con suficientes piezas.":"There are no characters with enough pieces yet.",
+"Muro de firmas":"Signature wall","Firmados en mi colección":"Signed pieces in my collection","Vitrina de firmas":"Signature showcase","Por evento":"By event","Por autor":"By artist",
+"Piezas firmadas":"Signed pieces","Autores":"Artists","Eventos":"Events","Con foto propia":"With my own photo","Mapa de firmas":"Signature map","Fotos de firmas":"Signature photos","Quién más me ha firmado":"Who has signed the most for me",
+"Sin lugar indicado":"No place given","Sin ubicar":"Not located","FIRMA AUTÉNTICA":"AUTHENTIC SIGNATURE","Firmado":"Signed","Firmado por":"Signed by","Eventos de firma":"Signing events",
+"Estadísticas":"Statistics","La bóveda en números":"The vault in numbers","Piezas por categoría":"Pieces by category","Franquicias":"Franchises","Marcas de figuras":"Figure brands","Editoriales de manga":"Manga publishers",
+"Autores de cómic":"Comic creators","Líneas de figuras":"Figure lines","Con imagen":"With image","Con portada":"With cover","Sin portada":"No cover","Las más caras":"Most expensive",
+"Logros":"Achievements","Bloqueado":"Locked","Bronce":"Bronze","Plata":"Silver","Oro":"Gold","Leyenda":"Legend","¡Nivel máximo!":"Max level!",
+"Coleccionista":"Collector","Lector voraz":"Avid reader","Escaparate":"Showcase","Otaku":"Otaku","Cazador de firmas":"Signature hunter","Amigo de los artistas":"Friend of the artists","Ruta de convenciones":"Convention trail",
+"Completista":"Completionist","Siempre al día":"Always up to date","Multiverso":"Multiverse","Coleccionista premium":"Premium collector","Fan nº1":"No. 1 fan","Cazador de variantes":"Variant hunter","Creador":"Creator",
+"Piezas en la bóveda":"Pieces in the vault","Tomos de manga":"Manga volumes","Artistas distintos que te han firmado":"Different artists who signed for you","Eventos de firmas":"Signing events",
+"Series cerradas completas":"Finished series completed","Series en curso al día":"Ongoing series up to date","Universos en la colección":"Universes in the collection","Figuras Hot Toys":"Hot Toys figures",
+"Piezas de tu personaje favorito":"Pieces of your favourite character","Portadas variantes":"Variant covers","Vídeos en el canal":"Videos on the channel",
+"Series":"Series","Completas":"Complete","Con huecos":"With gaps","En curso":"Ongoing","● En curso":"● Ongoing","Cerrada":"Finished","Cerradas":"Finished","Sin datos":"No data","Sin datos de la serie":"No series data",
+"✓ Completa":"✓ Complete","✓ Al día":"✓ Up to date","Completa":"Complete","Al día":"Up to date","La tienes entera":"You have it all","Faltan:":"Missing:","Me faltan:":"I'm missing:","Me falta:":"I'm missing:",
+"Estantería":"Shelf","Lista de la compra":"Shopping list","Copiar":"Copy","Compartir":"Share","Limpiar":"Clear","Quitar todas las marcas":"Remove all marks","Cerrar":"Close",
+"Toca un número cuando lo compres para tacharlo (se guarda en este dispositivo). Solo tú ves esta lista.":"Tap a number when you buy it to cross it off (saved on this device). Only you see this list.",
+"Lista copiada ✓":"List copied ✓","Marcas borradas":"Marks cleared","¡No te falta nada en este filtro! 🎉":"Nothing missing in this filter! 🎉",
+"Copia de seguridad de imágenes":"Image backup","Inventario para el seguro":"Insurance inventory","Crear inventario":"Create inventory",
+"Un documento con todas tus piezas, sus fotos, precios de compra y el valor total, listo para guardar como PDF o imprimir. Si algún día pasa algo en casa, es lo que te pedirá el seguro.":"A document with all your pieces, their photos, purchase prices and total value, ready to save as PDF or print. If anything ever happens at home, it's what your insurer will ask for.",
+"Detectadas por la numeración del nombre (#N o N/M) y contrastadas con los datos reales de cada edición española (números totales, si está cerrada o en publicación). Datos a fecha de":"Detected from the numbering in the name (#N or N/M) and checked against the real data of each Spanish edition (total issues, finished or ongoing). Data as of",
+"El Canal":"The Channel","Sobre mí":"About me","Redes":"Social","Lo que busco":"What I'm looking for","Escríbeme":"Write to me","Escríbeme por Instagram":"Message me on Instagram",
+"Números que me faltan para completar mis series. ¿Tienes alguno o sabes dónde encontrarlo? ¡Avísame!":"Issues I'm missing to complete my series. Do you have one or know where to find it? Let me know!",
+"Ahora mismo no me falta nada 🙌":"I'm not missing anything right now 🙌","Serie en curso":"Ongoing series","Serie cerrada":"Finished series",
+"¿Una pregunta sobre alguna pieza? ¿Un vídeo que te gustaría ver?":"A question about a piece? A video you'd like to see?",
+"Mándamelo directamente desde aquí. También podéis hacerlo desde la ficha de cualquier pieza.":"Send it to me right here. You can also do it from any piece's page.",
+"Todos los vídeos del canal":"All the channel's videos","Buscar vídeo…":"Search videos…",
+"La bóveda del canal y de la colección":"The vault of the channel and the collection","Sincronización:":"Sync:","datos embebidos":"embedded data","sin conexión con la hoja (datos guardados)":"no connection to the sheet (saved data)",
+"Acceso":"Sign in","Acceso del mantenedor":"Owner sign-in","Cerrar sesión de mantenedor":"Sign out","🔑 Mantenedor · salir":"🔑 Owner · sign out","🔑 Entrar para ver tus precios":"🔑 Sign in to see your prices",
+"La bóveda está desconectada.":"The vault is offline.","Mostrando la última copia guardada.":"Showing the last saved copy.","Reintentar":"Retry","Conexión recuperada ✓":"Connection restored ✓","App instalada ✓":"App installed ✓",
+"Categoría":"Category","Franquicia":"Franchise","Tipo":"Type","Marca":"Brand","Editorial":"Publisher","Formato":"Format","Línea":"Line","Mangaka":"Mangaka","Lugar de firma":"Signing place","Rareza":"Rarity","Precio de coste":"Purchase price",
+"Sinopsis":"Synopsis","Sobre la pieza":"About the piece","Preguntar por esta pieza":"Ask about this piece","Pedir un vídeo":"Request a video","Copiar enlace a esta pieza":"Copy link to this piece",
+"Crear imagen para historia de Instagram":"Create image for an Instagram story","Historia":"Story","Historia para Instagram":"Instagram story","Descargar imagen":"Download image","Creando tu historia…":"Creating your story…","No se pudo crear la imagen":"Couldn't create the image",
+"En el móvil, «Compartir» → Instagram → Historia. Puedes añadir el enlace de la pieza con el sticker de enlace.":"On your phone: «Share» → Instagram → Story. You can add the piece's link with the link sticker.",
+"1080 × 1920 · lista para subir":"1080 × 1920 · ready to post","Portada":"Cover","Mi ejemplar":"My copy","Imagen ampliada":"Enlarged image","Doble toque o rueda para ampliar":"Double-tap or scroll to zoom",
+"De la misma serie":"From the same series","Más de":"More from","Más firmas de":"More signed by","Enlace copiado ✓":"Link copied ✓","Resultado copiado ✓":"Result copied ✓",
+"Pregunta":"Question","Sugerir vídeo":"Suggest a video","Otro":"Other","Tipo de mensaje":"Message type","Mensaje":"Message","Nombre o alias":"Name or nickname","(opcional)":"(optional)","Email":"Email","Enviar":"Send","¡Recibido!":"Received!",
+"Escribe aquí tu pregunta o tu idea…":"Write your question or idea here…","¿Qué me quieres contar?":"What would you like to tell me?","Gracias por escribirme. Lo leo todo, de verdad.":"Thanks for writing. I really do read everything.",
+"Tu email solo lo veo yo y solo lo uso para contestarte. Nada de lo que escribas se publica.":"Only I see your email and I only use it to reply. Nothing you write is published.",
+"Pantalla completa":"Full screen","Pantalla completa (F)":"Full screen (F)","Salir":"Exit","Quitar pieza":"Remove piece","Rarezas":"Rarities",
+"Común":"Common","Rara":"Rare","Épica":"Epic","Legendaria":"Legendary","Mítica":"Mythic"
+};
+Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collection at","Mira esta pieza de mi colección 👉":"Check out this piece from my collection 👉",
+  "Cambiar idioma":"Change language","Copiar enlace":"Copy link","Permite las ventanas emergentes para crear el inventario":"Allow pop-ups to create the inventory",
+  "completa ✓":"complete ✓","al día ✓":"up to date ✓","Comprobando las fotos que no se pudieron copiar…":"Checking the photos that couldn't be copied…","Ningún enlace roto.":"No broken links.","✓ Ningún enlace roto.":"✓ No broken links."});
+/* textos con números ({n} = número) */
+const I18N_T={
+"{n} piezas":"{n} pieces","{n} piezas ·":"{n} pieces ·","{n} firmas":"{n} signatures","{n} de {n} aciertos · récord {n}":"{n} of {n} correct · record {n}","Récord: {n}":"Record: {n}",
+"{n} de {n} medallas desbloqueadas · {n} en nivel Leyenda":"{n} of {n} medals unlocked · {n} at Legend level","Siguiente nivel: {n}":"Next level: {n}",
+"{n} firmas · {n} eventos · {n} ciudad":"{n} signatures · {n} events · {n} city","{n} firmas · {n} eventos · {n} ciudades":"{n} signatures · {n} events · {n} cities","{n} firma":"{n} signature",
+"en {n} días":"in {n} days","en {n} día":"in {n} day","Te faltan {n} anteriores":"You're missing {n} earlier ones","Serie en curso · tengo {n} de {n}":"Ongoing series · I have {n} of {n}","Serie cerrada · tengo {n} de {n}":"Finished series · I have {n} of {n}",
+"Cerrada · {n} números":"Finished · {n} issues","● En curso · último #{n}":"● Ongoing · latest #{n}","+{n} más":"+{n} more","{n} por comprar · {n} series":"{n} to buy · {n} series","{n} por comprar · {n} marcados · {n} series":"{n} to buy · {n} marked · {n} series",
+"Portadas de cómics · {n}/{n}":"Comic covers · {n}/{n}","Los personajes con más piezas en la bóveda (con al menos {n} figuras). Toca uno para entrar en su colección… con su banda sonora.":"The characters with the most pieces in the vault (with at least {n} figures). Tap one to enter their collection… with its soundtrack.",
+"¿Cuánto conoces mi colección? {n} rondas, cuanto antes aciertes, más puntos.":"How well do you know my collection? {n} rounds, the faster you answer, the more points.","{n} / {n}":"{n} / {n}",
+"{n} × {n} · lista para subir":"{n} × {n} · ready to post","Fan nº{n}":"No. {n} fan","racha x{n} 🔥":"streak x{n} 🔥","¡Correcto! +{n}":"Correct! +{n}","Firma {n}":"Signature {n}",
+"{n} de {n} fotos guardadas en tu GitHub":"{n} of {n} photos saved in your GitHub","Ver {n} más · quedan {n}":"Show {n} more · {n} left","faltan {n}":"{n} missing","serie cerrada en el #{n}":"series finished at #{n}","{n} de {n}":"{n} of {n}"
+};
+const I18N_MES={ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec",
+  enero:"January",febrero:"February",marzo:"March",abril:"April",mayo:"May",junio:"June",julio:"July",agosto:"August",septiembre:"September",octubre:"October",noviembre:"November",diciembre:"December"};
+/* reglas para textos que mezclan datos (nombres) con interfaz */
+const I18N_R=[
+  [/^(.+): (\d+) de (\d+)$/,"$1: $2 of $3"],[/^(.+): (\d+) piezas?$/,(m,a,n)=>`${a}: ${n} piece${n==="1"?"":"s"}`],
+  [/^(✍ )?Firmado por (.+)$/,"$1Signed by $2"],[/^Fan nº1 de (.+)$/,"No. 1 fan of $1"],[/^(.+) · todo el universo$/,"$1 · the whole universe"],
+  [/^Sale el (\d+) (\w+)$/,(m,d,mes)=>`Out ${I18N_MES[mes]||mes} ${d}`],[/^Sale en (\w+)$/,(m,mes)=>`Out in ${I18N_MES[mes]||mes}`],
+  [/^No encuentro nada con «(.+)»\.$/,"I can't find anything for «$1»."],[/^Hola (.+) 🔑 Ya ves tus precios$/,"Hi $1 🔑 You can now see your prices"],
+  [/^Banda sonora · $/,"Soundtrack · "],[/^(.+) en YouTube$/,"$1 on YouTube"],[/^Me faltan?: $/,"I'm missing: "],
+  [/^(\d+) de (\d+) · (.+)$/,(m,a,b,r)=>`${a} of ${b} · ${tr(r)||r}`],[/^Tu Spotify · $/,"Your Spotify · "],
+  [/^(.+) es tu personaje con más piezas$/,"$1 is your character with the most pieces"],[/^(.+) — La Bóveda$/,"$1 — The Vault"],
+  [/^(.+) y (\d+) más$/,"$1 and $2 more"],[/^No encuentro nada con «(.+)»\. Prueba otra cosa o déjate sorprender\.$/,"I can't find anything for «$1». Try something else or let yourself be surprised."]
+];
+const LANG=(()=>{try{const s=localStorage.getItem("mc-lang");if(s==="es"||s==="en")return s}catch(_){}
+  return /^(es|ca|gl|eu)\b/i.test(navigator.language||"es")?"es":"en"})();
+const LOCALE=LANG==="en"?"en-GB":"es-ES";
+function tr(s){if(LANG!=="en"||!s)return null;const t=s.trim();if(!t)return null;let r=I18N[t];
+  if(r==null){const nums=[];const k=t.replace(/\d+(?:[.,]\d+)*/g,m=>{nums.push(m);return "{n}"});const tpl=I18N_T[k];if(tpl!=null){let i=0;r=tpl.replace(/\{n\}/g,()=>nums[i++])}}
+  if(r==null){for(const [re,to] of I18N_R){if(re.test(t)){r=t.replace(re,to);break}}}
+  if(r==null&&/:$/.test(t)){const b=tr(t.slice(0,-1));if(b!=null)r=b+":"}
+  if(r==null&&t.includes(" · ")){let any=false;const P=t.split(" · ").map(x=>{const y=tr(x);if(y!=null){any=true;return y}return x});if(any)r=P.join(" · ")}
+  if(r==null)return null;return s.replace(t,r)}
+const t9n=s=>tr(s)||s;
+(function i18nInit(){document.documentElement.lang=LANG;if(LANG!=="en")return;
+  const done=new WeakMap(),ATTR=["placeholder","title","aria-label"];
+  const txt=n=>{if(done.get(n)===n.data)return;const p=n.parentElement;if(!p||p.closest("script,style,textarea,[data-noi18n]"))return;const r=tr(n.data);if(r!=null&&r!==n.data){n.data=r}done.set(n,n.data)};
+  const el=e=>{if(e.closest&&e.closest("[data-noi18n]"))return;ATTR.forEach(a=>{const v=e.getAttribute&&e.getAttribute(a);if(v){const r=tr(v);if(r!=null&&r!==v)e.setAttribute(a,r)}})};
+  const walk=root=>{if(root.nodeType===3){txt(root);return}if(root.nodeType!==1)return;el(root);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3)txt(n);else el(n)}};
+  const start=()=>{walk(document.body);document.title=t9n(document.title);
+    new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")txt(m.target);else if(m.type==="attributes")el(m.target);else m.addedNodes.forEach(walk)}})
+      .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})};
+  if(document.body)start();else document.addEventListener("DOMContentLoaded",start)})();
+function setLang(l){try{localStorage.setItem("mc-lang",l)}catch(_){}location.reload()}
+
 /* ====== CONFIG DEL CANAL — edita esto ====== */
 const CHANNEL = {
   handle: "@mariocollectibles",
@@ -1696,6 +1857,16 @@ const CHANNEL = {
     "Esta web está pensada para que forméis parte del canal y de la colección, y para que os sirva de inspiración: si no sabéis qué cómic leer, qué manga empezar o buscáis una figura de algún personaje, aquí tenéis ideas. Muy pronto también podréis escribirme para preguntarme por cualquier pieza e incluso sugerir vídeos para el canal.",
     "El canal nació en 2022 como una aventura para compartir todo esto. Ahora mismo está en pausa, pero volverá. Y si veo apoyo por aquí, con más razón.",
     "Os invito a pasaros por mis redes, que tenéis justo aquí debajo, y por el canal de YouTube. Suscribiros ayuda un montón y así os enteraréis en cuanto vuelvan los vídeos."
+  ],
+  /* versión en inglés (se muestra cuando la web está en inglés) */
+  aboutEn: "Welcome to Mario Collectibles: unboxings, reviews and tours of the collection — figures, statues, comics and manga as they arrive in the vault. Here you can explore everything that appears in the videos.",
+  aboutMeEn: [
+    "I'm Mario, and geek culture has shaped my life for as long as I can remember. So much so that I ended up studying engineering because I watched Iron Man as a kid: that's the story I always tell, and it's completely true.",
+    "I've been collecting seriously since 2019, although surrounding myself with things I love goes back much further. I grew up with superheroes, Star Wars and the most iconic films of pop culture, and I'm a big fan of movies and TV in general. Not long ago anime hooked me completely: today it's my great obsession and it has changed the direction of the collection.",
+    "Of everything you'll find here, the most important piece for me is without a doubt the Hot Toys Iron Man Mark III. It was my first Hot Toys and it set the path for a collection that has turned into a dream come true. And in comics, every signed issue is a treasure I plan to keep for many years.",
+    "This website is meant for you to be part of the channel and the collection, and to inspire you: if you don't know which comic to read, which manga to start or you're looking for a figure of a character, here are some ideas. Very soon you'll also be able to write to me about any piece and even suggest videos for the channel.",
+    "The channel was born in 2022 as an adventure to share all of this. It's on a break right now, but it will be back. And if I see support here, all the more reason.",
+    "Take a look at my social media, right below, and at the YouTube channel. Subscribing helps a lot, and you'll know as soon as the videos are back."
   ],
   socials: [
     { name: "YouTube", url: "https://www.youtube.com/@mariocollectibles" },
@@ -1783,7 +1954,7 @@ const LOGO_VER = "2";
 const uLogoUrl=u=>u.logo?u.logo+(u.logo.includes("?")?"&":"?")+"v="+LOGO_VER:"";
 /* Tu cuenta de Spotify (solo para ti): app creada en developer.spotify.com. El Client ID es público, no es una contraseña. */
 const SPOTIFY_CLIENT_ID = "1edd75ca39674d6b88ff550c8b8ef675";
-const SPOTIFY_REDIRECT = "https://mig222002.github.io/mario-collectibles/";
+const SPOTIFY_REDIRECT = SITE.url;
 /* ===== PERSONAJES (salón de la fama) =====
    rx: cómo se reconoce (texto en minúsculas y sin tildes, del nombre de la pieza y la columna «personajes»).
    am: canción en Apple Music (muestra de 30 s en móvil/visitantes) · sp: canción en Spotify (completa en tu ordenador).
@@ -1817,6 +1988,9 @@ const CHARACTERS = [
   { id:"punisher",    name:"Punisher",         rx:/punisher|castigador/,                    c:"230,230,236",hi:"255,255,255", deep:"#33333a", font:"Special Elite", fw:400, mood:"dark", am:"1442460437", sp:"", cover:"" },
   { id:"mando",       name:"Mandaloriano",     rx:/mandaloria|din djarin/,                  c:"175,185,198",hi:"232,237,243", deep:"#3d444d", font:"Orbitron", fw:700, mood:"cosmic", fs:.85, am:"1486687344", sp:"6tJFtthY0rI1x06qb8NjK0", cover:"" },
   { id:"joker",       name:"Joker",            rx:/joker/,                                  c:"145,65,205", hi:"125,232,125", deep:"#3a1a5c", font:"Special Elite", fw:400, mood:"eerie", am:"1481598347", sp:"", cover:"" },
+  { id:"hancock",     name:"Boa Hancock",      rx:/hancock/,                                 c:"236,72,153", hi:"255,190,225", deep:"#6e1446", font:"Cinzel", fw:700, mood:"ocean", fs:.9, am:"1725419607", sp:"", cover:"" },
+  { id:"todoroki",    name:"Shoto Todoroki",   rx:/todoroki/,                                c:"90,160,235", hi:"255,140,120", deep:"#2a3f6e", font:"Russo One", fw:400, mood:"anime", fs:.85, am:"1609150316", sp:"", cover:"" },
+  { id:"bakugo",      name:"Katsuki Bakugo",   rx:/bakugo|kacchan/,                          c:"255,140,30", hi:"255,215,130", deep:"#6e3300", font:"Bangers", fw:400, mood:"anime", fs:.9, am:"1522810013", sp:"", cover:"" },
   { id:"chewbacca",   name:"Chewbacca",        rx:/chewbacca|\bchewie\b/,                   c:"160,105,55", hi:"235,195,140", deep:"#4a2e12", font:"Orbitron", fw:700, mood:"cosmic", am:"1376674510", sp:"", cover:"" },
   { id:"picara",      name:"Pícara",           rx:/\bpicara\b|\brogue\b/,                    c:"40,170,90",  hi:"255,220,120", deep:"#0f4a26", font:"Bangers", fw:400, mood:"retro",     am:"1747396085", sp:"", cover:"" },
   { id:"moonknight",  name:"Moon Knight",      rx:/moon knight|caballero luna|marc spector/, c:"215,220,232",hi:"255,255,255", deep:"#3a3f4c", font:"Cinzel", fw:700, mood:"eerie",       am:"1620595966", sp:"", cover:"" }
@@ -1942,14 +2116,26 @@ function saveOverrides(){try{localStorage.setItem(LS_KEY,JSON.stringify(override
 function applyOverrides(){DATA.forEach(d=>{const o=overrides[keyOf(d)];if(o)["imagen","link","descripcion","opinion","sinopsis"].forEach(f=>{if(o[f]!=null&&o[f]!=="")d[f]=o[f]})})}
 
 /* logos */
-if(typeof EMBLEM!=="undefined"){document.getElementById("navLogo").src=EMBLEM;document.getElementById("emblem").src=EMBLEM;document.getElementById("wordmark").src=WORDMARK;}
+if(typeof EMBLEM!=="undefined"){document.getElementById("navLogo").src=EMBLEM;document.getElementById("emblem").src=EMBLEM;
+  if(WORDMARK)document.getElementById("wordmark").src=WORDMARK;
+  else{const w=document.getElementById("wordmark"),h=document.createElement("h1");h.className="wordmark wm-text";h.textContent=SITE.name;w.replaceWith(h)}}
 
 /* ===== CANAL ===== */
 function ytId(v){if(!v)return"";if(/^[\w-]{11}$/.test(v))return v;const m=v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""}
-function renderCanal(){
+function applySite(){const N=SITE.name;
+  [["navLang",LANG==="en"?"ES":"EN"],["footLang",LANG==="en"?"Ver en español":"View in English"]].forEach(([i,t])=>{const b=document.getElementById(i);if(b&&!b._w){b._w=1;b.textContent=t;b.onclick=()=>setLang(LANG==="en"?"es":"en")}});
+  document.querySelectorAll(".nav-brand b,.f2-brand b,.vit-brand span").forEach(e=>{if(e.textContent!==N.toUpperCase())e.textContent=N.toUpperCase()});
+  ["navLogo","emblem","wordmark"].forEach(i=>{const e=document.getElementById(i);if(e&&e.alt!==N)e.alt=N});
+  const t=document.querySelector("#view-canal .canal-head .sec-title");if(t&&t.textContent!==N+" en YouTube")t.textContent=N+" en YouTube";
+  const w=document.getElementById("wishIg");if(w&&SITE.contact)w.href=SITE.contact;else if(w)w.hidden=true;
+  const noYT=!CHANNEL.url&&!(typeof ALL_VIDEOS!=="undefined"&&ALL_VIDEOS.length);document.body.classList.toggle("no-yt",noYT);
+  if(!CHANNEL.url)document.body.classList.add("no-yt-link");
+  if(!GOOGLE_CLIENT_ID||!PRIVATE_SHEET_ID)document.body.classList.add("no-owner")}
+function renderCanal(){applySite();
   document.getElementById("chHandle").textContent=CHANNEL.handle||"";
-  document.getElementById("chAbout").textContent=CHANNEL.about||"";
-  const me=document.getElementById("chAboutMe"); if(me)me.innerHTML=[].concat(CHANNEL.aboutMe||[]).map(t=>`<p>${esc(FORM&&FORM.id?t.replace("Muy pronto también podréis escribirme","También podéis escribirme"):t)}</p>`).join("");
+  const EN=LANG==="en"&&CHANNEL.aboutEn;document.getElementById("chAbout").textContent=(EN?CHANNEL.aboutEn:CHANNEL.about)||"";
+  document.body.classList.toggle("no-about",![].concat(CHANNEL.aboutMe||[]).length);
+  const me=document.getElementById("chAboutMe"); if(me)me.innerHTML=[].concat((EN&&CHANNEL.aboutMeEn)||CHANNEL.aboutMe||[]).map(t=>`<p>${esc(FORM&&FORM.id?t.replace("Muy pronto también podréis escribirme","También podéis escribirme"):t)}</p>`).join("");
   const sub=document.getElementById("chSub"), navSub=document.getElementById("navSub");
   if(CHANNEL.url){sub.href=CHANNEL.url;navSub.href=CHANNEL.url;navSub.target="_blank"}
   // redes
@@ -2051,7 +2237,7 @@ const PIN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const SIGN_RE=/\(\s*(?:firmad[oa]s?|autografiad[oa]s?|signed)(?:\s+(?:por|by)\s+([^)]*))?\)/i;
 /* ===================== COPIA PROPIA DE LAS IMÁGENES =====================
    Las fotos de catálogo vienen de enlaces de tiendas que pueden desaparecer. Una tarea automática de GitHub
-   (.github/workflows/copia-imagenes.yml) descarga cada lunes las imágenes nuevas del Sheet, las reduce y las guarda
+   (.github/workflows/copia-imagenes.yml) descarga cada noche las imágenes nuevas del Sheet, las reduce y las guarda
    en img/s/ (640 px, para tarjetas) e img/l/ (hasta 1600 px, para la ficha), con el índice imagenes.json (clave = huella del enlace).
    La web usa la copia si existe y, si no, el enlace original. */
 const MIR={map:null,orig:new Map(),made:"",fails:[]};
@@ -2061,8 +2247,17 @@ function applyMirror(list){if(!MIR.map)return;list.forEach(d=>{const o=d._img0||
   const h=mirHash(o),f=MIR.map[h];
   if(f){const dir=mirBase()+(MIR.dir||"img")+"/",L=dir+"l/"+h+".webp",S=dir+"s/"+h+".webp";d.imagen=L;d.thumb=S;MIR.orig.set(L,o);MIR.orig.set(S,o)}
   else{d.imagen=o;d.thumb=""}})}
-fetch("imagenes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;MIR.map=j.items;MIR.dir=j.dir||"img";MIR.made=j.made||"";MIR.fails=j.fails||[];
-  if(typeof DATA!=="undefined"&&DATA.length&&typeof afterData==="function"){applyMirror(DATA);afterData()}}).catch(()=>{});
+fetch("imagenes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;MIR.map=j.items;MIR.dir=j.dir||"img";MIR.made=j.made||"";MIR.pages=!!j.pages;MIR.fails=j.fails||[];
+  if(typeof DATA!=="undefined"&&DATA.length&&typeof afterData==="function"){applyMirror(DATA);afterData()}
+  setTimeout(()=>{try{warmOffline()}catch(_){}},8000)}).catch(()=>{});
+/* App instalada: guarda en segundo plano las miniaturas de la copia para verlas sin conexión (una vez por copia) */
+function warmOffline(){if(!("serviceWorker" in navigator)||!navigator.serviceWorker.controller||!MIR.map)return;
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(!standalone)return;
+  const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
+  const key="mc-warm-"+MIR.made;try{if(localStorage.getItem(key))return}catch(_){}
+  const L=[...new Set(DATA.map(d=>d.thumb).filter(Boolean))];let k=0;
+  const w=async()=>{while(k<L.length){const u=L[k++];try{await fetch(u)}catch(_){}}};
+  Promise.all([w(),w(),w()]).then(()=>{try{localStorage.setItem(key,"1")}catch(_){}})}
 /* si una copia no carga, vuelve al enlace original */
 document.addEventListener("error",e=>{const i=e.target;if(!i||i.tagName!=="IMG"||i.dataset.mfb)return;const o=MIR.orig.get(i.src);if(!o)return;
   i.dataset.mfb="1";e.stopImmediatePropagation();i.src=o},true);
@@ -2078,14 +2273,14 @@ function mirCheck(){const key=MIR.made+"|"+MIR.fails.length;if(MIRCHK.run||MIRCH
   Promise.all(Array.from({length:8},w)).then(()=>{MIRCHK.run=false;MIRCHK.key=key;MIRCHK.res=res;try{localStorage.setItem("mc-mirchk",JSON.stringify({key,res}))}catch(_){}renderMirState()})}
 function renderMirState(){const box=document.getElementById("mirState");if(!box)return;
   const withImg=DATA.filter(d=>d._img0||d.imagen),have=withImg.filter(d=>MIR.orig.has(d.imagen)).length;
-  if(!MIR.map){box.innerHTML=`<b>Copia de seguridad de imágenes</b><p>Aún no hay copia en el repositorio. La tarea automática de GitHub la hace cada lunes (también puedes lanzarla a mano desde la pestaña <i>Actions</i>).</p>`;return}
+  if(!MIR.map){box.innerHTML=`<b>Copia de seguridad de imágenes</b><p>Aún no hay copia en el repositorio. La tarea automática de GitHub la hace cada noche (también puedes lanzarla a mano desde la pestaña <i>Actions</i>).</p>`;return}
   const cur=new Set(withImg.map(d=>d._img0||d.imagen)),F=MIR.fails.filter(f=>cur.has(f.url));
   if(OWNER&&F.length)mirCheck();
   const R=MIRCHK.res,broken=R?F.filter(f=>R[f.url]===false):[],shown=R?F.filter(f=>R[f.url]):[];
   const hosts={};shown.forEach(f=>{let h="";try{h=new URL(f.url).hostname.replace(/^(www|i\d|static)\./,"")}catch(_){}hosts[h]=(hosts[h]||0)+1});
   const hs=Object.entries(hosts).sort((a,b)=>b[1]-a[1]).map(([h,n])=>`${esc(h)} (${n})`).join(", ");
   const pend=withImg.length-have-F.length;
-  box.innerHTML=`<b>Copia de seguridad de imágenes</b><p><em>${have}</em> de ${withImg.length} fotos guardadas en tu GitHub${MIR.made?` · última copia: ${esc(MIR.made)}`:""}${pend>0?` · ${pend} nuevas pendientes (se copian el lunes)`:""}.</p>`+
+  box.innerHTML=`<b>Copia de seguridad de imágenes</b><p><em>${have}</em> de ${withImg.length} fotos guardadas en tu GitHub${MIR.made?` · última copia: ${esc(MIR.made)}`:""}${pend>0?` · ${pend} nuevas pendientes (se copian esta noche)`:""}.</p>`+
     (!F.length?"":!R?`<p class="mir-chk">Comprobando las ${F.length} fotos que no se pudieron copiar…</p>`:
       (shown.length?`<p class="mir-ok">✓ <b>${shown.length}</b> fotos se siguen viendo bien con su enlace original; esas webs no dejan descargar desde GitHub, así que no tienen copia: ${hs}.</p>`:"")+
       (broken.length?`<details class="mir-fail" open><summary>${broken.length} ${broken.length>1?"enlaces rotos de verdad: cámbialos":"enlace roto de verdad: cámbialo"} en el Sheet</summary><ul>${broken.map(f=>`<li>${esc(f.nombre||"")} · <a href="${esc(f.url)}" target="_blank" rel="noopener">enlace</a> <small>(${esc(f.error||"")})</small></li>`).join("")}</ul></details>`:`<p class="mir-ok">✓ Ningún enlace roto.</p>`))}
@@ -2207,6 +2402,7 @@ function openModal(d,list,fromRoute){_fromRoute=!!fromRoute;mCur=d;
       <div class="m-facts">${facts.map(f=>`<div class="fact${f[2]?" pricefact":""}${f[3]?" "+f[3]:""}"><div class="k">${f[0]}</div><div class="v${f[2]?" price":""}">${f[1]}</div></div>`).join("")}</div>
       ${synHtml}
       <div class="m-ask ask-only"><button class="ask-open" data-t="Pregunta">${ASK_SVG}Preguntar por esta pieza</button><button class="ask-open" data-t="Sugerir vídeo">${PLAYQ_SVG}Pedir un vídeo</button></div>
+      <div class="m-rel" id="mRel"></div>
     </div></div>`;
   m.scrollTop=0;updateNav();wireStack(m);if(!already){flyIn(m);sfx("open")}else flyFrom=null;wireModalExtras(m,d);routeModal(d,already);
 
@@ -2272,7 +2468,7 @@ const hashFor=n=>n==="home"?location.pathname+location.search:(n==="coleccion"&&
 function applyView(name){
   if(!VIEWS.includes(name))name="home";
   applyViewNow(name)}
-function applyViewNow(name){curView=name;{const az=document.getElementById("azBar");if(az)az.hidden=name!=="coleccion"||state.sort!=="az"||!az.innerHTML}
+function applyViewNow(name){curView=name;try{gcHit("/"+name)}catch(_){}{const az=document.getElementById("azBar");if(az)az.hidden=name!=="coleccion"||state.sort!=="az"||!az.innerHTML}
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   document.querySelectorAll('.nav-links a,.tabbar a').forEach(a=>a.classList.toggle("on",a.dataset.view===name));
   if(name==="firmas")renderFirmas();if(name==="stats")renderStats();if(name==="personajes")renderChars();
@@ -2394,16 +2590,30 @@ let BY_SLUG={},_fromRoute=false;
 const slugify=s=>norm(s).replace(/&/g," y ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,90)||"pieza";
 function buildSlugs(){BY_SLUG={};DATA.forEach(d=>{let b=slugify(d.nombre),s=b,n=2;while(BY_SLUG[s])s=b+"-"+(n++);d.slug=s;BY_SLUG[s]=d})}
 const pieceUrl=d=>location.origin+location.pathname+"#p/"+d.slug;
-function routeModal(d,already){if(_fromRoute){_fromRoute=false;return}
+/* enlace para compartir: la ficha estática p/<slug>/ (con vista previa de la pieza) si ya existen; si no, el de siempre */
+const shareUrl=d=>(typeof MIR!=="undefined"&&MIR.pages&&location.protocol==="https:")?new URL("p/"+d.slug+"/",new URL(".",location.href)).href:pieceUrl(d);
+function routeModal(d,already){try{gcHit("/p/"+d.slug,d.titulo||d.nombre)}catch(_){}if(_fromRoute){_fromRoute=false;return}
   const hs="#p/"+d.slug;if(location.hash===hs)return;
   if(already||modalPushed)history.replaceState(null,"",hs);else{history.pushState(null,"",hs);modalPushed=true}}
 const ASK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
 const PLAYQ_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="m10 9.2 5 2.8-5 2.8Z" fill="currentColor"/></svg>';
+/* piezas relacionadas: mismo personaje, misma serie, mismo firmante o mismo universo */
+function relatedGroups(d){const G=[],used=new Set([d]);const pick=L=>{const r=L.filter(x=>!used.has(x)&&(x.thumb||x.imagen)).slice(0,14);r.forEach(x=>used.add(x));return r};
+  const add=(t,b,L)=>{if(G.length>=2)return;const r=pick(L);if(r.length>=2)G.push({t,b,L:r})};
+  try{const S=seriesAll().find(s=>s.items.includes(d));if(S)add("De la misma serie",S.label,Object.keys(S.byNum).map(Number).sort((a,b)=>a-b).map(n=>S.byNum[n][0]))}catch(_){}
+  (d.chars||[]).forEach(id=>{const c=UNI_BY[id];if(c)add("Más de",c.name,DATA.filter(x=>x.chars&&x.chars.includes(id)).sort((a,b)=>(b.categoria==="Figuras y Réplicas")-(a.categoria==="Figuras y Réplicas")))});
+  if(d.firmado&&d.firmante){const P=new Set(splitPeople(d.firmante).map(norm));add("Más firmas de",d.firmante,DATA.filter(x=>x.firmado&&splitPeople(x.firmante||"").some(p=>P.has(norm(p)))))}
+  if(d.uni&&UNI_BY[d.uni])add("Más de",UNI_BY[d.uni].name,DATA.filter(x=>x.uni===d.uni&&x.categoria===d.categoria));
+  return G}
+function renderRelated(m,d){const box=m.querySelector("#mRel");if(!box)return;const G=relatedGroups(d);if(!G.length){box.remove();return}
+  box.innerHTML=G.map((g,i)=>`<div><h4>${esc(g.t)} <b>${esc(g.b)}</b></h4><div class="mr-row">${g.L.map(x=>`<button type="button" class="mr-it" data-g="${i}" data-id="${x.id}" title="${esc(x.titulo||x.nombre)}"><span><img src="${esc(x.thumb||x.imagen)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><small>${esc(x.titulo||x.nombre)}</small></button>`).join("")}</div></div>`).join("");
+  box.querySelectorAll(".mr-it").forEach(b=>b.onclick=e=>{e.stopPropagation();const g=G[+b.dataset.g];const x=g.L.find(y=>String(y.id)===b.dataset.id);if(x)openModal(x,[d,...g.L])})}
 function wireModalExtras(m,d){
+  try{renderRelated(m,d)}catch(e){console.error(e)}
   const sto=m.querySelector("#mStory");if(sto)sto.onclick=e=>{e.stopPropagation();makeStory(d)};
   m.querySelectorAll(".ask-open").forEach(b=>b.onclick=e=>{e.stopPropagation();openAsk(b.dataset.t,d)});
-  const sh=m.querySelector("#mShare");if(sh)sh.onclick=async e=>{e.stopPropagation();const url=pieceUrl(d);
-    if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:d.titulo||d.nombre,text:(d.titulo||d.nombre)+" · Mario Collectibles",url});return}catch(_){}}
+  const sh=m.querySelector("#mShare");if(sh)sh.onclick=async e=>{e.stopPropagation();const url=shareUrl(d);
+    if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:d.titulo||d.nombre,text:(d.titulo||d.nombre)+" · "+SITE.name,url});return}catch(_){}}
     try{await navigator.clipboard.writeText(url);toast("Enlace copiado ✓")}catch(_){prompt("Copia el enlace:",url)}};
   m.querySelectorAll(".tl:not(.uni-link)").forEach(b=>b.onclick=e=>{e.stopPropagation();goSearch(b.dataset.q)});
   m.querySelectorAll(".uni-link").forEach(b=>b.onclick=e=>{e.stopPropagation();closeModal({noFocus:true});setTimeout(()=>enterUni(b.dataset.u,null),60)});
@@ -2736,7 +2946,7 @@ function stampHTML(d){const id="st"+(++_stN);
   <circle cx="60" cy="60" r="40.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
   <circle cx="60" cy="60" r="37.6" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.6 2.2"/>
   <text font-size="8.4" font-weight="700"><textPath href="#${id}t" startOffset="50%" text-anchor="middle" textLength="104" lengthAdjust="spacing">FIRMA AUTÉNTICA</textPath></text>
-  <text font-size="7.4" font-weight="700"><textPath href="#${id}b" startOffset="50%" text-anchor="middle" textLength="118" lengthAdjust="spacing">MARIO COLLECTIBLES</textPath></text>
+  <text font-size="7.4" font-weight="700"><textPath href="#${id}b" startOffset="50%" text-anchor="middle" textLength="118" lengthAdjust="spacing">${esc(SITE.name.toUpperCase())}</textPath></text>
   <text x="13.2" y="62.6" text-anchor="middle" font-size="7.5">★</text><text x="106.8" y="62.6" text-anchor="middle" font-size="7.5">★</text>
   ${ev?`<text x="60" y="${yr?46:49}" text-anchor="middle" font-size="${evFs}" letter-spacing=".3"${ev.length*evFs*0.66>54?` textLength="${evW.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:""}>${esc(ev)}</text>`:""}
   <text x="60" y="${ev?(yr?68:71):(yr?64:67)}" text-anchor="middle" font-size="${iniFs}" font-weight="700" letter-spacing="1">${esc(ini)}</text>
@@ -2809,7 +3019,7 @@ let azT;function azJump(idx,k){if(idx==null)return;while(pageN<=idx&&pageN<pageL
 function renderDay(){const box=document.getElementById("dayPiece");if(!box)return;const pool=DATA.filter(d=>d.imagen||(d.fotos&&d.fotos.length));if(!pool.length){document.getElementById("dayBlock").hidden=true;return}
   const today=new Date(),key=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
   let hsh=key;for(let i=0;i<6;i++)hsh=(hsh*1103515245+12345)>>>0;const d=pool[hsh%pool.length];const u=(d.fotos&&d.fotos[0])?IMGW(d.fotos[0],1200):d.imagen;
-  const fecha=today.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+  const fecha=today.toLocaleDateString(LOCALE,{weekday:"long",day:"numeric",month:"long"});
   box.style.setProperty("--ft",tintOf(d));
   box.innerHTML=`<div class="day-vis"><div class="bg" style="background-image:url('${esc(u)}')"></div><img src="${esc(u)}" alt="${esc(d.titulo||d.nombre)}"></div>
    <div class="day-info"><div class="day-date">${fecha}</div><div class="day-title">${esc(d.titulo||d.nombre)}</div>
@@ -2947,14 +3157,14 @@ function gLoad(){try{const s=JSON.parse(sessionStorage.getItem("mc-gtok")||local
 function gToken(){return _gtok&&_gtok.exp>Date.now()+30000?_gtok.t:null}
 function gSave(t,secs){_gtok={t,exp:Date.now()+(secs||3600)*1000};try{localStorage.setItem("mc-gtok",JSON.stringify(_gtok));localStorage.setItem(GAUTH_KEY,"1")}catch(_){}}
 function gClear(denied){_gtok=null;try{localStorage.removeItem("mc-gtok");sessionStorage.removeItem("mc-gtok");if(denied)localStorage.removeItem(GAUTH_KEY)}catch(_){}}
-function setOwner(on){OWNER=on;document.body.classList.toggle("public",!on);document.body.classList.toggle("owner",on);
+function setOwner(on){OWNER=on;if(on)try{localStorage.setItem("mc-nocount","1")}catch(_){}document.body.classList.toggle("public",!on);document.body.classList.toggle("owner",on);
   let was=false;try{was=localStorage.getItem(GAUTH_KEY)==="1"}catch(_){}document.getElementById("reLogin").hidden=on||!was;try{if(typeof renderNext==="function")renderNext()}catch(_){}}
 function gInit(){if(_gclient||!(window.google&&google.accounts&&google.accounts.oauth2))return !!_gclient;
   _gclient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"https://www.googleapis.com/auth/spreadsheets.readonly",
     callback:async resp=>{if(!resp||resp.error||!resp.access_token){toast("No se pudo iniciar sesión");return}
       gSave(resp.access_token,resp.expires_in);setOwner(true);
       const ok=await refreshData();
-      if(ok&&OWNER)toast("Hola Mario 🔑 Ya ves tus precios");
+      if(ok&&OWNER)toast("Hola "+SITE.owner+" 🔑 Ya ves tus precios");
       else{toast("Esta cuenta no tiene acceso a la colección privada");}},
     error_callback:e=>{if(e&&e.type!=="popup_closed")toast("No se pudo abrir el inicio de sesión")}});return true}
 function gLogin(){if(!gInit()){toast("Cargando Google… inténtalo en un segundo");return}_gclient.requestAccessToken({prompt:gToken()?"":""})}
@@ -3286,7 +3496,7 @@ function spLogout(){spStop();if(SPM.sdk){try{SPM.sdk.disconnect()}catch(_){}SPM.
 /* reproductor dentro de la web (ordenador) */
 function spSdk(){return new Promise(res=>{if(SPM.dev){res(SPM.dev);return}SPM.sdkWait.push(res);if(SPM.sdkWait.length>1)return;
   const done=v=>{const w=SPM.sdkWait;SPM.sdkWait=[];w.forEach(f=>f(v))};
-  const make=()=>{try{const p=new Spotify.Player({name:"Mario Collectibles",getOAuthToken:cb=>spToken().then(t=>cb(t||"")),volume:VOL});SPM.sdk=p;
+  const make=()=>{try{const p=new Spotify.Player({name:SITE.name,getOAuthToken:cb=>spToken().then(t=>cb(t||"")),volume:VOL});SPM.sdk=p;
     p.addListener("ready",({device_id})=>{SPM.dev=device_id;done(device_id)});
     p.addListener("not_ready",()=>{SPM.dev=""});
     ["initialization_error","authentication_error","account_error"].forEach(ev=>p.addListener(ev,()=>{SPM.sdk=null;done("")}));
@@ -3413,7 +3623,8 @@ function computeChars(){
   const skip=new Set((typeof CHAR_SKIP!=="undefined"?CHAR_SKIP:[]).map(norm));
   const alias=typeof CHAR_ALIAS!=="undefined"?CHAR_ALIAS:{};
   const cnt=new Map();
-  DATA.forEach(d=>{const seen=new Set();String(d.personajes||"").split(/\s*(?:,|;|\/|&|\s+y\s+|\s+e\s+)\s*/).map(s=>s.trim()).filter(Boolean).forEach(raw=>{
+  const figName=d=>String(d.nombre||"").replace(/"[^"]*"|“[^”]*”|\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+  DATA.forEach(d=>{const seen=new Set();(d.categoria==="Figuras y Réplicas"&&!d.personajes?figName(d):String(d.personajes||"")).split(/\s*(?:,|;|\/|&|\s+y\s+|\s+e\s+)\s*/).map(s=>s.trim()).filter(Boolean).forEach(raw=>{
     const k=norm(raw);if(k.length<3||seen.has(k))return;seen.add(k);
     if(skip.has(k)||/^(universo|los |las |la |el |equipo|varios|otros)/.test(k))return;
     if(CHARACTERS.some(c=>c.rx.test(k)))return;
@@ -3529,7 +3740,7 @@ function renderBuy(){const box=document.getElementById("buyList");if(!box)return
     const S2=buyList();let t=0,g=0;S2.forEach(s=>s.missing.forEach(n=>{t++;if(D.has(buyKey(s,n)))g++}));document.getElementById("buySum").textContent=`${t-g} por comprar${g?` · ${g} marcados`:""} · ${S2.length} series`});
   box.querySelectorAll(".by-more").forEach(b=>b.onclick=()=>{const s=S[+b.dataset.more],D=buyLoad();b.parentNode.innerHTML=s.missing.map(n=>{const k=buyKey(s,n);return `<button type="button" class="by-n${D.has(k)?" got":""}" data-k="${esc(k)}">#${n}</button>`}).join("");renderBuyWire(box)})}
 function renderBuyWire(box){box.querySelectorAll(".by-n").forEach(b=>b.onclick=()=>{const D=buyLoad();D.has(b.dataset.k)?D.delete(b.dataset.k):D.add(b.dataset.k);buySave(D);b.classList.toggle("got")})}
-function buyText(){const D=buyLoad();return "🛒 Lista de la compra · Mario Collectibles\n\n"+buyList().map(s=>{const ns=s.missing.filter(n=>!D.has(buyKey(s,n)));return ns.length?`• ${s.label}${s.status==="curso"?" (en curso)":""}: ${ns.map(n=>"#"+n).join(", ")}`:""}).filter(Boolean).join("\n")}
+function buyText(){const D=buyLoad();return "🛒 Lista de la compra · "+SITE.name+"\n\n"+buyList().map(s=>{const ns=s.missing.filter(n=>!D.has(buyKey(s,n)));return ns.length?`• ${s.label}${s.status==="curso"?" (en curso)":""}: ${ns.map(n=>"#"+n).join(", ")}`:""}).filter(Boolean).join("\n")}
 (function wireBuy(){const ov=document.getElementById("buyOv");if(!ov)return;
   document.getElementById("buyOpen").onclick=openBuy;document.getElementById("buyX").onclick=closeBuy;ov.addEventListener("click",e=>{if(e.target===ov)closeBuy()});
   ov.querySelectorAll("#buySeg button").forEach(b=>b.onclick=()=>{BUY.mode=b.dataset.m;ov.querySelectorAll("#buySeg button").forEach(x=>x.classList.toggle("on",x===b));renderBuy()});
@@ -3556,7 +3767,7 @@ async function drawStory(d,withImg){const W=1080,H=1920,c=document.createElement
   g=x.createLinearGradient(0,1150,0,H);g.addColorStop(0,"rgba(8,8,10,0)");g.addColorStop(1,"rgba(8,8,10,.96)");x.fillStyle=g;x.fillRect(0,0,W,H);
   /* cabecera */
   if(em){const eh=92,ew=eh*em.width/em.height;x.drawImage(em,W/2-ew/2,92,ew,eh)}
-  x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle=gold;x.font='800 40px "Bricolage Grotesque", sans-serif';try{x.letterSpacing="8px"}catch(_){}x.fillText("MARIO COLLECTIBLES",W/2,250);try{x.letterSpacing="0px"}catch(_){}
+  x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle=gold;x.font='800 40px "Bricolage Grotesque", sans-serif';try{x.letterSpacing="8px"}catch(_){}x.fillText(SITE.name.toUpperCase(),W/2,250);try{x.letterSpacing="0px"}catch(_){}
   /* foto */
   let bottom=300;
   x.font='800 70px "Bricolage Grotesque", sans-serif';const L=wrapLines(x,d.titulo||d.nombre,920,3);const sub=[d.marca,d.linea].filter(Boolean).join(" · ");
@@ -3567,21 +3778,21 @@ async function drawStory(d,withImg){const W=1080,H=1920,c=document.createElement
     x.save();rrect(x,X,Y,w,h,28);x.lineWidth=d.firmado?6:2;x.strokeStyle=d.firmado?gold:`rgba(${ft},.7)`;x.stroke();x.restore();bottom=Y+h}
   else{x.fillStyle=`rgba(${ft},.18)`;rrect(x,240,330,600,700,40);x.fill();x.fillStyle="rgba(255,255,255,.5)";x.font='800 120px "Bricolage Grotesque", sans-serif';x.fillText("✦",W/2,740);bottom=1030}
   /* chip categoría + ref */
-  let y=bottom+86;x.font='700 28px "Space Mono", monospace';const chip=(d.categoria==="Figuras y Réplicas"?"FIGURA":d.categoria==="Cómics"?"CÓMIC":"MANGA")+"  ·  "+d.ref;
+  let y=bottom+86;x.font='700 28px "Space Mono", monospace';const chip=(LANG==="en"?(d.categoria==="Figuras y Réplicas"?"FIGURE":d.categoria==="Cómics"?"COMIC":"MANGA"):(d.categoria==="Figuras y Réplicas"?"FIGURA":d.categoria==="Cómics"?"CÓMIC":"MANGA"))+"  ·  "+d.ref;
   const cw=x.measureText(chip).width+56;x.fillStyle=`rgba(${ft},.22)`;rrect(x,W/2-cw/2,y-44,cw,62,31);x.fill();x.strokeStyle=`rgba(${ft},.8)`;x.lineWidth=2;x.stroke();x.fillStyle="#fff";x.fillText(chip,W/2,y-3);
   /* título */
   y+=96;x.fillStyle="#fff";x.font='800 70px "Bricolage Grotesque", sans-serif';L.forEach((l,i)=>x.fillText(l,W/2,y+i*80));y+=(L.length-1)*80+62;
   if(sub){x.font='400 30px "Space Mono", monospace';x.fillStyle="rgba(255,255,255,.62)";x.fillText(sub.length>52?sub.slice(0,50)+"…":sub,W/2,y);y+=56}
   /* firma */
-  if(d.firmado){const t="✍  FIRMADO"+(d.firmante?" POR "+String(d.firmante).toUpperCase():"");x.font='700 30px "Space Mono", monospace';let tt=t;while(x.measureText(tt).width>900&&tt.length>12)tt=tt.slice(0,-2);if(tt!==t)tt+="…";
+  if(d.firmado){const t=(LANG==="en"?"✍  SIGNED"+(d.firmante?" BY ":""):"✍  FIRMADO"+(d.firmante?" POR ":""))+(d.firmante?String(d.firmante).toUpperCase():"");x.font='700 30px "Space Mono", monospace';let tt=t;while(x.measureText(tt).width>900&&tt.length>12)tt=tt.slice(0,-2);if(tt!==t)tt+="…";
     const w=x.measureText(tt).width+70;const gg=x.createLinearGradient(W/2-w/2,0,W/2+w/2,0);gg.addColorStop(0,"#fff1b8");gg.addColorStop(.55,"#e3b23c");gg.addColorStop(1,"#9c6f12");
     x.fillStyle=gg;rrect(x,W/2-w/2,y-6,w,70,35);x.fill();x.fillStyle="#1a1200";x.fillText(tt,W/2,y+40);y+=110;
     if(d.lugarFirma){x.font='400 28px "Space Mono", monospace';x.fillStyle=gold;x.fillText("📍 "+d.lugarFirma,W/2,y);y+=50}}
   /* pie */
   x.strokeStyle=`rgba(${goldRGB},.45)`;x.lineWidth=2;x.beginPath();x.moveTo(300,H-250);x.lineTo(W-300,H-250);x.stroke();
-  x.font='500 32px "Instrument Sans", sans-serif';x.fillStyle="rgba(255,255,255,.75)";x.fillText("Descubre toda la colección en",W/2,H-188);
-  x.font='700 36px "Space Mono", monospace';x.fillStyle=gold;x.fillText("mig222002.github.io/mario-collectibles",W/2,H-136);
-  x.font='400 30px "Space Mono", monospace';x.fillStyle="rgba(255,255,255,.6)";x.fillText("▶ @mariocollectibles",W/2,H-84);
+  x.font='500 32px "Instrument Sans", sans-serif';x.fillStyle="rgba(255,255,255,.75)";x.fillText(t9n("Descubre toda la colección en"),W/2,H-188);
+  x.font='700 36px "Space Mono", monospace';x.fillStyle=gold;x.fillText(SITE.url.replace(/^https?:\/\//,"").replace(/\/$/,""),W/2,H-136);
+  x.font='400 30px "Space Mono", monospace';x.fillStyle="rgba(255,255,255,.6)";if(CHANNEL.handle)x.fillText("▶ "+CHANNEL.handle,W/2,H-84);
   return await new Promise(res=>{try{c.toBlob(b=>res(b),"image/png")}catch(_){res(null)}})}
 async function makeStory(d){toast("Creando tu historia…");
   try{await Promise.all(['800 70px "Bricolage Grotesque"','400 30px "Space Mono"','700 30px "Space Mono"','500 32px "Instrument Sans"'].map(f=>document.fonts.load(f)))}catch(_){}
@@ -3590,7 +3801,7 @@ async function makeStory(d){toast("Creando tu historia…");
   const file=new File([b],"mario-collectibles-"+(d.slug||d.ref)+".png",{type:"image/png"});
   ov.querySelector(".so-img").innerHTML=`<img src="${url}" alt="Historia de ${esc(d.titulo||d.nombre)}">`;
   const share=ov.querySelector("#soShare"),canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}));share.hidden=!canFile;
-  share.onclick=async()=>{try{await navigator.share({files:[file],title:d.titulo||d.nombre,text:"Mira esta pieza de mi colección 👉 "+pieceUrl(d)})}catch(_){}};
+  share.onclick=async()=>{try{await navigator.share({files:[file],title:d.titulo||d.nombre,text:t9n("Mira esta pieza de mi colección 👉")+" "+shareUrl(d)})}catch(_){}};
   ov.querySelector("#soDown").onclick=()=>{const a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove()};
   ov.hidden=false}
 (function wireStory(){const ov=document.getElementById("storyOv");if(!ov)return;const cl=()=>{ov.hidden=true;const i=ov.querySelector("img");if(i)URL.revokeObjectURL(i.src);ov.querySelector(".so-img").innerHTML=""};
@@ -3654,7 +3865,7 @@ function achDefs(){const S=seriesAll(),sig=DATA.filter(d=>d.firmado);const fset=
     {k:"ht",ic:"flame",t:"Coleccionista premium",d:"Figuras Hot Toys",v:DATA.filter(d=>/hot toys/i.test(d.marca||"")).length,th:[1,10,25,50]},
     {k:"fan",ic:"heart",t:topC?"Fan nº1 de "+topC.name:"Fan nº1",d:"Piezas de tu personaje favorito",v:topC?topC.n:0,th:[25,50,100,200]},
     {k:"var",ic:"star",t:"Cazador de variantes",d:"Portadas variantes",v:DATA.filter(d=>/variant|variante/i.test(d.nombre||"")).length,th:[5,25,50,100]},
-    {k:"yt",ic:"video",t:"Creador",d:"Vídeos en el canal",v:(typeof ALL_VIDEOS!=="undefined"?ALL_VIDEOS.length:0),th:[10,50,100,250]}]}
+    {k:"yt",ic:"video",t:"Creador",d:"Vídeos en el canal",v:(typeof ALL_VIDEOS!=="undefined"?ALL_VIDEOS.length:0),th:[10,50,100,250]}].filter(a=>a.k!=="yt"||a.v>0)}
 let _achKey="";
 function renderAch(){const g=document.getElementById("achGrid");if(!g)return;const key=String(DATA_VER);if(_achKey===key&&g.childElementCount)return;_achKey=key;
   const A=achDefs().map(a=>{let tier=-1;a.th.forEach((t,i)=>{if(a.v>=t)tier=i});const next=a.th[tier+1];const prev=tier>=0?a.th[tier]:0;
@@ -3736,7 +3947,7 @@ function gameEnd(){const key="mc-game-"+GAME.mode;let best=0;try{best=+localStor
   document.getElementById("gOpts").innerHTML=`<button type="button" id="gAgain" class="g-main">Jugar otra vez</button><button type="button" id="gShareR">Compartir resultado</button>`;
   document.getElementById("gNext").hidden=true;document.getElementById("gMsg").textContent="";document.getElementById("gTime").style.width="0";
   document.getElementById("gAgain").onclick=()=>gameStart(GAME.mode);
-  document.getElementById("gShareR").onclick=async()=>{const t=`He hecho ${GAME.score} puntos (${GAME.hits}/10) en «${GAME.mode==="pix"?"Portadas pixeladas":"Zoom a la figura"}», el minijuego de Mario Collectibles. ¿Me superas?`;const url="https://mig222002.github.io/mario-collectibles/";
+  document.getElementById("gShareR").onclick=async()=>{const t=LANG==="en"?`I scored ${GAME.score} points (${GAME.hits}/10) in «${GAME.mode==="pix"?"Pixelated covers":"Figure zoom"}», the ${SITE.name} mini-game. Can you beat me?`:`He hecho ${GAME.score} puntos (${GAME.hits}/10) en «${GAME.mode==="pix"?"Portadas pixeladas":"Zoom a la figura"}», el minijuego de ${SITE.name}. ¿Me superas?`;const url=SITE.url;
     if(navigator.share){try{await navigator.share({text:t,url})}catch(_){}}else{try{await navigator.clipboard.writeText(t+" "+url);toast("Resultado copiado ✓")}catch(_){}}}}
 (function wireGame(){const ov=document.getElementById("gameOv");if(!ov)return;
   document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>gameStart(b.dataset.game));
@@ -3763,6 +3974,54 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
   const so=document.getElementById("storyOv");if(so&&!so.hidden){e.preventDefault();e.stopImmediatePropagation();so._close?so._close():so.hidden=true;return}
   const g=document.getElementById("gameOv");if(g&&!g.hidden){e.preventDefault();e.stopImmediatePropagation();gameClose();return}
   const by=document.getElementById("buyOv");if(by&&!by.hidden){e.preventDefault();e.stopImmediatePropagation();closeBuy();return}},true);
+
+/* ===================== INVENTARIO PARA EL SEGURO (solo dueño) ===================== */
+function openInventory(){if(!OWNER){toast("Entra con tu cuenta para ver tus precios");return}
+  const w=window.open("","_blank");if(!w){toast("Permite las ventanas emergentes para crear el inventario");return}
+  const cats=["Figuras y Réplicas","Cómics","Mangas"],L=DATA.slice().sort((a,b)=>cats.indexOf(a.categoria)-cats.indexOf(b.categoria)||String(a.ref).localeCompare(String(b.ref),"es",{numeric:true}));
+  const tot=L.reduce((s,d)=>s+(d.precio||0),0),sinP=L.filter(d=>d.precio==null).length;
+  const hoy=new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+  const e=s=>esc(String(s==null?"":s));
+  const byCat=cats.map(c=>{const X=L.filter(d=>d.categoria===c);return {c,n:X.length,v:X.reduce((s,d)=>s+(d.precio||0),0),f:X.filter(d=>d.firmado).length}}).filter(x=>x.n);
+  const top=L.filter(d=>d.precio!=null).sort((a,b)=>b.precio-a.precio).slice(0,10);
+  const img=d=>d.thumb||d.imagen||"",own=d=>(d.fotos&&d.fotos[0])?IMGW(d.fotos[0],400):"";
+  const row=d=>`<tr><td class="ph">${img(d)?`<img src="${e(img(d))}" alt="">`:""}${own(d)?`<img class="own" src="${e(own(d))}" alt="Foto propia">`:""}</td>
+    <td class="rf">${e(d.ref)}</td><td><b>${e(d.titulo||d.nombre)}</b><div class="sub">${e([d.marca,d.linea,d.franquicia].filter(Boolean).join(" · "))}</div>
+    ${d.firmado?`<div class="sg">✍ Firmado${d.firmante?" por "+e(d.firmante):""}${d.lugarFirma?" · "+e(d.lugarFirma):""}${d.fotos&&d.fotos.length?" · foto propia":""}</div>`:""}</td>
+    <td class="pr">${d.precio!=null?e(eur(d.precio)):"—"}</td></tr>`;
+  const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Inventario · ${e(SITE.name)} · ${e(hoy)}</title>
+<style>@page{size:A4;margin:14mm 12mm}*{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;margin:0;padding:24px;font-size:11px;background:#fff}
+h1{font-size:24px;margin:0}h2{font-size:15px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #c9a227}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #c9a227;padding-bottom:10px;margin-bottom:14px}.head p{margin:4px 0 0;color:#666}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.kp div{border:1px solid #ddd;border-radius:8px;padding:8px 10px}.kp b{display:block;font-size:17px}.kp span{color:#666;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#666;border-bottom:1px solid #bbb;padding:5px 6px}
+td{border-bottom:1px solid #e6e6e6;padding:5px 6px;vertical-align:top}tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}
+td.ph{width:96px;white-space:nowrap}td.ph img{width:42px;height:56px;object-fit:cover;border-radius:4px;border:1px solid #ddd;background:#f4f4f4;margin-right:4px}td.ph img.own{border-color:#c9a227}
+td.rf{width:62px;font-family:ui-monospace,Menlo,monospace;color:#555}td.pr{width:78px;text-align:right;font-weight:600;white-space:nowrap}.sub{color:#666;margin-top:2px}.sg{color:#8a6a00;margin-top:2px}
+.note{color:#666;font-size:10px;margin-top:16px;line-height:1.5}.bar{position:sticky;top:0;background:#fff8e1;border:1px solid #e6c65c;border-radius:8px;padding:10px 12px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bar button{font:inherit;font-weight:600;background:#c9a227;color:#1a1200;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}@media print{.bar{display:none}body{padding:0}}</style></head><body>
+<div class="bar"><span id="st">Cargando fotos…</span><button onclick="print()">Guardar como PDF / imprimir</button></div>
+<div class="head"><div><h1>Inventario de la colección</h1><p>${e(SITE.name)} · propietario: ${e(SITE.owner)}</p></div><div style="text-align:right"><b>${e(hoy)}</b><p>${L.length} piezas</p></div></div>
+<div class="kp"><div><b>${L.length}</b><span>Piezas</span></div><div><b>${e(eur(tot))}</b><span>Valor total (compra)</span></div>${byCat.map(x=>`<div><b>${x.n} · ${e(eur(x.v))}</b><span>${e(x.c)}</span></div>`).slice(0,2).join("")}</div>
+<table><thead><tr><th>Categoría</th><th>Piezas</th><th>Firmadas</th><th style="text-align:right">Valor</th></tr></thead><tbody>${byCat.map(x=>`<tr><td>${e(x.c)}</td><td>${x.n}</td><td>${x.f}</td><td class="pr">${e(eur(x.v))}</td></tr>`).join("")}<tr><td><b>Total</b></td><td><b>${L.length}</b></td><td><b>${L.filter(d=>d.firmado).length}</b></td><td class="pr">${e(eur(tot))}</td></tr></tbody></table>
+<h2>Las 10 piezas de más valor</h2><table><tbody>${top.map(row).join("")}</tbody></table>
+${byCat.map(x=>`<h2>${e(x.c)} · ${x.n} piezas · ${e(eur(x.v))}</h2><table><thead><tr><th>Fotos</th><th>Ref.</th><th>Pieza</th><th style="text-align:right">Precio</th></tr></thead><tbody>${L.filter(d=>d.categoria===x.c).map(row).join("")}</tbody></table>`).join("")}
+<p class="note">Precios = precio de compra registrado por el propietario${sinP?` (${sinP} piezas sin precio registrado)`:""}. Las fotos son de catálogo; las que tienen marco dorado son fotos propias del ejemplar. Generado desde ${e(SITE.url)} el ${e(hoy)}.</p>
+<script>(function(){var im=[].slice.call(document.images),n=0,st=document.getElementById("st");function up(){st.textContent=n<im.length?"Cargando fotos… "+n+" de "+im.length:"Listo: pulsa el botón para guardarlo como PDF"}
+im.forEach(function(i){if(i.complete)n++;else{i.onload=i.onerror=function(){if(i.naturalWidth<2)i.style.visibility="hidden";n++;up()}}});up()})()<\/script></body></html>`;
+  w.document.open();w.document.write(html);w.document.close()}
+(function(){const b=document.getElementById("invOpen");if(b)b.onclick=openInventory})();
+
+/* ===================== ESTADÍSTICAS DE VISITAS (GoatCounter, sin cookies) =====================
+   Solo se activa si SITE.analytics tiene tu código. No cuenta tus propias visitas: en cualquier dispositivo
+   donde hayas entrado con tu cuenta queda marcado para no contarte. */
+const GC={on:false,last:""};
+function gcInit(){if(!SITE.analytics||location.protocol!=="https:")return;let skip=false;try{skip=localStorage.getItem("mc-nocount")==="1"}catch(_){}if(skip)return;
+  window.goatcounter={no_onload:true};const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";
+  s.dataset.goatcounter="https://"+SITE.analytics+".goatcounter.com/count";s.onload=()=>{GC.on=true;gcHit(location.hash.startsWith("#p/")?"/p/"+location.hash.slice(3):"/"+(curView||"home"))};document.head.appendChild(s)}
+function gcHit(path,title){if(!GC.on||OWNER||!window.goatcounter||!goatcounter.count)return;if(path===GC.last)return;GC.last=path;
+  try{goatcounter.count({path,title:title||document.title})}catch(_){}}
+gcInit();
 
 async function boot(){
   try{await spCallback()}catch(_){}
