@@ -1601,6 +1601,58 @@ body.gyro .tcm-card{--rx:calc((var(--gy,50) - 50)*-.22deg);--ry:calc((var(--gx,5
   .vx-t em{width:54px;height:3px;border-radius:3px;background:var(--sec)}
 @media(max-width:640px){.vx{z-index:85}}
 @media(min-width:641px){.vx-ic svg{width:60px;height:60px;padding:26px}.vx-t b{font-size:46px}.vx-sk{transform:skewY(-4deg)}}
+/* ===== pulido de móvil: carruseles, filas de vídeo, etiquetas, barra que se esconde, ficha en hoja ===== */
+.card-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.card-tags:empty{display:none}
+.card-tags span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.card-tags .t-var{color:var(--gold-hi);border-color:rgba(var(--gold-rgb),.4)}
+#grid.v-compact .card-tags,#grid.v-list .card-tags{display:none}
+.flt-btn{display:none}
+.flt-sec{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}.flt-sec:first-child{margin-top:4px}
+.flt-opts{display:flex;flex-wrap:wrap;gap:8px}
+.flt-opts button{font:inherit;font-size:13.5px;padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+.flt-opts button.on{background:var(--gold);border-color:var(--gold);color:#1a1400;font-weight:600}
+.flt-go{width:100%;margin-top:22px;justify-content:center}
+@media(max-width:640px){
+  /* barra de arriba: se esconde al bajar y vuelve al subir */
+  .nav{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  body.nav-hide .nav{transform:translateY(-102%)}
+  body.nav-hide .controls{top:0}
+  .controls{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s,top .3s cubic-bezier(.2,.8,.2,1)}
+  .nav-dice{display:none!important}
+  /* barra de abajo: más legible */
+  .tabbar a,.tab-logo{color:#a3a3ae}
+  /* botones de vista a tamaño de dedo */
+  .vsel button,.tcg-vw button{min-width:42px;min-height:40px}
+  /* vídeos destacados de la portada: carrusel */
+  #view-home #chVideos.videos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px calc(16px*-1) 0;padding:0 16px 6px;scroll-padding-left:16px;-webkit-overflow-scrolling:touch}
+  #view-home #chVideos.videos::-webkit-scrollbar{display:none}
+  #view-home #chVideos .vid{flex:0 0 76%;scroll-snap-align:start;content-visibility:visible}
+  #view-home #chVideos .vid-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;padding:0;margin:10px 12px 12px}
+  /* todos los vídeos: filas compactas */
+  #allVideos.videos{grid-template-columns:1fr;gap:10px}
+  #allVideos .vid{display:grid;grid-template-columns:44% 1fr;align-items:center;contain-intrinsic-size:auto 96px}
+  #allVideos .vid-play span{width:34px;height:34px}#allVideos .vid-play svg{width:14px;height:14px}
+  #allVideos .vid-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;padding:0;margin:0 12px}
+  /* universos más bajos para llegar antes a las piezas */
+  .uni-shelf{margin-bottom:10px}
+  /* buscador + botón de filtros en una fila; marca y orden pasan a una hoja */
+  .controls .searchrow{grid-template-columns:1fr auto!important}
+  .controls .searchrow .search{grid-column:auto!important}
+  .controls .searchrow .selectwrap{display:none}
+  .flt-btn{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--gold-hi);cursor:pointer}
+  .flt-btn svg{width:19px;height:19px}
+  .flt-btn i{position:absolute;top:1px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:#1a1400;font:700 10px/17px var(--mono);font-style:normal;text-align:center}
+  .flt-btn i:empty{display:none}
+  /* ficha de pieza: hoja a pantalla completa que se cierra arrastrando */
+  .overlay{padding:0!important;justify-content:flex-end!important;gap:0!important}
+  .modal,.overlay.has-nav .modal{width:100%;height:calc(100dvh - 12px);max-height:none!important;border-radius:22px 22px 0 0;border-left:0;border-right:0;border-bottom:0;transform:translateY(100%);transition:transform .36s cubic-bezier(.2,.9,.25,1);overscroll-behavior:contain;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .modal::before{content:"";position:sticky;top:7px;display:block;width:42px;height:4px;margin:7px auto -11px;border-radius:4px;background:rgba(255,255,255,.4);z-index:6}
+  .overlay.open .modal,.overlay.open.has-nav .modal{transform:none}
+  .modal.drag{transition:none}
+  .overlay .m-pager{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:102}
+}
 /* cada sección lleva su color en la cabecera, el menú y los detalles */
 .view:not(#view-home) .eyebrow{color:var(--sec,var(--gold))}
 .view:not(#view-home) .eyebrow::after{background:linear-gradient(90deg,var(--sec,var(--gold-deep)),transparent 70%);opacity:.7}
@@ -1754,6 +1806,7 @@ body.public .foot .priv-only{display:none}
     <div class="searchrow">
       <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="search" type="search" placeholder="Buscar: nombre, autor, personaje, firma, evento… (sin importar tildes)" autocomplete="off"></label>
+      <button type="button" class="flt-btn" id="fltBtn" aria-label="Filtros y orden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><i id="fltN"></i></button>
       <div class="selectwrap"><select id="refine"></select></div>
       <div class="selectwrap"><select id="sort">
         <option value="ref">Orden: catálogo</option><option value="az">Nombre A → Z</option>
@@ -1992,6 +2045,7 @@ body.public .foot .priv-only{display:none}
 <button class="relog" id="reLogin" hidden>🔑 Entrar para ver tus precios</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="tip" id="tip" role="tooltip"></div>
+<div class="x-ov" id="fltOv" hidden><div class="x-box" role="dialog" aria-modal="true" aria-label="Filtros y orden"><div class="x-head"><h3>Filtros y orden</h3><button type="button" class="x-x" id="fltX" aria-label="Cerrar">×</button></div><div class="x-body" id="fltBody"></div></div></div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <button class="m-side prev" id="mPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="modal" id="modal"></div>
@@ -2092,7 +2146,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -2593,7 +2647,14 @@ function markSigned(list){applyMirror(list);list.forEach(d=>{
   d._s=norm([d.nombre,d.marca,d.linea,d.personajes,d.autores,d.ref,d.franquicia,d.tipo,d.categoria,m&&m[1]||"",d.lugarFirma,(m||d.fotos.length||d.lugarFirma)?"firmado":""].join(" "));
   d.titulo=m?(d.nombre||"").replace(SIGN_RE,"").replace(/\s{2,}/g," ").trim():d.nombre;
 });}
-function cardHTML(d,i){
+/* título corto + etiquetas: lo que va entre paréntesis en el nombre pasa a chips */
+function cardTitle(d){const full=d.titulo||d.nombre||"",tags=[];
+  const t=full.replace(/\s*\(([^)]*)\)/g,(m,x)=>{x=x.trim();if(!x)return "";
+    if(/^ingl[eé]s$/i.test(x))tags.push(["","Inglés",x]);
+    else if(/varian|cover|portada/i.test(x))tags.push(["t-var","Variante",x]);
+    else if(x.length<=22)tags.push(["",x,x]);else return m;return ""}).replace(/\s{2,}/g," ").trim();
+  return {t:t||full,tags:tags.slice(0,3)}}
+function cardHTML(d,i){const CT=cardTitle(d);
   const frame=`<span class="ph frame">${ICONS[d.categoria]}<em>${esc(d.titulo||d.nombre)}</em><small>${d.imagen?"Imagen no disponible":"Sin imagen todavía"}</small></span>`;
   const img=d.imagen?`<img class="fade" src="${esc(d.thumb||d.imagen)}" alt="${esc(d.nombre)}" loading="lazy" decoding="async" onload="this.classList.add('ld');this.parentNode.classList.add('ok')" onerror="this.style.display='none';this.parentNode.classList.add('ok','err')">${frame}`:frame;
   const fr=d.franquicia&&FR_SHORT[d.franquicia]?`<span class="fr-tag">${FR_SHORT[d.franquicia]}</span>`:"";
@@ -2605,7 +2666,7 @@ function cardHTML(d,i){
   return `<article class="card${!d.imagen?" pending":""}${d.firmado?" signed":""}${d.rar?" rar-"+d.rar:""}${d.fotoFirma&&d.imagen?" has-alt":""}${i<0?" noanim":""}" data-cat="${d.categoria}" tabindex="0" data-id="${d.id}" style="animation-delay:${Math.max(0,Math.min(i,24))*20}ms">
       <div class="card-strip"></div><span class="holo"></span>
       <div class="thumb${d.imagen?"":" ok"}"><span class="ref">${d.ref}</span>${fr}${img}${seal}</div>
-      <div class="card-body"><div class="card-name">${esc(d.titulo||d.nombre)}</div><div class="card-meta">${sub}</div>
+      <div class="card-body"><div class="card-name" title="${esc(d.titulo||d.nombre)}">${esc(CT.t)}</div><div class="card-tags">${CT.tags.map(g=>`<span class="${g[0]}" title="${esc(g[2])}">${esc(g[1])}</span>`).join("")}</div><div class="card-meta">${sub}</div>
       <div class="card-foot"><span class="price">${d.precio!=null?eur(d.precio):'<span class="np">sin precio</span>'}</span><span class="foot-r">${rr}${buy}</span></div></div>
     </article>`;
 }
@@ -3324,7 +3385,7 @@ function flyTarget(m){return m.querySelector('.sk[data-pos="0"] img')||m.querySe
 function flyIn(m){const src=flyFrom;flyFrom=null;if(!src||!canFly())return;const tgt=flyTarget(m);if(!tgt)return;
   const r0=src.getBoundingClientRect();if(!r0.width||r0.bottom<0||r0.top>innerHeight)return;
   flyBackId=m.querySelector("#mTitle")?1:null;
-  const go=()=>{const r1=tgt.getBoundingClientRect();if(!r1.width)return;const f=document.createElement("img");f.className="fly";f.src=src.currentSrc||src.src;
+  const go=()=>{let r1=tgt.getBoundingClientRect();if(!r1.width)return;try{const M=new DOMMatrix(getComputedStyle(m).transform);if(M.m42||M.m41)r1={left:r1.left-M.m41,top:r1.top-M.m42,width:r1.width,height:r1.height}}catch(_){}const f=document.createElement("img");f.className="fly";f.src=src.currentSrc||src.src;
     Object.assign(f.style,{left:r0.left+"px",top:r0.top+"px",width:r0.width+"px",height:r0.height+"px"});document.body.appendChild(f);tgt.classList.add("fly-hide");
     requestAnimationFrame(()=>requestAnimationFrame(()=>{Object.assign(f.style,{left:r1.left+"px",top:r1.top+"px",width:r1.width+"px",height:r1.height+"px",borderRadius:"6px"})}));
     const end=()=>{tgt.classList.remove("fly-hide");f.remove()};f.addEventListener("transitionend",end,{once:true});setTimeout(end,700)};
@@ -3344,7 +3405,7 @@ const DICE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function clearFilters(){state.cat="Todo";state.refine="";state.q="";state.signed=false;state.pending=false;document.body.dataset.cat="Todo";const s=document.getElementById("search");if(s)s.value="";buildRefine();renderChips();render()}
 
 /* ===================== (11) FILTROS ACTIVOS ===================== */
-function renderFChips(){const el=document.getElementById("fChips");if(!el)return;const F=[];
+function renderFChips(){try{fltCount()}catch(_){}const el=document.getElementById("fChips");if(!el)return;const F=[];
   if(state.q)F.push(["Búsqueda",state.q,()=>{state.q="";document.getElementById("search").value=""}]);
   if(state.cat!=="Todo")F.push(["Categoría",state.cat==="Figuras y Réplicas"?"Figuras":state.cat,()=>{state.cat="Todo";state.refine="";document.body.dataset.cat="Todo";buildRefine()}]);
   if(state.refine)F.push([document.getElementById("refine").dataset.key==="franquicia"?"Franquicia":"Marca",state.refine,()=>{state.refine="";buildRefine()}]);
@@ -3931,6 +3992,30 @@ function spMenu(btn){let m=document.getElementById("spMenu");if(m){m.remove();re
   setTimeout(()=>document.addEventListener("pointerdown",function off(e){if(!m.contains(e.target)){m.remove();document.removeEventListener("pointerdown",off,true)}},true),0)}
 
 /* ===================== BUSCADOR QUE SE ESCONDE AL BAJAR (móvil) ===================== */
+(function navAutoHide(){let ly=scrollY,raf=0;const B=document.body;
+  const upd=()=>{raf=0;const y=scrollY,dy=y-ly;if(innerWidth>640||y<90||B.style.overflow==="hidden"){B.classList.remove("nav-hide");ly=y;return}
+    if(dy>10){B.classList.add("nav-hide");ly=y}else if(dy<-10){B.classList.remove("nav-hide");ly=y}};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true})})();
+function fltCount(){const r=document.getElementById("refine"),o=document.getElementById("sort"),n=(r&&r.value?1:0)+(o&&o.value!=="ref"?1:0);const b=document.getElementById("fltN");if(b)b.textContent=n||""}
+function fltOpen(){const ov=document.getElementById("fltOv"),body=document.getElementById("fltBody"),r=document.getElementById("refine"),o=document.getElementById("sort");
+  const opts=sel=>[...sel.options].filter(x=>!x.hidden&&!x.disabled&&getComputedStyle(x).display!=="none"&&!(x.classList.contains("sort-price")&&!OWNER));
+  const draw=()=>{body.innerHTML=`<div class="flt-sec">Ordenar</div><div class="flt-opts" data-s="sort">${opts(o).map(x=>`<button type="button" data-v="${esc(x.value)}"${x.value===o.value?' class="on"':""}>${esc(x.textContent.replace(/^Orden:\s*/i,"").replace(/^./,c=>c.toUpperCase()))}</button>`).join("")}</div>
+    ${r.options.length>1?`<div class="flt-sec">${r.dataset.key==="franquicia"?"Franquicia":"Marca"}</div><div class="flt-opts" data-s="refine">${opts(r).map(x=>`<button type="button" data-v="${esc(x.value)}"${x.value===r.value?' class="on"':""}>${esc(x.textContent)}</button>`).join("")}</div>`:""}
+    <button type="button" class="x-btn main flt-go">Ver resultados</button>`;
+    body.querySelectorAll(".flt-opts button").forEach(b=>b.onclick=()=>{const sel=document.getElementById(b.parentNode.dataset.s);sel.value=b.dataset.v;sel.dispatchEvent(new Event("change",{bubbles:true}));fltCount();draw()});
+    body.querySelector(".flt-go").onclick=fltClose};
+  draw();ov.hidden=false;document.body.style.overflow="hidden"}
+function fltClose(){document.getElementById("fltOv").hidden=true;if(!document.getElementById("overlay").classList.contains("open"))document.body.style.overflow=""}
+{const b=document.getElementById("fltBtn");if(b){b.onclick=fltOpen;document.getElementById("fltX").onclick=fltClose;const ov=document.getElementById("fltOv");ov.addEventListener("click",e=>{if(e.target===ov)fltClose()});
+  ["refine","sort"].forEach(i=>document.getElementById(i).addEventListener("change",fltCount));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)fltClose()})}}
+/* la ficha en el móvil se cierra arrastrándola hacia abajo */
+(function sheetDrag(){const m=document.getElementById("modal");if(!m)return;let y0=null,x0=0,dy=0,on=false;
+  m.addEventListener("touchstart",e=>{if(innerWidth>640||e.touches.length>1||m.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;on=false},{passive:true});
+  m.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;const dx=e.touches[0].clientX-x0;
+    if(!on){if(dy>12&&dy>Math.abs(dx)*1.6&&m.scrollTop<=0){on=true;m.classList.add("drag")}else if(dy<-6||Math.abs(dx)>14){y0=null;return}else return}
+    m.style.transform=`translateY(${Math.max(0,dy-12)}px)`},{passive:true});
+  const end=()=>{if(y0==null&&!on)return;const go=on&&dy>130;y0=null;if(!on)return;on=false;m.classList.remove("drag");m.style.transform="";if(go)closeModal()};
+  m.addEventListener("touchend",end,{passive:true});m.addEventListener("touchcancel",end,{passive:true})})();
 (function autoHideControls(){const c=document.querySelector("#view-coleccion .controls");if(!c)return;let ly=scrollY,raf=0;
   const upd=()=>{raf=0;const y=scrollY,dy=y-ly;
     if(curView!=="coleccion"||innerWidth>760||document.activeElement===document.getElementById("search")||y<260){c.classList.remove("hid");ly=y;return}
