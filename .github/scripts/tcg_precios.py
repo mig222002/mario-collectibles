@@ -95,11 +95,17 @@ def optcg(codigo):
             lista = j if isinstance(j, list) else [j]
             lista = [c for c in lista if isinstance(c, dict) and c.get("card_image_id")]
             if lista:
-                return [{"variante": c.get("card_image_id"), "code": c.get("card_set_id"), "name": c.get("card_name"),
+                salida = [{"variante": c.get("card_image_id"), "code": c.get("card_set_id"), "name": c.get("card_name"),
                          "set": c.get("set_id"), "set_name": c.get("set_name"), "rarity": c.get("rarity"),
                          "color": c.get("card_color"), "type": c.get("card_type"), "img_src": c.get("card_image"),
                          "usd": num(c.get("market_price")), "cost": c.get("card_cost"), "power": c.get("card_power"),
                          "attr": c.get("attribute"), "text": c.get("card_text")} for c in lista]
+                vistos = {}                      # dos versiones con el mismo identificador (Reprint y SP): la 2.ª lleva ~2, como en la web
+                for c in salida:
+                    vistos[c["variante"]] = vistos.get(c["variante"], 0) + 1
+                    if vistos[c["variante"]] > 1:
+                        c["variante"] += f"~{vistos[c['variante']]}"
+                return salida
         except requests.exceptions.ConnectionError as e:
             DEBUG["optcg_caida"] = DEBUG.get("optcg_caida", 0) + 1
             DEBUG.setdefault("optcg_errores", []).append(f"{codigo}: {type(e).__name__}")
@@ -292,9 +298,9 @@ def main():
             else:                                     # solo Cardmarket: la web completa nombre e imagen por su cuenta
                 prods = idx[1].get(f["codigo"]) or []
                 nombre = re.sub(r"\s*\([^)]*\)", "", (prods[0].get("name") or "") if prods else "").strip()
-                propia_v = clave != f["codigo"] and not re.search(r"_(p|r)\d+$", clave)
+                propia_v = clave != f["codigo"] and not re.search(r"_(p|r)\d+(~\d+)?$", clave)
                 carta = {"variante": clave, "code": f["codigo"], "name": nombre or f["codigo"], "parcial": True,
-                         "img_src": "" if propia_v else OFICIAL.format(clave)}
+                         "img_src": "" if propia_v else OFICIAL.format(clave.split("~")[0])}
                 if propia_v:
                     carta["own"] = True
         carta = dict(carta)
