@@ -1387,6 +1387,11 @@ body:not(.has-tcg) [data-view="tcg"]{display:none!important}
 .tcg-g:first-child{margin-top:2px}.tcg-g small{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--muted);letter-spacing:.06em}.tcg-g em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--gold-hi)}
 .tcg-g small,.tcg-g em{white-space:nowrap}#tcgSort{max-width:100%;overflow-x:auto;scrollbar-width:none}#tcgSort button{white-space:nowrap;flex:none}
 @media(max-width:800px){.tcg-g{font-size:15px;gap:8px;margin-left:0;margin-right:0}}
+.tcg-card:active .tc-img{transform:scale(.965);transition-duration:.08s}
+.tcg-card.foil .tc-img::after,.tcg-card.holo .tc-img::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;pointer-events:none;opacity:0;transform:translateX(-130%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.tcg-card.glint .tc-img::after{animation:tcGlint .9s cubic-bezier(.3,.6,.3,1) calc(var(--i,0)*45ms + .35s) 1}
+@keyframes tcGlint{0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}15%{opacity:1}100%{opacity:0;transform:translateX(330%) skewX(-18deg)}}
+.tcg-binder.list .tc-img::after{display:none}
 .tcg-none{grid-column:1/-1;padding:44px 16px;text-align:center;color:var(--muted)}
 .tc-d{font-family:var(--mono);font-size:10px;font-weight:700;margin-left:6px}
 .tc-price{display:inline-flex;align-items:baseline}
@@ -4560,12 +4565,15 @@ function tcgDraw(){const bd=document.getElementById("tcgBinder");if(!bd)return;c
         <span class="tc-img">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}" loading="lazy" decoding="async" onerror="this.remove()">`:`<em>${esc(x.codigo)}</em>`}<i class="tc-shine"></i>${r?`<b class="tc-rar">${esc(r)}</b>`:""}${x.cantidad>1?`<b class="tc-qty">×${x.cantidad}</b>`:""}</span>
         <span class="tc-b"><span class="tc-name">${esc(nm.n)}</span><span class="tc-meta"><span class="tc-lr">${esc(r)}</span>${esc(nm.sub||(c&&c.set_name)||"")}</span>
         <span class="tc-foot"><span class="tc-price">${tcgShow(v)}${tcgDeltaHTML(tcgDelta(k),"tc-d")}</span><span class="tc-code">${esc(x.codigo)}</span></span></span></button>`}).join("");
-  bd.querySelectorAll(".tcg-card").forEach(b=>{b.onclick=()=>openTcgCard(b.dataset.k,+b.dataset.row);if(F.view!=="list")tcgTilt(b,12,14)})}
+  bd.querySelectorAll(".tcg-card").forEach(b=>{b.onclick=()=>openTcgCard(b.dataset.k,+b.dataset.row,b.querySelector(".tc-img"));if(F.view!=="list")tcgTilt(b,12,14)});
+  /* destello único de las cartas brillantes al asomar en pantalla */
+  if("IntersectionObserver" in window&&F.view!=="list"){if(TCGS.io)TCGS.io.disconnect();const io=TCGS.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("glint");io.unobserve(e.target)}}),{threshold:.6});
+    bd.querySelectorAll(".tcg-card.foil,.tcg-card.holo").forEach(b=>io.observe(b))}}
 function sparkSVG(H){if(!H||H.length<2)return "";const P=H.map(h=>h[1]||h[2]||0).filter(v=>v>0);if(P.length<2)return "";
   const mn=Math.min(...P),mx=Math.max(...P),W=300,Hh=70,sx=W/(P.length-1),sy=v=>Hh-6-(mx===mn?.5:(v-mn)/(mx-mn))*(Hh-12);
   const d=P.map((v,i)=>`${i?"L":"M"}${(i*sx).toFixed(1)},${sy(v).toFixed(1)}`).join("");
   return `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="tcg-spark"><path d="${d} L${W},${Hh} L0,${Hh}Z" fill="rgba(var(--gold-rgb),.14)"/><path d="${d}" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg>`}
-function openTcgCard(k,row){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&(!row||r.row===row))||TCGS.rows.find(r=>(r.variante||r.codigo)===k);const c=TCGS.cards[k];if(!x)return;
+function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&(!row||r.row===row))||TCGS.rows.find(r=>(r.variante||r.codigo)===k);const c=TCGS.cards[k];if(!x)return;
   const v=tcgVal(x,c),H=(TCGS.json&&TCGS.json.hist&&TCGS.json.hist[k])||[];const ov=document.getElementById("tcgOv");
   const cm=c&&c.cm,cand=(c&&c.cand)||[],nm=tcgNm(c,x),r=tcgRar(c),ap=cm&&cm.aprox?"≈ ":"";
   const txt=c&&c.text?esc(String(c.text)).replace(/\[([^\]]{1,40})\]/g,"<mark>$1</mark>"):"";
@@ -4593,8 +4601,15 @@ function openTcgCard(k,row){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k
   const card=document.getElementById("tcmCard");if(card){tcgTilt(card,16,18);card.onclick=()=>box.classList.toggle("zoom")}
   const pv=document.getElementById("tcmPrev"),nx=document.getElementById("tcmNext");if(pv)pv.onclick=()=>tcgStep(-1);if(nx)nx.onclick=()=>tcgStep(1);box.scrollTop=0;
   const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);
-  const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value)}
-function tcgStep(d){const O=TCGS.order||[];if(O.length<2||TCGS.cur==null||TCGS.cur<0)return;const n=O[(TCGS.cur+d+O.length)%O.length];try{sfx&&sfx("tick")}catch(_){}openTcgCard(n.k,n.row)}
+  const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value);
+  /* entrada de la carta: vuela desde su hueco de la carpeta, o entra de lado al pasar de una a otra (solo transform y opacity) */
+  if(card&&card.animate&&from!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const E="cubic-bezier(.2,.8,.2,1)";
+    if(typeof from==="number"){card.style.animation="none";card.animate([{opacity:0,transform:`translateX(${from*70}px) rotateY(${from*32}deg) scale(.93)`},{opacity:1,transform:"none"}],{duration:340,easing:E});
+      const inf=box.querySelector(".tcm-info");if(inf)inf.animate([{opacity:0,transform:`translateX(${from*18}px)`},{opacity:1,transform:"none"}],{duration:300,easing:E})}
+    else if(from.getBoundingClientRect){const a=from.getBoundingClientRect(),b=card.getBoundingClientRect();
+      if(a.width&&b.width&&a.bottom>0&&a.top<innerHeight){card.style.animation="none";
+        card.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width}) rotateY(0deg)`,offset:0},{transform:"translate(0,0) scale(1.03) rotateY(-12deg)",offset:.72},{transform:"none",offset:1}],{duration:460,easing:E})}}}}
+function tcgStep(d){const O=TCGS.order||[];if(O.length<2||TCGS.cur==null||TCGS.cur<0)return;const n=O[(TCGS.cur+d+O.length)%O.length];try{sfx&&sfx("tick")}catch(_){}openTcgCard(n.k,n.row,d)}
 function closeTcgCard(){document.getElementById("tcgOv").hidden=true;document.body.style.overflow=""}
 /* ---------- añadir carta (dueño) ---------- */
 let TADD={list:[],pick:null};
