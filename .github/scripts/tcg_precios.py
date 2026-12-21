@@ -1,0 +1,319 @@
+"""Cartas de One Piece TCG: datos, imágenes y precios.
+
+Lee de index.html el enlace de la pestaña «TCG» publicada como CSV (const TCG = { url: "..." }) y, para cada carta:
+  · pide sus datos a optcgapi.com (nombre, rareza, color, precio de TCGplayer en $),
+  · guarda una copia de la imagen en tcg/<variante>.webp,
+  · busca su precio en € en los archivos públicos diarios de Cardmarket (catálogo + guía de precios).
+Escribe tcg.json: {made, cards, hist, rows, debug}. «hist» acumula [fecha, € tendencia, $] por carta.
+«debug» cuenta qué ha devuelto Cardmarket, para poder ajustar este script si cambia el formato.
+
+Si el enlace está vacío no hace nada. Para probar en local: MC_TCG_FILE=<ruta a un CSV>.
+"""
+import csv, datetime, io, json, math, os, re, sys, unicodedata
+import requests
+from PIL import Image
+
+SALIDA = "tcg.json"
+IMG_DIR = "tcg"
+OPT = "https://optcgapi.com/api/{}/card/{}/"
+OPT_RUTAS = ("sets", "decks", "promos")          # la web usa «sets»; las otras dos son de respaldo (mazos y promos)
+CM = "https://downloads.s3.cardmarket.com/productCatalog/"
+CM_PRODUCTOS = CM + "productList/products_singles_{}.json"
+CM_PRECIOS = CM + "priceGuide/price_guide_{}.json"
+CM_JUEGOS = [18] + [i for i in range(1, 31) if i != 18]     # se prueba primero el que suele ser One Piece
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+           "Accept": "application/json,image/webp,image/*,*/*;q=0.8"}
+HIST_MAX = 730
+DEBUG = {}
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", str(s or ""))
+    return "".join(c for c in s if not 0x300 <= ord(c) <= 0x36F).lower()
+
+
+def num(v):
+    try:
+        v = float(v)
+        return round(v, 2) if v > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------- hoja
+def leer_filas():
+    """Devuelve las filas con el mismo formato que tcgParse() en la web, o None si no hay enlace."""
+    local = os.environ.get("MC_TCG_FILE")
+    if local:
+        texto = open(local, encoding="utf-8").read()
+    else:
+        src = open("index.html", encoding="utf-8").read()
+        m = re.search(r'const TCG\s*=\s*\{\s*url:\s*"([^"]*)"', src)
+        url = m.group(1).strip() if m else ""
+        if not url:
+            return None
+        r = requests.get(url, timeout=60)
+        r.raise_for_status()
+        r.encoding = "utf-8"
+        texto = r.text
+    tabla = [f for f in csv.reader(io.StringIO(texto)) if len(f) > 1]
+    if not tabla:
+        return []
+    cab = [norm(c).strip() for c in tabla[0]]
+
+    def col(f, n):
+        return f[cab.index(n)].strip() if n in cab and len(f) > cab.index(n) else ""
+
+    filas = []
+    for i, f in enumerate(tabla[1:]):
+        codigo = col(f, "codigo").upper()
+        if not codigo:
+            continue
+        try:
+            cantidad = int(float(col(f, "cantidad").replace(",", "."))) or 1
+        except ValueError:
+            cantidad = 1
+        filas.append({"row": i + 2, "codigo": codigo, "variante": col(f, "variante"), "cantidad": cantidad,
+                      "idioma": col(f, "idioma"), "estado": col(f, "estado"), "idcm": col(f, "id_cardmarket"),
+                      "notas": col(f, "notas"), "fecha": col(f, "fecha_alta")})
+    return filas
+
+
+# ---------------------------------------------------------------- optcgapi
+def optcg(codigo):
+    """Todas las versiones de una carta, con los mismos campos que usa la web."""
+    for ruta in OPT_RUTAS:
+        try:
+            r = requests.get(OPT.format(ruta, codigo), headers=HEADERS, timeout=30)
+            if r.status_code != 200:
+                continue
+            j = r.json()
+            lista = j if isinstance(j, list) else [j]
+            lista = [c for c in lista if isinstance(c, dict) and c.get("card_image_id")]
+            if lista:
+                return [{"variante": c.get("card_image_id"), "code": c.get("card_set_id"), "name": c.get("card_name"),
+                         "set": c.get("set_id"), "set_name": c.get("set_name"), "rarity": c.get("rarity"),
+                         "color": c.get("card_color"), "type": c.get("card_type"), "img_src": c.get("card_image"),
+                         "usd": num(c.get("market_price")), "cost": c.get("card_cost"), "power": c.get("card_power"),
+                         "attr": c.get("attribute"), "text": c.get("card_text")} for c in lista]
+        except Exception as e:  # noqa: BLE001
+            DEBUG.setdefault("optcg_errores", []).append(f"{codigo}: {type(e).__name__}")
+    return []
+
+
+def copiar_imagen(clave, url):
+    """Guarda tcg/<clave>.webp y devuelve la ruta (o None)."""
+    ruta = f"{IMG_DIR}/{re.sub(r'[^A-Za-z0-9_-]', '_', clave)}.webp"
+    if os.path.exists(ruta):
+        return ruta
+    if not url:
+        return None
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=40)
+        if r.status_code != 200 or len(r.content) < 500:
+            return None
+        im = Image.open(io.BytesIO(r.content))
+        im.load()
+        im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
+        im.thumbnail((900, 900), Image.LANCZOS)
+        os.makedirs(IMG_DIR, exist_ok=True)
+        im.save(ruta, "WEBP", quality=86, method=6)
+        return ruta
+    except Exception as e:  # noqa: BLE001
+        DEBUG.setdefault("img_errores", []).append(f"{clave}: {type(e).__name__}")
+        return None
+
+
+# ---------------------------------------------------------------- Cardmarket
+def lista_de(j, *claves):
+    """La lista de elementos de un archivo de Cardmarket, se llame como se llame la clave."""
+    if isinstance(j, list):
+        return j
+    if isinstance(j, dict):
+        for k in claves:
+            if isinstance(j.get(k), list):
+                return j[k]
+        for v in j.values():
+            if isinstance(v, list) and v and isinstance(v[0], dict):
+                return v
+    return []
+
+
+def cardmarket(juego_previo):
+    """Devuelve (productos, precios por idProduct). Detecta qué juego es One Piece buscando a sus personajes."""
+    orden = ([juego_previo] if juego_previo else []) + [g for g in CM_JUEGOS if g != juego_previo]
+    probados = {}
+    for g in orden:
+        try:
+            r = requests.get(CM_PRODUCTOS.format(g), headers=HEADERS, timeout=90)
+            probados[str(g)] = r.status_code
+            if r.status_code != 200:
+                continue
+            j = r.json()
+            productos = lista_de(j, "products", "productList", "data")
+            nombres = " | ".join(norm(p.get("name") or p.get("enName") or "") for p in productos[:40000] if isinstance(p, dict))
+            if not all(x in nombres for x in ("luffy", "zoro", "nami")):
+                continue
+            DEBUG.update({"game": g, "productos": len(productos), "productos_claves": sorted(productos[0].keys()) if productos else [],
+                          "productos_ejemplo": productos[:2], "productos_version": j.get("createdAt") if isinstance(j, dict) else None})
+            precios = {}
+            try:
+                r2 = requests.get(CM_PRECIOS.format(g), headers=HEADERS, timeout=90)
+                DEBUG["precios_http"] = r2.status_code
+                j2 = r2.json()
+                guia = lista_de(j2, "priceGuides", "priceGuide", "data")
+                DEBUG.update({"precios": len(guia), "precios_claves": sorted(guia[0].keys()) if guia else [], "precios_ejemplo": guia[:2],
+                              "precios_version": j2.get("createdAt") if isinstance(j2, dict) else None})
+                for p in guia:
+                    if isinstance(p, dict) and p.get("idProduct") is not None:
+                        precios[str(p["idProduct"])] = p
+            except Exception as e:  # noqa: BLE001
+                DEBUG["precios_error"] = f"{type(e).__name__}: {e}"[:200]
+            DEBUG["juegos_probados"] = probados
+            return productos, precios
+        except Exception as e:  # noqa: BLE001
+            probados[str(g)] = type(e).__name__
+    DEBUG["juegos_probados"] = probados
+    DEBUG["cardmarket"] = "no encuentro el catálogo de One Piece"
+    return [], {}
+
+
+def eur_de(p):
+    """Precios en € de una entrada de la guía (normal o, si no hay, foil)."""
+    if not p:
+        return None
+
+    def campo(*ks):
+        for k in ks:
+            v = num(p.get(k))
+            if v:
+                return v
+        return None
+
+    e = {"trend": campo("trend", "trend-foil", "trend-holo"), "avg30": campo("avg30", "avg30-foil", "avg30-holo"),
+         "avg": campo("avg", "avg-foil", "avg-holo", "avg7", "avg1"), "low": campo("low", "low-foil", "low-holo")}
+    e = {k: v for k, v in e.items() if v}
+    return e or None
+
+
+def limpio(nombre):
+    """Nombre sin paréntesis, códigos ni signos, para comparar."""
+    s = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", norm(nombre))
+    s = re.sub(r"\b[a-z]{1,4}\d{0,2}-\d{1,3}\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def indices(productos):
+    por_id, por_codigo, por_nombre = {}, {}, {}
+    for p in productos:
+        if not isinstance(p, dict) or p.get("idProduct") is None:
+            continue
+        nombre = p.get("name") or p.get("enName") or ""
+        por_id[str(p["idProduct"])] = p
+        for c in re.findall(r"\b[A-Z]{1,4}\d{0,2}-\d{1,3}\b", nombre.upper()):
+            por_codigo.setdefault(c, []).append(p)
+        por_nombre.setdefault(limpio(nombre), []).append(p)
+    return por_id, por_codigo, por_nombre
+
+
+def casar(fila, carta, idx, precios):
+    """Devuelve (cm, eur, cand) para una carta."""
+    por_id, por_codigo, por_nombre = idx
+    nombre = lambda p: p.get("name") or p.get("enName") or ""   # noqa: E731
+
+    def cand_de(p):
+        e = eur_de(precios.get(str(p["idProduct"]))) or {}
+        return {"id": p["idProduct"], "name": nombre(p), "exp": p.get("idExpansion"), "trend": e.get("trend")}
+
+    if fila["idcm"]:
+        ident = re.sub(r"\D", "", fila["idcm"].split(".")[0])
+        p = por_id.get(ident)
+        return ({"id": int(ident) if ident else fila["idcm"], "name": nombre(p) if p else "", "auto": False},
+                eur_de(precios.get(ident)), [])
+    posibles = por_codigo.get(fila["codigo"]) or por_nombre.get(limpio(carta.get("name") or "")) or []
+    if len(posibles) == 1:
+        p = posibles[0]
+        return {"id": p["idProduct"], "name": nombre(p), "auto": True}, eur_de(precios.get(str(p["idProduct"]))), []
+    ref = (carta.get("usd") or 0) * 0.92          # la que más se parece en precio a TCGplayer va la primera
+
+    def lejos(c):
+        if not c["trend"]:
+            return (2, 0)
+        return (0, abs(math.log(c["trend"] / ref))) if ref else (1, c["trend"])
+
+    cand = sorted((cand_de(p) for p in posibles), key=lejos)[:25]
+    return None, None, cand
+
+
+# ---------------------------------------------------------------- principal
+def main():
+    filas = leer_filas()
+    if filas is None:
+        print("TCG: aún no hay enlace publicado (const TCG.url vacío en index.html). No hago nada.")
+        return 0
+    try:
+        viejo = json.load(open(SALIDA, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        viejo = {}
+    viejas = viejo.get("cards") or {}
+    hist = viejo.get("hist") or {}
+    hoy = datetime.date.today().isoformat()
+    print(f"TCG: {len(filas)} filas en la hoja")
+
+    productos, precios = cardmarket((viejo.get("debug") or {}).get("game")) if filas else ([], {})
+    idx = indices(productos)
+
+    cartas, versiones, sin_datos = {}, {}, []
+    for f in filas:
+        clave = f["variante"] or f["codigo"]
+        if clave in cartas:
+            continue
+        if f["codigo"] not in versiones:
+            versiones[f["codigo"]] = optcg(f["codigo"])
+        lista = versiones[f["codigo"]]
+        carta = next((v for v in lista if v["variante"] == clave), None) or (lista[0] if lista else None)
+        if carta is None:
+            if clave in viejas:                       # la API ha fallado hoy: se conserva lo de ayer
+                cartas[clave] = viejas[clave]
+            else:
+                sin_datos.append(clave)
+            continue
+        carta = dict(carta)
+        ruta = copiar_imagen(clave, carta.get("img_src"))
+        if ruta:
+            carta["img"] = ruta
+        cm, eur, cand = casar(f, carta, idx, precios)
+        if cm:
+            carta["cm"] = cm
+        if eur:
+            carta["eur"] = eur
+        elif not productos and (viejas.get(clave) or {}).get("eur"):   # Cardmarket no ha respondido hoy
+            carta["eur"] = viejas[clave]["eur"]
+        if cand:
+            carta["cand"] = cand
+        cartas[clave] = carta
+        punto = [hoy, (carta.get("eur") or {}).get("trend"), carta.get("usd")]
+        if punto[1] or punto[2]:
+            h = [x for x in hist.get(clave, []) if x and x[0] != hoy]
+            hist[clave] = (h + [punto])[-HIST_MAX:]
+
+    hist = {k: v for k, v in hist.items() if k in cartas}
+    usadas = {os.path.basename(c["img"]) for c in cartas.values() if c.get("img")}
+    if os.path.isdir(IMG_DIR):
+        for fichero in os.listdir(IMG_DIR):
+            if fichero not in usadas:
+                os.remove(os.path.join(IMG_DIR, fichero))
+
+    DEBUG.update({"filas": len(filas), "cartas": len(cartas), "sin_datos": sin_datos,
+                  "con_eur": sum(1 for c in cartas.values() if c.get("eur")),
+                  "con_candidatos": sum(1 for c in cartas.values() if c.get("cand")),
+                  "sin_cardmarket": [k for k, c in cartas.items() if not c.get("cm") and not c.get("cand")]})
+    with open(SALIDA, "w", encoding="utf-8") as fh:
+        json.dump({"made": hoy, "cards": cartas, "hist": hist, "rows": filas, "debug": DEBUG}, fh, ensure_ascii=False, separators=(",", ":"))
+    print(f"TCG: {len(cartas)} cartas · con precio €: {DEBUG['con_eur']} · por elegir en Cardmarket: {DEBUG['con_candidatos']} · sin datos: {len(sin_datos)}")
+    print("TCG debug:", json.dumps({k: v for k, v in DEBUG.items() if "ejemplo" not in k}, ensure_ascii=False)[:1500])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
