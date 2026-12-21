@@ -2080,7 +2080,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -3024,18 +3024,30 @@ function detectSeries(){
     const label=base+vol+(redband?" (Red Band)":"");const key=norm(label);
     if(!map.has(key))map.set(key,{label,q:base,nums:new Set(),tot:0,cat:d.categoria,items:[],byNum:{}});
     const s=map.get(key);s.nums.add(num);(s.byNum[num]=s.byNum[num]||[]).push(d);s.tot=Math.max(s.tot,tot);s.items.push(d)});
+  /* una serie es de una sola edición: si un mismo número está en dos editoriales o formatos, son colecciones distintas.
+     Un cambio de editorial a mitad de serie (números que no se pisan) sigue siendo la misma colección. */
+  {const sig=d=>norm(d.marca)+"|"+norm(d.tipo);const add=(o,n,d)=>{o.nums.add(n);(o.byNum[n]=o.byNum[n]||[]).push(d);o.items.push(d)};
+    [...map.entries()].forEach(([key,s0])=>{const B=new Map();Object.keys(s0.byNum).forEach(n=>s0.byNum[n].forEach(d=>{const k=sig(d);if(!B.has(k))B.set(k,[]);B.get(k).push([+n,d])}));
+      if(B.size<2)return;const L=[...B.values()].sort((a,b)=>b.length-a.length);
+      const main={...s0,nums:new Set(),items:[],byNum:{}};L[0].forEach(([n,d])=>add(main,n,d));map.set(key,main);
+      L.slice(1).forEach(b=>{if(b.every(([n])=>!main.nums.has(n))){b.forEach(([n,d])=>add(main,n,d));return}
+        const d0=b[0][1],tag=(d0.marca&&norm(d0.marca)!==norm(L[0][0][1].marca)?d0.marca:d0.tipo)||"otra edición",lab=`${s0.label} (${tag})`,k2=norm(lab);
+        const o=map.get(k2)||{label:lab,q:s0.q,nums:new Set(),tot:0,cat:s0.cat,items:[],byNum:{}};b.forEach(([n,d])=>add(o,n,d));map.set(k2,o)})})}
   const INFO={};Object.keys(SERIES_INFO).forEach(k=>INFO[norm(k)]=SERIES_INFO[k]);
   const out=[];map.forEach(s=>{const nums=[...s.nums].sort((a,b)=>a-b);const max=nums[nums.length-1];const I=seriesEff(INFO[norm(s.label)]||null);
     if(!I&&!s.tot&&nums.length<3)return;if(!I&&s.tot&&s.tot<2)return;
     const from=I&&I.desde||1;
-    const upto=I?(I.st==="fin"?(I.total||s.tot||max):Math.max(I.ult||0,max)):(s.tot||max);
-    const missing=[];for(let i=from;i<=upto;i++)if(!s.nums.has(i))missing.push(i);
+    let upto=I?(I.st==="fin"?(I.total||s.tot||max):Math.max(I.ult||0,max)):(s.tot||max);
+    let missing=[];for(let i=from;i<=upto;i++)if(!s.nums.has(i))missing.push(i);
+    /* serie que dejé: si me faltan más de 5 números seguidos por el final, ya no la sigo; solo cuentan los huecos sueltos de en medio */
+    let dropped=false;if(missing.filter(n=>n>max).length>5){dropped=true;upto=max;missing=missing.filter(n=>n<max)}
+    if(missing.length>5){dropped=true;missing=[]}
     const span=upto-from+1;
-    out.push({...s,nums,max,upto,from,span,info:I,status:I?I.st:"",have:nums.filter(n=>n>=from&&n<=upto).length,missing,ok:missing.length===0,known:!!(s.tot||I)})});
+    out.push({...s,nums,max,upto,from,span,info:I,dropped,status:dropped?"dejada":I?I.st:"",have:nums.filter(n=>n>=from&&n<=upto).length,missing,ok:!dropped&&missing.length===0,known:!!(s.tot||I)})});
   out.sort((a,b)=>(b.ok-a.ok)||(b.have-a.have)||a.label.localeCompare(b.label,"es"));return out}
 let seriesMode="all";
 function renderSeries(){const g=document.getElementById("seriesGrid");if(!g)return;{const a=document.getElementById("seriesAsof");if(a)a.textContent=SERIES_ASOF}let S=detectSeries();
-  if(seriesMode==="ok")S=S.filter(s=>s.ok&&s.status!=="curso");if(seriesMode==="gap")S=S.filter(s=>!s.ok);if(seriesMode==="cur")S=S.filter(s=>s.status==="curso");
+  if(seriesMode==="ok")S=S.filter(s=>s.ok&&s.status!=="curso");if(seriesMode==="gap")S=S.filter(s=>s.missing.length);if(seriesMode==="cur")S=S.filter(s=>s.status==="curso");
   const fmtMiss=m=>m.length>8?m.slice(0,8).map(n=>"#"+n).join(", ")+` y ${m.length-8} más`:m.map(n=>"#"+n).join(", ");
   const pickD=L=>L.slice().sort((a,b)=>(b.fotos.length-a.fotos.length)||(b.firmado-a.firmado)||(!!b.imagen-!!a.imagen))[0];
   g.innerHTML=S.length?S.map(s=>{const top=Math.max(s.upto,s.max),nums=[];for(let n=s.from||1;n<=top;n++)nums.push(n);
@@ -3047,12 +3059,12 @@ function renderSeries(){const g=document.getElementById("seriesGrid");if(!g)retu
     const bk=books.map((b,i)=>{const o=i-(k-1)/2;return `<span class="sr2-bk${b.miss?" miss":""}" style="--o:${o.toFixed(2)};--a:${Math.round(Math.abs(o))};${b.u?`background-image:url('${esc(b.u)}')`:""}"><em>#${b.n}</em></span>`}).join("");
     const span=s.span||s.upto,cur=s.status==="curso";
     const seg=span<=40?`<div class="sr2-seg${cur?" open":""}">${nums.filter(n=>n<=s.upto).map(n=>`<i${s.byNum[n]&&s.byNum[n].length?' class="on"':""}></i>`).join("")}</div>`:`<div class="sr2-bar${cur?" open":""}"><i style="width:${Math.round(100*s.have/span)}%"></i></div>`;
-    const badge=s.status==="curso"?`<span class="sr2-tag cur">● En curso · último #${s.upto}</span>`:s.status==="fin"?`<span class="sr2-tag fin">Cerrada · ${s.upto} números</span>`:`<span class="sr2-tag unk">Sin datos de la serie</span>`;
+    const badge=s.dropped?`<span class="sr2-tag unk">Serie que dejé · hasta el #${s.max}</span>`:s.status==="curso"?`<span class="sr2-tag cur">● En curso · último #${s.upto}</span>`:s.status==="fin"?`<span class="sr2-tag fin">Cerrada · ${s.upto} números</span>`:`<span class="sr2-tag unk">Sin datos de la serie</span>`;
     const seal=s.ok?(cur?'<span class="sr2-seal cur">✓ Al día</span>':'<span class="sr2-seal">✓ Completa</span>'):"";
     return `<div class="sr2${s.ok?" ok":""}" role="button" tabindex="0" aria-label="${esc(s.label)}: ${s.have} de ${s.upto}">
       <div class="sr2-stage">${seal}<div class="sr2-books">${bk}</div><div class="sr2-plank"></div></div>
       <div class="sr2-body"><div class="sr2-top"><b>${esc(s.label)}</b><span>${s.have} / ${span}</span></div>${badge}${seg}
-        <div class="sr2-st">${s.ok?(cur?`Tienes todo lo publicado hasta ${SERIES_ASOF}`:s.status==="fin"?"La tienes entera":`Completa del #${s.from||1} al #${s.max}`):`Faltan: <em>${fmtMiss(s.missing)}</em>`}${s.info&&s.info.nota?`<div class="sr2-note">${esc(s.info.nota)}</div>`:""}</div></div></div>`}).join("")
+        <div class="sr2-st">${s.ok?(cur?`Tienes todo lo publicado hasta ${SERIES_ASOF}`:s.status==="fin"?"La tienes entera":`Completa del #${s.from||1} al #${s.max}`):s.missing.length?`Faltan: <em>${fmtMiss(s.missing)}</em>`:"Ya no la sigo"}${s.info&&s.info.nota?`<div class="sr2-note">${esc(s.info.nota)}</div>`:""}</div></div></div>`}).join("")
     :`<div class="fw-empty">No hay series en este filtro.</div>`;
   observeReveal(g);
   g.querySelectorAll(".sr2").forEach((el,i)=>{const go=()=>openShelf(S[i]);el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go()}})}
@@ -3158,12 +3170,13 @@ function splashEnd(t0){if(t0==null)return;const s=document.getElementById("splas
 let shelfSeries=null;
 function openShelf(s){shelfSeries=s;const ov=document.getElementById("shelfOv");
   document.getElementById("shelfTitle").textContent=s.label;
-  document.getElementById("shelfSub").textContent=`${s.have} de ${s.span||s.upto}${s.status==="curso"?(s.ok?" · al día ✓":` · faltan ${s.missing.length}`)+` · en publicación (último a la venta: #${s.upto}, ${SERIES_ASOF})`:(s.ok?" · completa ✓":` · faltan ${s.missing.length}`)+(s.status==="fin"?` · serie cerrada en el #${s.upto}`:"")}${s.info&&s.info.nota?" · "+s.info.nota:""}`;
+  document.getElementById("shelfSub").textContent=s.dropped?`${s.have} números · serie que dejé en el #${s.max}${s.missing.length?` · faltan ${s.missing.length} sueltos`:""}`:`${s.have} de ${s.span||s.upto}${s.status==="curso"?(s.ok?" · al día ✓":` · faltan ${s.missing.length}`)+` · en publicación (último a la venta: #${s.upto}, ${SERIES_ASOF})`:(s.ok?" · completa ✓":` · faltan ${s.missing.length}`)+(s.status==="fin"?` · serie cerrada en el #${s.upto}`:"")}${s.info&&s.info.nota?" · "+s.info.nota:""}`;
   const top=Math.max(s.upto,s.max),pick=L=>L.slice().sort((a,b)=>(b.fotos.length-a.fotos.length)||(b.firmado-a.firmado)||(!!b.imagen-!!a.imagen))[0];
   const list=[];let html="";
   for(let n=s.from||1;n<=top;n++){const L=s.byNum[n];
     if(L&&L.length){const d=pick(L);list.push(d);const u=(d.fotos&&d.fotos[0])?IMGW(d.fotos[0],320):(d.thumb||d.imagen);
       html+=`<button class="spine${d.firmado?" signed":""}" data-id="${d.id}" title="${esc(d.titulo||d.nombre)}">${u?`<span class="sp-img" style="background-image:url('${esc(u)}')"></span>`:""}<span class="sp-n">#${n}</span><span class="sp-t">${esc(s.label)}</span></button>`}
+    else if(s.dropped&&!s.missing.length)continue;
     else html+=`<div class="spine miss" aria-label="Falta el número ${n}"><span class="sp-n">#${n}</span><span class="sp-t">FALTA</span></div>`}
   const row=document.getElementById("shelfRow");row.innerHTML=html;
   row.querySelectorAll(".spine[data-id]").forEach(b=>b.onclick=()=>openModal(DATA.find(x=>x.id==b.dataset.id),list));
@@ -4016,7 +4029,7 @@ function udVol(p){if(!p||p.querySelector(".ud-volrow"))return;const r=document.c
 function uniHeroExtras(hero,u){const pool=uniPool();if(!pool.length)return;const set=new Set(pool);
   const star=(u.pics&&u.pics[0])||pool.find(d=>d.imagen);
   const last=pool.reduce((a,d)=>!a||d.id>a.id?d:a,null);
-  const S=seriesAll().filter(s=>s.items.some(d=>set.has(d))&&s.have>=2).sort((a,b)=>(b.have/(b.span||b.upto))-(a.have/(a.span||a.upto))||b.have-a.have);
+  const S=seriesAll().filter(s=>s.items.some(d=>set.has(d))&&s.have>=2&&!s.dropped).sort((a,b)=>(b.have/(b.span||b.upto))-(a.have/(a.span||a.upto))||b.have-a.have);
   const best=S[0];const img=d=>d?(d.thumb||d.imagen||(d.fotos||[])[0]||""):"";
   const box=document.createElement("div");box.className="uh-side";
   box.innerHTML=`${star?`<button type="button" class="uhs-star" data-a="star">${img(star)?`<img src="${esc(img(star))}" alt="" loading="lazy" onerror="this.remove()">`:""}<span><small>Pieza estrella</small><b>${esc(star.titulo||star.nombre)}</b></span></button>`:""}
@@ -4272,7 +4285,7 @@ let _nextKey="";
 function renderNext(){const blk=document.getElementById("nextBlock"),g=document.getElementById("nextGrid");if(!blk||!g)return;const key=DATA_VER+"|"+todayISO()+"|"+OWNER;if(_nextKey===key)return;_nextKey=key;
   const now=Date.now(),day=864e5;const S=seriesAll();const items=[];
   Object.keys(SERIES_INFO).forEach(lbl=>{const I=SERIES_INFO[lbl];if(I.st!=="curso"||!I.prox)return;const dt=parseF(I.prox.f);if(!dt)return;const dd=Math.round((dt.getTime()-now)/day);if(dd<-25||dd>50)return;
-    const s=S.find(x=>norm(x.label)===norm(lbl));items.push({lbl,I,dt,dd,s,month:/^\d{4}-\d{2}$/.test(I.prox.f)})});
+    const s=S.find(x=>norm(x.label)===norm(lbl));if(s&&s.dropped)return;items.push({lbl,I,dt,dd,s,month:/^\d{4}-\d{2}$/.test(I.prox.f)})});
   blk.hidden=!items.length;if(!items.length)return;items.sort((a,b)=>a.dt-b.dt);
   g.innerHTML=items.map(it=>{const u=it.s?lastCover(it.s):"";const out=it.dd<=0;const miss=it.s?it.s.missing.filter(n=>n<it.I.prox.n).length:0;
     return `<button type="button" class="nx${out?" out":""}" data-l="${esc(it.lbl)}"><span class="nx-cov">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:""}<span class="nx-n">#${it.I.prox.n}</span></span>
