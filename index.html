@@ -4379,17 +4379,19 @@ async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=
 async function tcgLive(code){if(TCGS.live[code])return TCGS.live[code];
   try{const c=JSON.parse(localStorage.getItem("mc-opt3-"+code)||"null");if(c&&Date.now()-c.t<864e5)return TCGS.live[code]=c.v}catch(_){}
   /* sets, mazos y promos a la vez: una carta de sobre puede tener además versiones promocionales en otro listado */
+  /* ojo: cuando un listado no tiene la carta, optcgapi contesta sin permiso CORS y el navegador lo da como fallo de red.
+     Por eso un fallo suelto no cuenta: solo hay «sin conexión» si no contesta ninguno o si alguno devuelve un error del servidor. */
   let j=[],net=false;
-  for(let t=0;t<2;t++){net=false;if(t)await new Promise(r=>setTimeout(r,900));
-    const R=await Promise.all(["sets","decks","promos"].map(async k=>{try{const r=await fetch(OPT_API.replace("/sets/","/"+k+"/")+encodeURIComponent(code)+"/");if(!r.ok){if(r.status>=500||r.status===429)net=true;return []}
-      const a=await r.json();return (Array.isArray(a)?a:[a]).filter(c=>c&&c.card_image_id)}catch(_){net=true;return []}}));
-    j=R.flat();if(!net)break}
-  if(!j.length||net&&!j.length){const e=new Error(net?"La base de datos de cartas no responde":"No encuentro la carta "+code);e.net=net;throw e}
+  for(let t=0;t<2;t++){let ok=0,bad=0;if(t)await new Promise(r=>setTimeout(r,900));
+    const R=await Promise.all(["sets","decks","promos"].map(async k=>{try{const r=await fetch(OPT_API.replace("/sets/","/"+k+"/")+encodeURIComponent(code)+"/");if(!r.ok){if(r.status>=500||r.status===429)bad++;else ok++;return []}
+      ok++;const a=await r.json();return (Array.isArray(a)?a:[a]).filter(c=>c&&c.card_image_id)}catch(_){return []}}));
+    j=R.flat();net=bad>0||!ok;if(!net)break}
+  if(!j.length){const e=new Error(net?"La base de datos de cartas no responde":"No encuentro la carta "+code);e.net=net;throw e}
   const v=j.map(c=>({variante:c.card_image_id,code:c.card_set_id,name:c.card_name,set:c.set_id,set_name:c.set_name,rarity:c.rarity,color:c.card_color,type:c.card_type,
     img_src:c.card_image,usd:c.market_price,cost:c.card_cost,power:c.card_power,attr:c.attribute,text:c.card_text}));
   {const n={};v.forEach(c=>{n[c.variante]=(n[c.variante]||0)+1;if(n[c.variante]>1)c.variante+="~"+n[c.variante]})}   /* dos versiones con el mismo identificador (p. ej. Reprint y SP, o carta y su promo) */
   if(!net)try{localStorage.setItem("mc-opt3-"+code,JSON.stringify({t:Date.now(),v}))}catch(_){}
-  return net?v:TCGS.live[code]=v}
+  return TCGS.live[code]=v}
 /* catálogo oficial (lo prepara la tarea nocturna): cartas y versiones que optcgapi no tiene. Sus claves acaban en «~o» */
 let TCG_CAT=null;
 async function tcgCat(){if(TCG_CAT)return TCG_CAT;try{const r=await fetch("tcg-cat.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(j&&j.cards)TCG_CAT=j.cards}}catch(_){}return TCG_CAT||{}}
