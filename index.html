@@ -1295,54 +1295,108 @@ body:not(.has-tcg) [data-view="tcg"]{display:none!important}
 @keyframes tcgsp{to{transform:rotate(360deg)}}
 .tcg-empty h3{font-family:var(--disp);font-size:22px;color:var(--text);margin:18px 0 8px}.tcg-empty p{max-width:460px;margin:0 auto 18px}
 .tcg-empty-c{width:96px;height:134px;margin:0 auto;border-radius:10px;border:2px dashed var(--gold-deep);background:repeating-linear-gradient(135deg,rgba(var(--gold-rgb),.06) 0 8px,transparent 8px 16px)}
-.tcg-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.tcg-kpis .kpi{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))}
-.tcg-kpis .kpi b{display:block;font-family:var(--disp);font-size:24px}.tcg-kpis .kpi span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tcg-top{display:flex!important;align-items:center;gap:12px;cursor:pointer}.tcg-top img{width:44px;height:61px;border-radius:5px;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.5)}
-.tcg-top b{font-size:15px!important;line-height:1.2}
-.tcg-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+/* portada de la carpeta */
+.tcg-hero{position:relative;display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:26px 30px;margin-bottom:20px;border-radius:26px;border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(70% 120% at 18% 50%,color-mix(in srgb,var(--cc,var(--gold)) 22%,transparent),transparent 62%),radial-gradient(90% 90% at 100% 0%,rgba(var(--gold-rgb),.09),transparent 60%),linear-gradient(180deg,var(--panel-2),var(--panel))}
+.tcg-hero::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(var(--gold-rgb),.08)}
+.th-stage{position:relative;height:330px;perspective:1100px}
+.th-c{position:absolute;left:50%;top:50%;width:200px;aspect-ratio:63/88;margin:-140px 0 0 -100px;padding:0;border:0;background:#141418;border-radius:11px;overflow:hidden;cursor:pointer;
+  box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s;animation:thIn .7s cubic-bezier(.2,.8,.2,1) both}
+.th-c img{width:100%;height:100%;object-fit:cover;display:block}
+.th-c0{z-index:3;transform:translate3d(0,0,0) rotate(-3deg);box-shadow:0 28px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1),0 0 60px color-mix(in srgb,var(--cc,var(--gold)) 38%,transparent)}
+.th-c1{z-index:2;transform:translate3d(-74px,10px,0) rotate(-15deg) scale(.9);animation-delay:.08s;filter:brightness(.78)}
+.th-c2{z-index:1;transform:translate3d(78px,12px,0) rotate(11deg) scale(.9);animation-delay:.16s;filter:brightness(.78)}
+.th-stage:hover .th-c0{transform:translate3d(0,-8px,0) rotate(0deg) scale(1.04)}
+.th-stage:hover .th-c1{transform:translate3d(-108px,14px,0) rotate(-19deg) scale(.9);filter:brightness(.9)}
+.th-stage:hover .th-c2{transform:translate3d(112px,16px,0) rotate(15deg) scale(.9);filter:brightness(.9)}
+@keyframes thIn{from{opacity:0;margin-top:-110px}to{opacity:1;margin-top:-140px}}
+.th-info{position:relative;min-width:0}
+.th-lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.th-val{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.03em;margin:8px 0 6px;
+  background:linear-gradient(100deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.th-sub{font-size:13px;color:var(--muted);min-height:18px}
+.th-stats{display:flex;gap:26px;margin:20px 0 18px;flex-wrap:wrap}
+.th-stats div{display:flex;flex-direction:column;gap:2px}.th-stats b{font-family:var(--disp);font-size:26px;line-height:1}
+.th-stats span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.th-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06);gap:2px}
+.th-bar i{display:block;height:100%;background:var(--rc);border-radius:2px;min-width:6px}
+.th-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.th-leg span{display:inline-flex;align-items:center;gap:6px}.th-leg i{width:8px;height:8px;border-radius:50%;background:var(--rc)}.th-leg b{color:var(--text);font-weight:700}
+.th-gem{display:flex;align-items:center;gap:12px;width:100%;margin-top:20px;padding:11px 14px;border-radius:14px;border:1px solid rgba(var(--gold-rgb),.28);background:rgba(var(--gold-rgb),.06);color:var(--text);cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.th-gem:hover{background:rgba(var(--gold-rgb),.12);border-color:var(--gold)}
+.th-gem svg{width:20px;height:20px;flex:none;color:var(--gold-hi)}.th-gem div{min-width:0;flex:1}
+.th-gem small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.th-gem b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.th-gem em{font-style:normal;font-family:var(--mono);font-weight:700;color:var(--gold-hi);font-size:14px}
+/* herramientas */
+.tcg-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .tcg-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1}
-.tcg-chip{font-family:var(--mono);font-size:11px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-.tcg-chip.on{border-color:var(--gold);color:var(--gold-hi);background:rgba(var(--gold-rgb),.1)}
-.tcg-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:var(--dc);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
-.tcg-dot.on{border-color:#fff}
-.tcg-binder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:18px;padding:18px;border-radius:22px;border:1px solid var(--line);
-  background:radial-gradient(120% 80% at 50% 0%,rgba(var(--gold-rgb),.05),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px),var(--panel)}
-.tcg-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;color:var(--text);cursor:pointer;text-align:left;perspective:800px}
-.tc-img{position:relative;display:block;aspect-ratio:63/88;border-radius:10px;overflow:hidden;background:#141418;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);
+.tcg-chip{font-family:var(--mono);font-size:11px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.tcg-chip:hover{color:var(--text)}.tcg-chip.on{border-color:var(--gold);color:var(--gold-hi);background:rgba(var(--gold-rgb),.1)}
+.tcg-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:var(--dc);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);transition:transform .2s}
+.tcg-dot:hover{transform:scale(1.12)}.tcg-dot.on{border-color:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 0 14px var(--dc)}
+/* hojas de la carpeta */
+.tcg-binder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,196px),1fr));gap:14px;padding:16px;border-radius:24px;border:1px solid var(--line);
+  background:radial-gradient(120% 70% at 50% 0%,rgba(var(--gold-rgb),.06),transparent 60%),var(--panel)}
+.tcg-card{position:relative;display:flex;flex-direction:column;gap:9px;padding:10px 10px 12px;border:1px solid rgba(255,255,255,.05);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  color:var(--text);cursor:pointer;text-align:left;perspective:900px;transition:border-color .25s,background .25s;animation:tcgIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes tcgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tcg-card:hover{border-color:color-mix(in srgb,var(--cc) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 10%,transparent),rgba(255,255,255,.01))}
+.tc-img{position:relative;display:block;aspect-ratio:63/88;border-radius:9px;overflow:hidden;background:#141418;box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.07);
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;transform-style:preserve-3d}
-.tcg-card:hover .tc-img{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px var(--cc),0 0 26px color-mix(in srgb,var(--cc) 40%,transparent)}
-.tc-img img{width:100%;height:100%;object-fit:cover}.tc-img em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:var(--mono);color:var(--muted)}
-.tc-shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:overlay}
-.tcg-card:hover .tc-shine{opacity:1}
-.tcg-card.holo .tc-shine{opacity:.55;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 40%),linear-gradient(115deg,transparent 20%,rgba(255,0,180,.22) 35%,rgba(0,220,255,.22) 50%,rgba(255,230,0,.22) 65%,transparent 80%);background-size:100% 100%,250% 250%;background-position:center,var(--mx,50%) var(--my,50%);mix-blend-mode:color-dodge}
-.tcg-card.holo:hover .tc-shine{opacity:.9}
-.tc-qty{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.75);color:var(--gold-hi);padding:2px 7px;border-radius:7px}
-.tc-b{display:flex;flex-direction:column;gap:2px;padding:0 2px}
-.tc-name{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tc-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.tc-price{font-family:var(--mono);font-size:13px;color:var(--gold-hi);font-weight:700}
+.tcg-card:hover .tc-img{box-shadow:0 20px 42px rgba(0,0,0,.62),0 0 0 1px var(--cc),0 0 30px color-mix(in srgb,var(--cc) 42%,transparent)}
+.tc-img img{width:100%;height:100%;object-fit:cover;display:block}.tc-img em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:var(--mono);color:var(--muted)}
+.tc-shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 45%)}
+.tcg-card:hover .tc-shine{opacity:1;mix-blend-mode:overlay}
+.tcg-card.foil .tc-shine,.tcm-card.foil .tc-shine{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 40%),linear-gradient(115deg,transparent 22%,rgba(255,224,130,.3) 40%,rgba(255,255,255,.26) 50%,rgba(255,224,130,.3) 60%,transparent 78%);background-size:100% 100%,260% 260%;background-position:center,var(--mx,50%) var(--my,50%)}
+.tcg-card.holo .tc-shine,.tcm-card.holo .tc-shine{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 40%),linear-gradient(115deg,transparent 20%,rgba(255,0,180,.24) 35%,rgba(0,220,255,.24) 50%,rgba(255,230,0,.24) 65%,transparent 80%);background-size:100% 100%,250% 250%;background-position:center,var(--mx,50%) var(--my,50%)}
+.tcg-card.foil:hover .tc-shine,.tcg-card.holo:hover .tc-shine{mix-blend-mode:color-dodge}
+.tcg-card.foil .tc-img,.tcg-card.holo .tc-img{box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent)}
+.tc-rar{position:absolute;top:7px;left:7px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:rgba(8,8,10,.82);color:var(--rc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,transparent)}
+.tc-qty{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(8,8,10,.82);color:var(--gold-hi);padding:3px 7px;border-radius:6px}
+.tc-b{display:flex;flex-direction:column;gap:3px;padding:0 2px;min-width:0}
+.tc-name{font-size:13.5px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc-meta{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px}
+.tc-price{font-family:var(--mono);font-size:14px;color:var(--gold-hi);font-weight:700}.tc-code{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .tcg-note{font-size:11.5px;color:var(--muted);margin-top:14px}
-@media(max-width:800px){.tcg-kpis{grid-template-columns:1fr 1fr}.tcg-binder{gap:12px;padding:12px}}
+@media(max-width:800px){.tcg-hero{grid-template-columns:1fr;padding:18px 16px 20px;gap:10px;border-radius:22px}.th-stage{height:250px}.th-c{width:150px;margin:-105px 0 0 -75px}
+  @keyframes thIn{from{opacity:0;margin-top:-85px}to{opacity:1;margin-top:-105px}}
+  .th-c1{transform:translate3d(-62px,8px,0) rotate(-15deg) scale(.9)}.th-c2{transform:translate3d(64px,10px,0) rotate(11deg) scale(.9)}
+  .th-info{text-align:center}.th-stats{justify-content:center;gap:22px;margin:16px 0}.th-leg{justify-content:center}.th-gem{text-align:left}
+  .tcg-binder{gap:8px;padding:8px;border-radius:18px}.tcg-card{padding:7px 7px 10px;border-radius:13px}.tc-name{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.tcg-card,.th-c{animation:none}}
 /* ficha de carta */
-.tcg-ov .x-box{width:min(920px,100%)}
-.tcg-m{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;padding:24px;overflow:auto}
-.tcm-img{display:flex;justify-content:center;align-items:flex-start;perspective:1000px}
-.tcm-card{position:relative;width:min(340px,100%);aspect-ratio:63/88;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.65);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
-.tcm-card img{width:100%;height:100%;object-fit:cover}.tcm-card .tc-shine{opacity:.6}
-.tcm-info h3{font-family:var(--disp);font-size:28px;line-height:1.1;margin:8px 0 10px}
-.tcm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.tcm-tags span{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tcg-ov .x-box{width:min(980px,100%)}
+.tcg-m{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);overflow:auto}
+.tcm-img{position:relative;display:flex;justify-content:center;align-items:center;padding:34px 26px;perspective:1000px;
+  background:radial-gradient(75% 60% at 50% 46%,color-mix(in srgb,var(--cc,var(--gold)) 36%,transparent),transparent 72%),linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.05))}
+.tcm-card{position:relative;width:min(330px,100%);aspect-ratio:63/88;border-radius:14px;overflow:hidden;background:#141418;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1),0 0 70px color-mix(in srgb,var(--cc,var(--gold)) 30%,transparent);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s;animation:tcmIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tcmIn{from{opacity:0;transform:translateY(18px) rotateY(-16deg) scale(.94)}to{opacity:1;transform:none}}
+.tcm-card img{width:100%;height:100%;object-fit:cover;display:block}.tcm-card .tc-shine{opacity:.65;mix-blend-mode:overlay}
+.tcm-card.foil .tc-shine,.tcm-card.holo .tc-shine{mix-blend-mode:color-dodge;opacity:.8}
+.tcm-info{padding:28px 28px 26px 6px;min-width:0}
+.tcm-info h3{font-family:var(--disp);font-size:30px;line-height:1.08;letter-spacing:-.02em;margin:8px 40px 4px 0}
+.tcm-var{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tcm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}.tcm-tags span{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tcm-tags .tcm-rar{color:var(--rc);border-color:color-mix(in srgb,var(--rc) 50%,transparent);font-weight:700}
 .tcm-col{border-color:var(--dc)!important;color:#fff!important;background:color-mix(in srgb,var(--dc) 30%,transparent)}
+.tcm-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tcm-stats div{flex:1;min-width:76px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05)}
+.tcm-stats b{display:block;font-family:var(--disp);font-size:19px;line-height:1.1}
 .tcm-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.tcm-prices>div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);display:flex;flex-direction:column;gap:3px}
-.tcm-prices small,.tcm-hist small,.tcm-facts small,.tcm-match small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tcm-prices b{font-family:var(--disp);font-size:24px;color:var(--gold-hi)}.tcm-prices em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.tcm-prices>div{padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);display:flex;flex-direction:column;gap:3px}
+.tcm-prices>div.main{border-color:rgba(var(--gold-rgb),.4);background:linear-gradient(180deg,rgba(var(--gold-rgb),.1),rgba(var(--gold-rgb),.02))}
+.tcm-prices small,.tcm-hist small,.tcm-facts small,.tcm-match small,.tcm-stats small,.tcm-text small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tcm-prices b{font-family:var(--disp);font-size:26px;color:var(--gold-hi)}.tcm-prices em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.tcm-text{margin-bottom:14px}.tcm-text p{margin-top:6px;font-size:13px;line-height:1.55;color:color-mix(in srgb,var(--text) 82%,transparent);padding-left:12px;border-left:2px solid color-mix(in srgb,var(--cc,var(--gold)) 70%,transparent)}
+.tcm-text p mark{background:rgba(var(--gold-rgb),.14);color:var(--gold-hi);font-family:var(--mono);font-size:11px;padding:1px 5px;border-radius:5px;white-space:nowrap}
 .tcm-hist{margin-bottom:14px}.tcg-spark{width:100%;height:70px;display:block;margin-top:6px}.tcm-hr{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted)}
-.tcm-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:16px}.tcm-facts b{display:block;font-size:14px;font-weight:600}
+.tcm-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;margin-bottom:16px}.tcm-facts b{display:block;font-size:14px;font-weight:600}.tcm-facts .w{grid-column:1/-1}
 .tcm-act{display:flex;gap:8px;flex-wrap:wrap}
-.tcm-match{margin-top:16px;display:flex;flex-direction:column;gap:6px}.tcm-match select{font:inherit;font-size:13px;color:var(--text);background:var(--panel-2);border:1px solid var(--gold-deep);border-radius:10px;padding:9px 10px}
+.tcm-match{margin-top:16px;display:flex;flex-direction:column;gap:6px}.tcm-match select{font:inherit;font-size:13px;color:var(--text);background:var(--panel-2);border:1px solid var(--gold-deep);border-radius:10px;padding:9px 10px;max-width:100%}
 .tcm-cm{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:700px){.tcg-m{grid-template-columns:1fr;padding:16px;gap:16px}.tcm-card{width:min(240px,70vw)}.tcm-info h3{font-size:23px}}
+@media(max-width:700px){.tcg-m{grid-template-columns:1fr}.tcm-img{padding:22px 16px 18px}.tcm-card{width:min(230px,64vw)}.tcm-info{padding:4px 16px 22px}.tcm-info h3{font-size:24px;margin-right:0}.tcm-facts{grid-template-columns:1fr 1fr}}
 /* añadir carta */
 .ta-row{display:flex;gap:8px}.ta-row input{flex:1;font:inherit;font-size:16px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
 .ta-row input:focus{border-color:var(--gold)}
@@ -1930,7 +1984,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Edición especial":"Special edition","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -4350,65 +4404,86 @@ const tcgColors=c=>String(c&&c.color||"").split(/[\/\s]+/).filter(Boolean);
 const fmtE=n=>n==null?"—":n.toLocaleString(LOCALE,{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const fmtD=n=>n==null?"—":"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const RAR_ORDER=["SEC","SR","SP","TR","L","R","UC","C","P"];
+const TCG_RAR={SEC:"#f0d48a",SP:"#ff8ad1",TR:"#ff8ad1",SR:"#cdbbff",L:"#ff7a6b",R:"#6fb1ff",UC:"#6fd3a0",C:"#9a9aa6",PR:"#ffb057",P:"#ffb057"};
+const tcgRar=c=>String(c&&c.rarity||"").trim().toUpperCase().split(/\s+/)[0];
+/* nombre limpio + versión: «Monkey.D.Luffy (024)» → Monkey.D.Luffy · «Shanks (Parallel)» → Shanks + Parallel */
+function tcgNm(c,x){let n=String(c&&c.name||x&&x.codigo||"").replace(/\s*-\s*[A-Z]{1,4}\d{0,2}-\d{1,3}\s*$/,"").trim(),sub="";
+  const m=n.match(/^(.*?)\s*\(([^)]*)\)\s*$/);if(m){n=m[1].trim();if(!/^\d{1,3}$/.test(m[2]))sub=m[2].trim()}
+  if(!sub&&c&&c.own)sub=(x&&x.notas)||"Edición especial";return {n:n||(x&&x.codigo)||"",sub}}
+const tcgFx=(k,c)=>(/_p\d|_r\d|_m\d/.test(k)||/parallel|alternate|manga|special/i.test(c&&c.name||""))?" holo":/^(SEC|SP|TR|L)$/.test(tcgRar(c))?" foil":"";
+const tcgShow=v=>v.eur?fmtE(v.eur):v.usd?fmtD(v.usd):"—";
+function tcgTilt(el,ax,ay){el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    el.style.setProperty("--rx",((py-.5)*-ax).toFixed(2)+"deg");el.style.setProperty("--ry",((px-.5)*ay).toFixed(2)+"deg");el.style.setProperty("--mx",(px*100).toFixed(1)+"%");el.style.setProperty("--my",(py*100).toFixed(1)+"%")});
+  el.addEventListener("pointerleave",()=>{el.style.removeProperty("--rx");el.style.removeProperty("--ry")})}
 async function renderTCG(force){const box=document.getElementById("tcgBox");if(!box)return;
   if(!TCGS.loaded||force){box.innerHTML=`<div class="tcg-load"><span class="tcg-spin"></span>Cargando tus cartas…</div>`;await tcgLoad(force)}
   const R=TCGS.rows;const own=OWNER;
   if(!R.length){box.innerHTML=`<div class="tcg-empty"><div class="tcg-empty-c"></div><h3>${own?"Tu carpeta de cartas está vacía":"Aún no hay cartas"}</h3><p>${own?"Añade tu primera carta con su código (por ejemplo OP01-120). Yo me encargo de la imagen y del precio.":"Muy pronto aquí estarán las cartas de One Piece de la colección."}</p>${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>`;
     box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);return}
-  const items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null}));
-  let tE=0,tD=0,nC=0;items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur)tE+=v.eur*x.cantidad;if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
-  const top=items.slice().sort((a,b)=>(tcgVal(b.x,b.c).eur||tcgVal(b.x,b.c).usd||0)-(tcgVal(a.x,a.c).eur||tcgVal(a.x,a.c).usd||0))[0];
+  const items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo}));
+  let tE=0,tD=0,nC=0,nE=0;items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur){tE+=v.eur*x.cantidad;nE++}if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
+  const val=i=>{const v=tcgVal(i.x,i.c);return v.eur||(v.usd?v.usd*.92:0)};
+  const ranked=items.slice().sort((a,b)=>val(b)-val(a)),top=ranked[0];
   const sets=[...new Set(items.map(i=>i.c&&i.c.set).filter(Boolean))].sort();const cols=[...new Set(items.flatMap(i=>tcgColors(i.c)))].sort();
   const F=TCGS.filter;let L=items.filter(i=>(!F.set||(i.c&&i.c.set)===F.set)&&(!F.color||tcgColors(i.c).includes(F.color)));
-  const val=i=>{const v=tcgVal(i.x,i.c);return v.eur||(v.usd?v.usd*.92:0)};
   L.sort(F.sort==="codigo"?(a,b)=>a.x.codigo.localeCompare(b.x.codigo)||a.x.variante.localeCompare(b.x.variante):F.sort==="reciente"?(a,b)=>b.x.row-a.x.row:(a,b)=>val(b)-val(a));
   const made=TCGS.json&&TCGS.json.made;
-  box.innerHTML=`<div class="tcg-kpis">
-      <div class="kpi"><b>${nC}</b><span>Cartas</span></div>
-      <div class="kpi"><b>${tE?fmtE(tE):"—"}</b><span>Valor Cardmarket</span></div>
-      <div class="kpi"><b>${tD?fmtD(tD):"—"}</b><span>Valor TCGplayer</span></div>
-      <div class="kpi tcg-top"${top?` data-k="${esc(top.x.variante||top.x.codigo)}"`:""}>${top&&top.c?`<img src="${esc(tcgImg(top.c))}" alt="" loading="lazy">`:""}<div><b>${top&&top.c?esc(top.c.name):"—"}</b><span>La joya de la carpeta</span></div></div></div>
+  const allE=nE===items.length&&tE>0,main=allE?fmtE(tE):tD?fmtD(tD):tE?fmtE(tE):"—";
+  const sub=allE?(tD?`Cardmarket · en TCGplayer ${fmtD(tD)}`:"Cardmarket"):tD?(tE?`TCGplayer · en Cardmarket ${fmtE(tE)} (${nE} de ${items.length})`:"Según TCGplayer"):"";
+  const rc={};items.forEach(i=>{const r=tcgRar(i.c)||"?";rc[r]=(rc[r]||0)+i.x.cantidad});
+  const rk=Object.keys(rc).sort((a,b)=>{const ia=RAR_ORDER.indexOf(a),ib=RAR_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+  const colOf=c=>TCG_COL[tcgColors(c)[0]]||"var(--gold)";
+  const fan=ranked.filter(i=>i.c&&tcgImg(i.c)).slice(0,3);
+  box.innerHTML=`<div class="tcg-hero" style="--cc:${top&&top.c?colOf(top.c):"var(--gold)"}">
+      <div class="th-stage">${fan.map((i,j)=>`<button type="button" class="th-c th-c${j}" data-k="${esc(i.k)}" data-row="${i.x.row}" aria-label="${esc(tcgNm(i.c,i.x).n)}"><img src="${esc(tcgImg(i.c))}" alt="" decoding="async"></button>`).reverse().join("")}</div>
+      <div class="th-info"><div class="th-lab">Valor de la carpeta</div><div class="th-val">${main}</div><div class="th-sub">${sub}</div>
+        <div class="th-stats"><div><b>${nC}</b><span>Cartas</span></div><div><b>${items.length}</b><span>Distintas</span></div><div><b>${sets.length||1}</b><span>Colecciones</span></div></div>
+        <div class="th-bar">${rk.map(r=>`<i style="flex:${rc[r]};--rc:${TCG_RAR[r]||"#777"}" title="${esc(r)}"></i>`).join("")}</div>
+        <div class="th-leg">${rk.map(r=>`<span style="--rc:${TCG_RAR[r]||"#777"}"><i></i>${esc(r)} <b>${rc[r]}</b></span>`).join("")}</div>
+        ${top&&top.c?`<button type="button" class="th-gem" data-k="${esc(top.k)}" data-row="${top.x.row}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></svg><div><small>La joya de la carpeta</small><b>${esc(tcgNm(top.c,top.x).n)}</b></div><em>${tcgShow(tcgVal(top.x,top.c))}</em></button>`:""}</div></div>
     <div class="tcg-tools"><div class="seg" id="tcgSort">${[["valor","Más valiosas"],["codigo","Por código"],["reciente","Recientes"]].map(([k,t])=>`<button data-s="${k}"${F.sort===k?' class="on"':""}>${t}</button>`).join("")}</div>
       <div class="tcg-chips">${sets.length>1?`<button class="tcg-chip${!F.set?" on":""}" data-set="">Todas</button>${sets.map(s=>`<button class="tcg-chip${F.set===s?" on":""}" data-set="${esc(s)}">${esc(s)}</button>`).join("")}`:""}
-        ${cols.length>1?cols.map(c=>`<button class="tcg-dot${F.color===c?" on":""}" data-col="${esc(c)}" style="--dc:${TCG_COL[c]||"#999"}" title="${esc(c)}"></button>`).join(""):""}</div>
+        ${cols.length>1?cols.map(c=>`<button class="tcg-dot${F.color===c?" on":""}" data-col="${esc(c)}" style="--dc:${TCG_COL[c]||"#999"}" title="${esc(c)}" aria-label="${esc(c)}"></button>`).join(""):""}</div>
       ${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>
-    <div class="tcg-binder">${L.map(({x,c})=>{const v=tcgVal(x,c);const k=x.variante||x.codigo;const alt=/_p\d|_r\d|_m\d/.test(k)||/parallel|alternate|manga/i.test(c&&c.name||"");
-      return `<button type="button" class="tcg-card${alt?" holo":""}" data-k="${esc(k)}" data-row="${x.row}" style="--cc:${TCG_COL[tcgColors(c)[0]]||"#d4af37"}">
-        <span class="tc-img">${c?`<img src="${esc(tcgImg(c))}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:`<em>${esc(x.codigo)}</em>`}<i class="tc-shine"></i>${x.cantidad>1?`<b class="tc-qty">×${x.cantidad}</b>`:""}</span>
-        <span class="tc-b"><span class="tc-name">${esc(c?c.name:x.codigo)}</span><span class="tc-meta">${esc(x.codigo)}${c&&c.rarity?` · ${esc(c.rarity)}`:""}</span>
-        <span class="tc-price">${v.eur?fmtE(v.eur):v.usd?fmtD(v.usd):"—"}</span></span></button>`}).join("")}</div>
+    <div class="tcg-binder">${L.map(({x,c,k},i)=>{const v=tcgVal(x,c),nm=tcgNm(c,x),r=tcgRar(c);
+      return `<button type="button" class="tcg-card${tcgFx(k,c)}" data-k="${esc(k)}" data-row="${x.row}" style="--cc:${TCG_COL[tcgColors(c)[0]]||"#d4af37"};--rc:${TCG_RAR[r]||"#9a9aa6"};--i:${Math.min(i,18)}">
+        <span class="tc-img">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}" loading="lazy" decoding="async" onerror="this.remove()">`:`<em>${esc(x.codigo)}</em>`}<i class="tc-shine"></i>${r?`<b class="tc-rar">${esc(r)}</b>`:""}${x.cantidad>1?`<b class="tc-qty">×${x.cantidad}</b>`:""}</span>
+        <span class="tc-b"><span class="tc-name">${esc(nm.n)}</span><span class="tc-meta">${esc(nm.sub||(c&&c.set_name)||"")}</span>
+        <span class="tc-foot"><span class="tc-price">${tcgShow(v)}</span><span class="tc-code">${esc(x.codigo)}</span></span></span></button>`}).join("")}</div>
     <p class="tcg-note">Precios: Cardmarket (tendencia, en €) y TCGplayer (en $). ${made?`Actualizados el ${esc(made)}.`:"Los precios de Cardmarket se actualizan cada noche."} Imágenes y datos: optcgapi.com.</p>`;
   box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);
   box.querySelectorAll("#tcgSort button").forEach(b=>b.onclick=()=>{F.sort=b.dataset.s;renderTCG()});
   box.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{F.set=b.dataset.set;renderTCG()});
   box.querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{F.color=F.color===b.dataset.col?"":b.dataset.col;renderTCG()});
-  box.querySelectorAll(".tcg-card").forEach(b=>{b.onclick=()=>openTcgCard(b.dataset.k,+b.dataset.row);
-    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;b.style.setProperty("--rx",((py-.5)*-12).toFixed(2)+"deg");b.style.setProperty("--ry",((px-.5)*14).toFixed(2)+"deg");b.style.setProperty("--mx",(px*100).toFixed(1)+"%");b.style.setProperty("--my",(py*100).toFixed(1)+"%")});
-    b.addEventListener("pointerleave",()=>{b.style.removeProperty("--rx");b.style.removeProperty("--ry")})});
-  const tp=box.querySelector(".tcg-top[data-k]");if(tp)tp.onclick=()=>openTcgCard(tp.dataset.k);
-  observeReveal(box)}
+  box.querySelectorAll(".tcg-card").forEach(b=>{b.onclick=()=>openTcgCard(b.dataset.k,+b.dataset.row);tcgTilt(b,12,14)});
+  box.querySelectorAll(".th-c,.th-gem").forEach(b=>b.onclick=()=>openTcgCard(b.dataset.k,+b.dataset.row))}
 function sparkSVG(H){if(!H||H.length<2)return "";const P=H.map(h=>h[1]||h[2]||0).filter(v=>v>0);if(P.length<2)return "";
   const mn=Math.min(...P),mx=Math.max(...P),W=300,Hh=70,sx=W/(P.length-1),sy=v=>Hh-6-(mx===mn?.5:(v-mn)/(mx-mn))*(Hh-12);
   const d=P.map((v,i)=>`${i?"L":"M"}${(i*sx).toFixed(1)},${sy(v).toFixed(1)}`).join("");
   return `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="tcg-spark"><path d="${d} L${W},${Hh} L0,${Hh}Z" fill="rgba(var(--gold-rgb),.14)"/><path d="${d}" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg>`}
 function openTcgCard(k,row){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&(!row||r.row===row))||TCGS.rows.find(r=>(r.variante||r.codigo)===k);const c=TCGS.cards[k];if(!x)return;
   const v=tcgVal(x,c),H=(TCGS.json&&TCGS.json.hist&&TCGS.json.hist[k])||[];const ov=document.getElementById("tcgOv");
-  const cm=c&&c.cm,cand=(c&&c.cand)||[];
-  ov.querySelector(".tcg-m").innerHTML=`<div class="tcm-img"><div class="tcm-card" id="tcmCard">${c?`<img src="${esc(tcgImg(c))}" alt="${esc(c.name)}">`:""}<i class="tc-shine"></i></div></div>
+  const cm=c&&c.cm,cand=(c&&c.cand)||[],nm=tcgNm(c,x),r=tcgRar(c),ap=cm&&cm.aprox?"≈ ":"";
+  const txt=c&&c.text?esc(String(c.text)).replace(/\[([^\]]{1,40})\]/g,"<mark>$1</mark>"):"";
+  const st=[["Coste",c&&c.cost],["Poder",c&&c.power],["Atributo",c&&c.attr]].filter(f=>f[1]!=null&&f[1]!==""&&f[1]!=="NULL");
+  const box=ov.querySelector(".tcg-m");box.style.setProperty("--cc",TCG_COL[tcgColors(c)[0]]||"var(--gold)");
+  box.innerHTML=`<div class="tcm-img"><div class="tcm-card${tcgFx(k,c)}" id="tcmCard">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}">`:""}<i class="tc-shine"></i></div></div>
     <div class="tcm-info"><div class="eyebrow" style="margin:0">${esc(x.codigo)}${c&&c.set_name?` · ${esc(c.set_name)}`:""}</div>
-      <h3>${esc(c?c.name:x.codigo)}</h3>
-      <div class="tcm-tags">${c&&c.rarity?`<span>${esc(c.rarity)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
-      <div class="tcm-prices"><div><small>Cardmarket · tendencia</small><b>${v.eur?fmtE(v.eur):"—"}</b>${c&&c.eur&&c.eur.avg30?`<em>media 30 días ${fmtE(c.eur.avg30)}</em>`:""}${c&&c.eur&&c.eur.low?`<em>desde ${fmtE(c.eur.low)}</em>`:""}</div>
-        <div><small>TCGplayer · mercado</small><b>${v.usd?fmtD(v.usd):"—"}</b></div></div>
+      <h3>${esc(nm.n)}</h3>${nm.sub?`<div class="tcm-var">${esc(nm.sub)}</div>`:""}
+      <div class="tcm-tags">${r?`<span class="tcm-rar" style="--rc:${TCG_RAR[r]||"#9a9aa6"}">${esc(r)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
+      <div class="tcm-prices"><div${v.eur?' class="main"':""}><small>Cardmarket · tendencia</small><b>${v.eur?ap+fmtE(v.eur):"—"}</b>${c&&c.eur&&c.eur.avg30?`<em>media 30 días ${fmtE(c.eur.avg30)}</em>`:""}${c&&c.eur&&c.eur.low?`<em>desde ${fmtE(c.eur.low)}</em>`:""}</div>
+        <div${!v.eur&&v.usd?' class="main"':""}><small>TCGplayer · mercado</small><b>${v.usd?fmtD(v.usd):"—"}</b></div></div>
       ${H.length>1?`<div class="tcm-hist"><small>Evolución del precio</small>${sparkSVG(H)}<div class="tcm-hr"><span>${esc(H[0][0])}</span><span>${esc(H[H.length-1][0])}</span></div></div>`:""}
-      <div class="tcm-facts">${[["Cantidad",x.cantidad],["Idioma",x.idioma],["Estado",x.estado],["Notas",x.notas]].filter(f=>f[1]).map(f=>`<div><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>
+      ${st.length?`<div class="tcm-stats">${st.map(f=>`<div><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>`:""}
+      ${txt?`<div class="tcm-text"><small>Efecto</small><p>${txt}</p></div>`:""}
+      <div class="tcm-facts">${[["Cantidad",x.cantidad],["Idioma",x.idioma],["Estado",x.estado],["Notas",x.notas,1]].filter(f=>f[1]).map(f=>`<div${f[2]?' class="w"':""}><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>
       <div class="tcm-act"><a class="x-btn" target="_blank" rel="noopener" href="https://www.cardmarket.com/es/OnePiece/Products/Search?searchString=${encodeURIComponent(x.codigo)}">Ver en Cardmarket ↗</a>
         ${OWNER?`<button type="button" class="x-btn ghost" id="tcmDel">Quitar de mi carpeta</button>`:""}</div>
-      ${OWNER&&!cm&&cand.length?`<div class="tcm-match"><small>¿Cuál es tu carta en Cardmarket? Elige para tener su precio en €:</small><select id="tcmCm"><option value="">— elegir —</option>${cand.map(o=>`<option value="${o.id}">${esc(o.name)}${o.exp?` · exp ${o.exp}`:""}${o.trend?` · ${fmtE(o.trend)}`:""}</option>`).join("")}</select></div>`:""}
-      ${OWNER&&cm?`<p class="tcm-cm">Cardmarket: <b>${esc(cm.name||("#"+cm.id))}</b>${cm.auto?" (elegida sola)":""}</p>`:""}
+      ${OWNER&&cand.length&&(!cm||cm.auto)?`<div class="tcm-match"><small>${cm?"He elegido la versión de Cardmarket que más se parece en precio. Si no es la tuya, cámbiala:":"¿Cuál es tu carta en Cardmarket? Elige para tener su precio en €:"}</small><select id="tcmCm">${cm?"":`<option value="">— elegir —</option>`}${cand.map(o=>`<option value="${o.id}"${cm&&String(cm.id)===String(o.id)?" selected":""}>${esc(o.name)}${o.exp?` · exp ${o.exp}`:""}${o.trend?` · ${fmtE(o.trend)}`:""}</option>`).join("")}</select></div>`:""}
+      ${OWNER&&cm&&!cm.auto?`<p class="tcm-cm">Cardmarket: <b>${esc(cm.name||("#"+cm.id))}</b></p>`:""}
       ${c&&c.live?`<p class="tcm-cm">Carta recién añadida: su precio de Cardmarket aparecerá tras la actualización de esta noche.</p>`:""}</div>`;
   ov.hidden=false;document.body.style.overflow="hidden";
-  const card=document.getElementById("tcmCard");if(card)card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.setProperty("--rx",((py-.5)*-16).toFixed(2)+"deg");card.style.setProperty("--ry",((px-.5)*18).toFixed(2)+"deg");card.style.setProperty("--mx",(px*100).toFixed(1)+"%");card.style.setProperty("--my",(py*100).toFixed(1)+"%")});
+  const card=document.getElementById("tcmCard");if(card)tcgTilt(card,16,18);
   const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);
   const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value)}
 function closeTcgCard(){document.getElementById("tcgOv").hidden=true;document.body.style.overflow=""}

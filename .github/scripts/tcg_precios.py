@@ -249,6 +249,10 @@ def casar(fila, carta, idx, precios):
         return (0, abs(math.log(c["trend"] / ref))) if ref else (1, c["trend"])
 
     cand = sorted((cand_de(p) for p in posibles), key=lejos)[:25]
+    if cand and ref and cand[0]["trend"] and 0.4 <= cand[0]["trend"] / ref <= 2.5:
+        # varias versiones con el mismo código: se propone la de precio más parecido (el dueño puede cambiarla en la ficha)
+        c0 = cand[0]
+        return {"id": c0["id"], "name": c0["name"], "auto": True, "aprox": True}, eur_de(precios.get(str(c0["id"]))), cand
     return None, None, cand
 
 
