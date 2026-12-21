@@ -75,7 +75,7 @@ def leer_filas():
             cantidad = 1
         filas.append({"row": i + 2, "codigo": codigo, "variante": col(f, "variante"), "cantidad": cantidad,
                       "idioma": col(f, "idioma"), "estado": col(f, "estado"), "idcm": col(f, "id_cardmarket"),
-                      "notas": col(f, "notas"), "fecha": col(f, "fecha_alta")})
+                      "notas": col(f, "notas"), "fecha": col(f, "fecha_alta"), "img": col(f, "imagen")})
     return filas
 
 
@@ -101,10 +101,10 @@ def optcg(codigo):
     return []
 
 
-def copiar_imagen(clave, url):
+def copiar_imagen(clave, url, rehacer=False):
     """Guarda tcg/<clave>.webp y devuelve la ruta (o None)."""
     ruta = f"{IMG_DIR}/{re.sub(r'[^A-Za-z0-9_-]', '_', clave)}.webp"
-    if os.path.exists(ruta):
+    if os.path.exists(ruta) and not rehacer:
         return ruta
     if not url:
         return None
@@ -271,7 +271,9 @@ def main():
         if f["codigo"] not in versiones:
             versiones[f["codigo"]] = optcg(f["codigo"])
         lista = versiones[f["codigo"]]
-        carta = next((v for v in lista if v["variante"] == clave), None) or (lista[0] if lista else None)
+        carta = next((v for v in lista if v["variante"] == clave), None)
+        if carta is None and lista:                    # versión que no está en la base de datos (lata, promo…)
+            carta = dict(lista[0], variante=clave, usd=None, own=True, name=re.sub(r"\s*\([^)]*\)\s*$", "", lista[0].get("name") or ""))
         if carta is None:
             if clave in viejas:                       # la API ha fallado hoy: se conserva lo de ayer
                 cartas[clave] = viejas[clave]
@@ -279,7 +281,12 @@ def main():
                 sin_datos.append(clave)
             continue
         carta = dict(carta)
-        ruta = copiar_imagen(clave, carta.get("img_src"))
+        propia = f["img"] if f["img"].lower().startswith("https://") else ""
+        if propia:
+            carta["img_src"] = propia
+        elif carta.get("own"):
+            carta["img_src"] = ""                      # sin imagen propia no se enseña la de otra versión
+        ruta = copiar_imagen(clave, carta.get("img_src"), rehacer=(viejas.get(clave) or {}).get("img_src") != carta.get("img_src"))
         if ruta:
             carta["img"] = ruta
         cm, eur, cand = casar(f, carta, idx, precios)

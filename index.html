@@ -1351,6 +1351,7 @@ body:not(.has-tcg) [data-view="tcg"]{display:none!important}
 .ta-v{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid transparent;background:var(--panel-2);color:var(--text);cursor:pointer;text-align:left}
 .ta-v img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px}.ta-v b{font-size:11.5px;line-height:1.2}.ta-v small{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .ta-v.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
+.ta-own .ta-q{display:grid;place-items:center;width:100%;aspect-ratio:63/88;border-radius:7px;border:1.5px dashed var(--line);font-family:var(--mono);font-size:34px;color:var(--gold)}
 .ta-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .ta-form label{display:flex;flex-direction:column;gap:5px}.ta-form label span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .ta-form input,.ta-form select{font:inherit;font-size:14px;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
@@ -1772,6 +1773,7 @@ body.public .foot .priv-only{display:none}
       <label><span>Estado</span><select id="taCond"><option>Near Mint</option><option>Excellent</option><option>Good</option><option>Played</option><option>Gradeada</option></select></label>
       <label><span>&nbsp;</span><button type="button" class="x-btn main" id="taSave">Añadir a mi carpeta</button></label>
       <label class="ta-w"><span>Notas</span><input id="taNotes" placeholder="opcional: de dónde la sacaste, PSA 10…"></label>
+      <label class="ta-w" id="taImgL" hidden><span>Enlace de la imagen de tu versión</span><input id="taImg" type="url" inputmode="url" placeholder="https://… (clic derecho sobre la imagen → Copiar dirección de la imagen)"></label>
     </div></div></div></div>
 <div class="x-ov" id="edOv" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden><div class="x-box ed-box">
   <div class="x-head"><div><h3 id="edTitle">Añadir pieza</h3><p>Se guarda directamente en tu Google Sheet</p></div><button type="button" class="x-x" id="edX" aria-label="Cerrar">×</button></div>
@@ -1928,7 +1930,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -4306,16 +4308,16 @@ async function edDelete(){const d=ED.d;if(!d)return;if(!confirm(`¿Borrar «${d.
    Imagen y datos de cada carta: optcgapi.com (por su código). Precios: Cardmarket (€, guía oficial diaria)
    y TCGplayer ($). La tarea nocturna de GitHub guarda todo en tcg.json con el historial de precios.
    ===================================================================== */
-const TCG_HEAD=["codigo","variante","cantidad","idioma","estado","id_cardmarket","notas","fecha_alta"];
+const TCG_HEAD=["codigo","variante","cantidad","idioma","estado","id_cardmarket","notas","fecha_alta","imagen"];
 const TCGS={rows:[],cards:{},json:null,loaded:false,filter:{set:"",color:"",sort:"valor"},live:{}};
 const OPT_API="https://optcgapi.com/api/sets/card/";
 const tcgImg=c=>c&&(c.img?mirBase()+c.img:c.img_src)||"";
 function tcgParse(rows){if(!rows||!rows.length)return[];const H=rows[0].map(h=>norm(h).trim());const ix=k=>H.indexOf(k);
   return rows.slice(1).map((r,i)=>({row:i+2,codigo:String(r[ix("codigo")]||"").trim().toUpperCase(),variante:String(r[ix("variante")]||"").trim(),cantidad:+(r[ix("cantidad")]||1)||1,
-    idioma:String(r[ix("idioma")]||"").trim(),estado:String(r[ix("estado")]||"").trim(),idcm:String(r[ix("id_cardmarket")]||"").trim(),notas:String(r[ix("notas")]||"").trim(),fecha:String(r[ix("fecha_alta")]||"").trim()}))
+    idioma:String(r[ix("idioma")]||"").trim(),estado:String(r[ix("estado")]||"").trim(),idcm:String(r[ix("id_cardmarket")]||"").trim(),notas:String(r[ix("notas")]||"").trim(),fecha:String(r[ix("fecha_alta")]||"").trim(),img:ix("imagen")<0?"":String(r[ix("imagen")]||"").trim()}))
     .filter(x=>x.codigo)}
 async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=gToken();
-      const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(TCG.sheet+"!A:H")}?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
+      const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(TCG.sheet+"!A:I")}?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
       if(r.ok)return tcgParse((await r.json()).values||[]);if(r.status===400)return []}catch(_){}}
   if(TCG.url){try{const r=await fetch(TCG.url+(TCG.url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(r.ok)return tcgParse(parseCSV(await r.text()).filter(r=>r.length>1))}catch(_){}}
   return (TCGS.json&&TCGS.json.rows)||[]}
@@ -4334,7 +4336,10 @@ async function tcgLoad(force){if(TCGS.loaded&&!force)return;
   const need=[...new Set(TCGS.rows.filter(x=>!J[x.variante||x.codigo]).map(x=>x.codigo))];
   await Promise.all(need.map(c=>tcgLive(c).catch(()=>null)));
   TCGS.rows.forEach(x=>{const k=x.variante||x.codigo;let c=J[k];
-    if(!c){const L=TCGS.live[x.codigo]||[];c=L.find(v=>v.variante===k)||L[0]||null;if(c)c=Object.assign({},c,{live:true})}
+    if(!c){const L=TCGS.live[x.codigo]||[];c=L.find(v=>v.variante===k)||null;
+      if(c)c=Object.assign({},c,{live:true});
+      else if(L[0])c=Object.assign({},L[0],{live:true,variante:k,usd:null,own:true,img_src:"",name:String(L[0].name||"").replace(/\s*\([^)]*\)\s*$/,"")})}
+    if(c&&x.img&&/^https?:/i.test(x.img)&&!c.img)c=Object.assign({},c,{img_src:x.img});
     if(c)TCGS.cards[k]=c});
   TCGS.loaded=true;document.body.classList.toggle("has-tcg",!!TCGS.rows.length||OWNER)}
 const tcgVal=(x,c)=>{c=c||TCGS.cards[x.variante||x.codigo]||{};const e=c.eur&&(c.eur.trend||c.eur.avg30||c.eur.avg)||null;return {eur:e,usd:c.usd||null}};
@@ -4365,7 +4370,7 @@ async function renderTCG(force){const box=document.getElementById("tcgBox");if(!
       <div class="tcg-chips">${sets.length>1?`<button class="tcg-chip${!F.set?" on":""}" data-set="">Todas</button>${sets.map(s=>`<button class="tcg-chip${F.set===s?" on":""}" data-set="${esc(s)}">${esc(s)}</button>`).join("")}`:""}
         ${cols.length>1?cols.map(c=>`<button class="tcg-dot${F.color===c?" on":""}" data-col="${esc(c)}" style="--dc:${TCG_COL[c]||"#999"}" title="${esc(c)}"></button>`).join(""):""}</div>
       ${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>
-    <div class="tcg-binder">${L.map(({x,c})=>{const v=tcgVal(x,c);const k=x.variante||x.codigo;const alt=/_p\d|_r\d/.test(k)||/parallel|alternate|manga/i.test(c&&c.name||"");
+    <div class="tcg-binder">${L.map(({x,c})=>{const v=tcgVal(x,c);const k=x.variante||x.codigo;const alt=/_p\d|_r\d|_m\d/.test(k)||/parallel|alternate|manga/i.test(c&&c.name||"");
       return `<button type="button" class="tcg-card${alt?" holo":""}" data-k="${esc(k)}" data-row="${x.row}" style="--cc:${TCG_COL[tcgColors(c)[0]]||"#d4af37"}">
         <span class="tc-img">${c?`<img src="${esc(tcgImg(c))}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:`<em>${esc(x.codigo)}</em>`}<i class="tc-shine"></i>${x.cantidad>1?`<b class="tc-qty">×${x.cantidad}</b>`:""}</span>
         <span class="tc-b"><span class="tc-name">${esc(c?c.name:x.codigo)}</span><span class="tc-meta">${esc(x.codigo)}${c&&c.rarity?` · ${esc(c.rarity)}`:""}</span>
@@ -4408,26 +4413,34 @@ function closeTcgCard(){document.getElementById("tcgOv").hidden=true;document.bo
 /* ---------- añadir carta (dueño) ---------- */
 let TADD={list:[],pick:null};
 function openTcgAdd(){if(!OWNER){toast("Entra con tu cuenta para añadir cartas");return}const ov=document.getElementById("tcgAddOv");ov.hidden=false;document.body.style.overflow="hidden";
-  TADD={list:[],pick:null};document.getElementById("taCode").value="";document.getElementById("taVars").innerHTML="";document.getElementById("taMsg").textContent="";document.getElementById("taForm").hidden=true;
+  TADD={list:[],pick:null};document.getElementById("taCode").value="";document.getElementById("taVars").innerHTML="";document.getElementById("taMsg").textContent="";document.getElementById("taForm").hidden=true;document.getElementById("taImg").value="";document.getElementById("taImgL").hidden=true;document.getElementById("taNotes").value="";
   setTimeout(()=>document.getElementById("taCode").focus(),60)}
 function closeTcgAdd(){document.getElementById("tcgAddOv").hidden=true;document.body.style.overflow=""}
 async function taSearch(){const code=document.getElementById("taCode").value.trim().toUpperCase().replace(/\s+/g,"");const msg=document.getElementById("taMsg"),box=document.getElementById("taVars");
   if(!/^[A-Z]{1,4}\d{0,2}-?\d{1,3}$/.test(code)){msg.textContent="Escribe el código de la carta, por ejemplo OP01-120 o ST10-005";return}
   msg.textContent="Buscando…";box.innerHTML="";document.getElementById("taForm").hidden=true;
   try{const L=await tcgLive(code);if(!L.length)throw new Error("Sin resultados");TADD.list=L;msg.textContent=L.length>1?`${L.length} versiones de esta carta: elige la tuya`:"";
-    box.innerHTML=L.map((v,i)=>`<button type="button" class="ta-v" data-i="${i}"><img src="${esc(v.img_src)}" alt="" loading="lazy"><b>${esc(v.name)}</b><small>${esc(v.set||"")} · ${esc(v.rarity||"")}${v.usd?` · ${fmtD(v.usd)}`:""}</small></button>`).join("");
-    box.querySelectorAll(".ta-v").forEach(b=>b.onclick=()=>{box.querySelectorAll(".ta-v").forEach(x=>x.classList.toggle("on",x===b));TADD.pick=L[+b.dataset.i];document.getElementById("taForm").hidden=false;document.getElementById("taQty").focus()});
-    if(L.length===1)box.querySelector(".ta-v").click()}
+    box.innerHTML=L.map((v,i)=>`<button type="button" class="ta-v" data-i="${i}"><img src="${esc(v.img_src)}" alt="" loading="lazy"><b>${esc(v.name)}</b><small>${esc(v.set||"")} · ${esc(v.rarity||"")}${v.usd?` · ${fmtD(v.usd)}`:""}</small></button>`).join("")
+      +`<button type="button" class="ta-v ta-own" data-i="-1"><span class="ta-q">?</span><b>Mi versión no está aquí</b><small>lata, promo, premio…</small></button>`;
+    box.querySelectorAll(".ta-v").forEach(b=>b.onclick=()=>{box.querySelectorAll(".ta-v").forEach(x=>x.classList.toggle("on",x===b));const own=b.dataset.i==="-1";
+      TADD.pick=own?Object.assign({},L[0],{own:true}):L[+b.dataset.i];document.getElementById("taImgL").hidden=!own;document.getElementById("taForm").hidden=false;
+      if(own){msg.textContent="Pega el enlace de una imagen de tu versión. El precio en € lo eliges después en la ficha (Cardmarket).";document.getElementById("taImg").focus()}else document.getElementById("taQty").focus()});}
   catch(e){msg.textContent="No encuentro esa carta. Revisa el código (las promos y algunas cartas especiales pueden no estar)."}}
 async function tcgEnsureSheet(){const info=await sheetInfo();if(info[TCG.sheet]!=null)return info[TCG.sheet];
   const r=await sheetsApi(":batchUpdate",{method:"POST",body:{requests:[{addSheet:{properties:{title:TCG.sheet}}}]}});
-  await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A1:H1")+"?valueInputOption=RAW",{method:"PUT",body:{values:[TCG_HEAD]}});
+  await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A1:I1")+"?valueInputOption=RAW",{method:"PUT",body:{values:[TCG_HEAD]}});
   return r.replies[0].addSheet.properties.sheetId}
 async function taSave(){const p=TADD.pick,msg=document.getElementById("taMsg");if(!p){msg.textContent="Elige primero la versión de la carta";return}
   const btn=document.getElementById("taSave");btn.disabled=true;msg.textContent="Guardando en tu hoja…";
   try{await tcgEnsureSheet();const g=id=>document.getElementById(id).value.trim();
-    const row=[p.code||g("taCode").toUpperCase(),p.variante,+g("taQty")||1,g("taLang"),g("taCond"),"",g("taNotes"),new Date().toISOString().slice(0,10)];
-    await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A:H")+":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",{method:"POST",body:{values:[row]}});
+    const code=p.code||g("taCode").toUpperCase();let vr=p.variante,img="";
+    if(p.own){img=g("taImg");if(img&&!/^https:\/\/\S+$/i.test(img)){msg.textContent="El enlace de la imagen tiene que empezar por https://";btn.disabled=false;return}
+      const rows=await sheetValues(TCG.sheet);const H=(rows[0]||[]).map(h=>norm(h).trim());
+      if(H.indexOf("imagen")<0)await sheetsApi("/values/"+encodeURIComponent(`${TCG.sheet}!${colLetter(Math.max(H.length,8))}1`)+"?valueInputOption=RAW",{method:"PUT",body:{values:[["imagen"]]}});
+      const used=new Set(tcgParse(rows).map(r=>r.variante));let n=1;while(used.has(code+"_m"+n))n++;vr=code+"_m"+n;
+      if(H.indexOf("imagen")>=0&&H.indexOf("imagen")!==8){msg.textContent="La columna «imagen» de la pestaña TCG tiene que ser la I";btn.disabled=false;return}}
+    const row=[code,vr,+g("taQty")||1,g("taLang"),g("taCond"),"",g("taNotes"),new Date().toISOString().slice(0,10),img];
+    await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A:I")+":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",{method:"POST",body:{values:[row]}});
     closeTcgAdd();toast("Carta añadida ✓");await renderTCG(true)}catch(e){msg.textContent="No se pudo guardar: "+e.message}finally{btn.disabled=false}}
 async function tcgDelete(x){if(!confirm("¿Quitar esta carta de tu carpeta? Se borra su fila de la pestaña TCG."))return;
   try{const id=await tcgEnsureSheet();const rows=await sheetValues(TCG.sheet);const R=tcgParse(rows);const i=R.findIndex(r=>r.row===x.row&&r.codigo===x.codigo&&r.variante===x.variante);
