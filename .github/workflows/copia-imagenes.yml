@@ -26,6 +26,8 @@ jobs:
         run: npm install --prefix .fonts --no-audit --no-fund @fontsource/bricolage-grotesque @fontsource/space-mono @fontsource/instrument-sans || echo "Sin fuentes, se usa la de respaldo"
       - name: Copia de imágenes y fichas para compartir
         run: python .github/scripts/copia_imagenes.py
+      - name: Catálogo de cartas TCG
+        run: python .github/scripts/tcg_catalogo.py || echo "El catálogo ha fallado; el resto sigue adelante"
       - name: Cartas TCG y precios
         run: python .github/scripts/tcg_precios.py || echo "La parte de cartas ha fallado; el resto sigue adelante"
       - name: Guardar en el repositorio
@@ -35,4 +37,5 @@ jobs:
           git add img og p imagenes.json 404.html
           if [ -d tcg ]; then git add tcg; fi
           if [ -f tcg.json ]; then git add tcg.json; fi
+          if [ -f tcg-cat.json ]; then git add tcg-cat.json; fi
           git diff --cached --quiet || (git commit -m "Copia de imágenes, fichas y cartas" && git push)

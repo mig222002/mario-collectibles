@@ -1405,7 +1405,7 @@ body:not(.has-tcg) [data-view="tcg"]{display:none!important}
 .ta-v{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid transparent;background:var(--panel-2);color:var(--text);cursor:pointer;text-align:left}
 .ta-v img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px}.ta-v b{font-size:11.5px;line-height:1.2}.ta-v small{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .ta-v.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
-.ta-own .ta-q{display:grid;place-items:center;width:100%;aspect-ratio:63/88;border-radius:7px;border:1.5px dashed var(--line);font-family:var(--mono);font-size:34px;color:var(--gold)}
+.ta-v .ta-q{display:grid;place-items:center;width:100%;aspect-ratio:63/88;border-radius:7px;border:1.5px dashed var(--line);font-family:var(--mono);font-size:34px;color:var(--gold)}
 .ta-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .ta-form label{display:flex;flex-direction:column;gap:5px}.ta-form label span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .ta-form input,.ta-form select{font:inherit;font-size:14px;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
@@ -1984,7 +1984,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -4377,24 +4377,36 @@ async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=
   if(TCG.url){try{const r=await fetch(TCG.url+(TCG.url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(r.ok){const L=tcgParse(parseCSV(await r.text()).filter(r=>r.length>1));if(L.length)return L}}catch(_){}}
   return (TCGS.json&&TCGS.json.rows)||[]}
 async function tcgLive(code){if(TCGS.live[code])return TCGS.live[code];
-  try{const c=JSON.parse(localStorage.getItem("mc-opt2-"+code)||"null");if(c&&Date.now()-c.t<864e5)return TCGS.live[code]=c.v}catch(_){}
+  try{const c=JSON.parse(localStorage.getItem("mc-opt3-"+code)||"null");if(c&&Date.now()-c.t<864e5)return TCGS.live[code]=c.v}catch(_){}
+  /* sets, mazos y promos a la vez: una carta de sobre puede tener además versiones promocionales en otro listado */
   let j=[],net=false;
-  for(let t=0;t<2&&!j.length;t++){net=false;if(t)await new Promise(r=>setTimeout(r,900));
-    for(const k of ["sets","decks","promos"]){try{const r=await fetch(OPT_API.replace("/sets/","/"+k+"/")+encodeURIComponent(code)+"/");if(!r.ok){if(r.status>=500||r.status===429)net=true;continue}
-      const a=await r.json();j=(Array.isArray(a)?a:[a]).filter(c=>c&&c.card_image_id);if(j.length)break}catch(_){net=true}}
-    if(!net)break}
-  if(!j.length){const e=new Error(net?"La base de datos de cartas no responde":"No encuentro la carta "+code);e.net=net;throw e}
+  for(let t=0;t<2;t++){net=false;if(t)await new Promise(r=>setTimeout(r,900));
+    const R=await Promise.all(["sets","decks","promos"].map(async k=>{try{const r=await fetch(OPT_API.replace("/sets/","/"+k+"/")+encodeURIComponent(code)+"/");if(!r.ok){if(r.status>=500||r.status===429)net=true;return []}
+      const a=await r.json();return (Array.isArray(a)?a:[a]).filter(c=>c&&c.card_image_id)}catch(_){net=true;return []}}));
+    j=R.flat();if(!net)break}
+  if(!j.length||net&&!j.length){const e=new Error(net?"La base de datos de cartas no responde":"No encuentro la carta "+code);e.net=net;throw e}
   const v=j.map(c=>({variante:c.card_image_id,code:c.card_set_id,name:c.card_name,set:c.set_id,set_name:c.set_name,rarity:c.rarity,color:c.card_color,type:c.card_type,
     img_src:c.card_image,usd:c.market_price,cost:c.card_cost,power:c.card_power,attr:c.attribute,text:c.card_text}));
-  {const n={};v.forEach(c=>{n[c.variante]=(n[c.variante]||0)+1;if(n[c.variante]>1)c.variante+="~"+n[c.variante]})}   /* dos versiones con el mismo identificador (p. ej. Reprint y SP) */
-  try{localStorage.setItem("mc-opt2-"+code,JSON.stringify({t:Date.now(),v}))}catch(_){}return TCGS.live[code]=v}
+  {const n={};v.forEach(c=>{n[c.variante]=(n[c.variante]||0)+1;if(n[c.variante]>1)c.variante+="~"+n[c.variante]})}   /* dos versiones con el mismo identificador (p. ej. Reprint y SP, o carta y su promo) */
+  if(!net)try{localStorage.setItem("mc-opt3-"+code,JSON.stringify({t:Date.now(),v}))}catch(_){}
+  return net?v:TCGS.live[code]=v}
+/* catálogo oficial (lo prepara la tarea nocturna): cartas y versiones que optcgapi no tiene. Sus claves acaban en «~o» */
+let TCG_CAT=null;
+async function tcgCat(){if(TCG_CAT)return TCG_CAT;try{const r=await fetch("tcg-cat.json",{cache:"no-cache"});if(r.ok){const j=await r.json();if(j&&j.cards)TCG_CAT=j.cards}}catch(_){}return TCG_CAT||{}}
+const tcgOrigin=o=>String(o||"").replace(/^[-\s]+/,"").replace(/-\s*(?=\[)/," ").replace(/\s*-\s*$/,"").replace(/\s+/g," ").trim();
+function tcgFromCat(id,C){const a=C&&C[id];if(!a)return null;const code=id.split("_")[0],base=C[code],o=tcgOrigin(a[8]),m=id.match(/_([pr])(\d+)$/);
+  const sub=id===code?"":(base&&tcgOrigin(base[8])===o||!o)?(m?(m[1]==="r"?"Reimpresión ":"Alternativa ")+m[2]:"Versión alternativa"):o;
+  return {variante:id+"~o",code,name:a[0],rarity:a[1],type:a[2],color:a[3],cost:a[4],power:a[5],attr:a[6],text:a[7],set_name:o,sub,
+    img:a[9]?"tcg/cat/"+id.replace(/[^A-Za-z0-9_-]/g,"_")+".webp":"",img_src:"",usd:null,cat:true}}
 async function tcgLoad(force){if(TCGS.loaded&&!force)return;
   try{const r=await fetch("tcg.json",{cache:"no-cache"});if(r.ok)TCGS.json=await r.json()}catch(_){}
   TCGS.rows=await tcgFetchRows();
   const J=(TCGS.json&&TCGS.json.cards)||{};TCGS.cards={};
   const need=[...new Set(TCGS.rows.filter(x=>{const j=J[x.variante||x.codigo];return !j||j.parcial}).map(x=>x.codigo))];
-  await Promise.all(need.map(c=>tcgLive(c).catch(()=>null)));
+  const CAT=TCGS.rows.some(x=>/~o$/.test(x.variante)&&!J[x.variante])?await tcgCat():null;
+  await Promise.all(need.filter(c=>!TCGS.rows.every(x=>x.codigo!==c||/~o$/.test(x.variante))).map(c=>tcgLive(c).catch(()=>null)));
   TCGS.rows.forEach(x=>{const k=x.variante||x.codigo;let c=J[k];
+    if(!c&&/~o$/.test(k)){c=tcgFromCat(k.slice(0,-2),CAT);if(c)c.live=true}
     if(c&&c.parcial){const L=TCGS.live[x.codigo]||[],v=L.find(v=>v.variante===k)||(c.own?L[0]:null);   /* la tarea solo trajo precios: el resto, en directo */
       if(v){const o=Object.assign({},v,c,{name:c.own?c.name:v.name});if(!c.img&&!c.own)o.img_src=v.img_src;if(c.own){o.usd=null;if(!c.img)o.img_src=""}c=o}}
     if(!c){const L=TCGS.live[x.codigo]||[];c=L.find(v=>v.variante===k)||null;
@@ -4412,7 +4424,7 @@ const RAR_ORDER=["SEC","SR","SP","TR","L","R","UC","C","P"];
 const TCG_RAR={SEC:"#f0d48a",SP:"#ff8ad1",TR:"#ff8ad1",SR:"#cdbbff",L:"#ff7a6b",R:"#6fb1ff",UC:"#6fd3a0",C:"#9a9aa6",PR:"#ffb057",P:"#ffb057"};
 const tcgRar=c=>String(c&&c.rarity||"").trim().toUpperCase().split(/\s+/)[0];
 /* nombre limpio + versión: «Monkey.D.Luffy (024)» → Monkey.D.Luffy · «Shanks (Parallel)» → Shanks + Parallel */
-function tcgNm(c,x){let n=String(c&&c.name||x&&x.codigo||"").trim(),sub="",m;const CODE=/\s*-\s*[A-Z]{1,4}\d{0,2}-\d{1,3}\s*$/;
+function tcgNm(c,x){let n=String(c&&c.name||x&&x.codigo||"").trim(),sub=String(c&&c.sub||""),m;const CODE=/\s*-\s*[A-Z]{1,4}\d{0,2}-\d{1,3}\s*$/;
   for(let i=0;i<4;i++){if(m=n.match(/^(.*?)\s*\(([^)]*)\)\s*$/)){n=m[1].trim();if(!/^\d{1,3}$/.test(m[2])&&!sub)sub=m[2].trim()}else if(CODE.test(n))n=n.replace(CODE,"").trim();else break}
   if(!sub&&c&&c.own)sub=(x&&x.notas)||"Versión alternativa";return {n:n||(x&&x.codigo)||"",sub}}
 const tcgFx=(k,c)=>(/_p\d|_m\d/.test(k)||/parallel|alternate|manga|special|treasure|\(SP\)/i.test(c&&c.name||""))?" holo":/^(SEC|SP|TR|L)$/.test(tcgRar(c))?" foil":"";
@@ -4474,7 +4486,7 @@ function openTcgCard(k,row){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k
   const box=ov.querySelector(".tcg-m");box.style.setProperty("--cc",TCG_COL[tcgColors(c)[0]]||"var(--gold)");
   box.innerHTML=`<div class="tcm-img"><div class="tcm-card${tcgFx(k,c)}" id="tcmCard">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}">`:""}<i class="tc-shine"></i></div></div>
     <div class="tcm-info"><div class="eyebrow" style="margin:0">${esc(x.codigo)}${c&&c.set_name?` · ${esc(c.set_name)}`:""}</div>
-      <h3>${esc(nm.n)}</h3>${nm.sub?`<div class="tcm-var">${esc(nm.sub)}</div>`:""}
+      <h3>${esc(nm.n)}</h3>${nm.sub&&nm.sub!==(c&&c.set_name)?`<div class="tcm-var">${esc(nm.sub)}</div>`:""}
       <div class="tcm-tags">${r?`<span class="tcm-rar" style="--rc:${TCG_RAR[r]||"#9a9aa6"}">${esc(r)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
       <div class="tcm-prices"><div${v.eur?' class="main"':""}><small>Cardmarket · tendencia</small><b>${v.eur?ap+fmtE(v.eur):"—"}</b>${c&&c.eur&&c.eur.avg30?`<em>media 30 días ${fmtE(c.eur.avg30)}</em>`:""}${c&&c.eur&&c.eur.low?`<em>desde ${fmtE(c.eur.low)}</em>`:""}</div>
         <div${!v.eur&&v.usd?' class="main"':""}><small>TCGplayer · mercado</small><b>${v.usd?fmtD(v.usd):"—"}</b></div></div>
@@ -4505,8 +4517,11 @@ async function tcgAlts(code,L){const set=code.split("-")[0],have=L.filter(v=>v.v
 async function taSearch(){const code=document.getElementById("taCode").value.trim().toUpperCase().replace(/\s+/g,"");const msg=document.getElementById("taMsg"),box=document.getElementById("taVars");
   if(!/^[A-Z]{1,4}\d{0,2}-?\d{1,3}$/.test(code)){msg.textContent="Escribe el código de la carta, por ejemplo OP01-120 o ST10-005";return}
   msg.textContent="Buscando…";box.innerHTML="";document.getElementById("taForm").hidden=true;
-  try{const L=await tcgLive(code);if(!L.length)throw new Error("Sin resultados");TADD.list=L;msg.textContent=L.length>1?`${tcgNm(L[0]).n} · ${L.length} versiones: elige la tuya`:tcgNm(L[0]).n;
-    box.innerHTML=L.map((v,i)=>`<button type="button" class="ta-v" data-i="${i}"><img src="${esc(v.img_src)}" alt="" loading="lazy"><b>${esc(tcgNm(v).sub||"Normal")}</b><small>${esc(v.set||"")} · ${esc(v.rarity||"")}${v.usd?` · ${fmtD(v.usd)}`:""}</small></button>`).join("")
+  try{let L=[],err=null;try{L=await tcgLive(code)}catch(e){err=e}
+    const C=await tcgCat(),X=Object.keys(C).filter(id=>id.split("_")[0]===code&&(C[id][9]||!L.length)).sort().map(id=>tcgFromCat(id,C));
+    if(!L.length&&!X.length)throw err||new Error("Sin resultados");
+    L=L.concat(X);TADD.list=L;msg.textContent=L.length>1?`${tcgNm(L[0]).n} · ${L.length} versiones: elige la tuya`:tcgNm(L[0]).n;
+    box.innerHTML=L.map((v,i)=>`<button type="button" class="ta-v" data-i="${i}">${tcgImg(v)?`<img src="${esc(tcgImg(v))}" alt="" loading="lazy">`:`<span class="ta-q">${esc(v.rarity||"?")}</span>`}<b>${esc(tcgNm(v).sub||"Normal")}</b><small>${esc(v.cat?"Catálogo oficial":v.set||"")} · ${esc(v.rarity||"")}${v.usd?` · ${fmtD(v.usd)}`:""}</small></button>`).join("")
       +`<button type="button" class="ta-v ta-own" data-i="-1"><span class="ta-q">?</span><b>Mi versión no está aquí</b><small>lata, promo, premio…</small></button>`;
     const wire=b=>b.onclick=()=>{box.querySelectorAll(".ta-v").forEach(x=>x.classList.toggle("on",x===b));const alt=b.dataset.img||"",own=b.dataset.i==="-1"||!!alt;
       TADD.pick=own?Object.assign({},L[0],{own:true}):L[+b.dataset.i];document.getElementById("taImgL").hidden=!own||!!alt;document.getElementById("taImg").value=alt;document.getElementById("taForm").hidden=false;
@@ -4514,7 +4529,7 @@ async function taSearch(){const code=document.getElementById("taCode").value.tri
       else{if(alt)msg.textContent="Versión alternativa: su precio en € lo eliges después en la ficha (Cardmarket).";document.getElementById("taQty").focus()}};
     box.querySelectorAll(".ta-v").forEach(wire);
     /* versiones que optcgapi no tiene: se buscan por su imagen en un segundo catálogo */
-    tcgAlts(code,L).then(X=>{if(TADD.list!==L||!X.length)return;const ownB=box.querySelector(".ta-own");
+    (Object.keys(C).length?Promise.resolve([]):tcgAlts(code,L)).then(X=>{if(TADD.list!==L||!X.length)return;const ownB=box.querySelector(".ta-own");
       X.forEach(u=>{const t=document.createElement("button");t.type="button";t.className="ta-v";t.dataset.img=u;t.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy"><b>Versión alternativa</b><small>${esc(L[0].set||"")} · precio en la ficha</small>`;box.insertBefore(t,ownB);wire(t)});
       if(!document.querySelector("#taVars .ta-v.on"))msg.textContent=`${tcgNm(L[0]).n} · ${L.length+X.length} versiones: elige la tuya`}).catch(()=>{});}
   catch(e){msg.textContent=e&&e.net?"La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"No encuentro esa carta. Revisa el código (las promos y algunas cartas especiales pueden no estar)."}}

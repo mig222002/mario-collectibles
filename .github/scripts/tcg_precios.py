@@ -82,36 +82,68 @@ def leer_filas():
 
 # ---------------------------------------------------------------- optcgapi
 def optcg(codigo):
-    """Todas las versiones de una carta, con los mismos campos que usa la web."""
+    """(versiones, completo): todas las versiones de una carta en optcgapi, con los mismos campos y claves que la web.
+
+    Se juntan los tres listados (sets, mazos y promos, en ese orden) porque una carta de sobre puede tener además
+    versiones promocionales en otro listado. «completo» es False si algún listado no ha respondido."""
+    salida, completo = [], True
     for ruta in OPT_RUTAS:
         if DEBUG.get("optcg_caida", 0) >= 2:          # no responde desde aquí: no se pierde más tiempo
-            return []
+            return salida, False
         try:
             r = requests.get(OPT.format(ruta, codigo), headers=HEADERS, timeout=20)
             DEBUG["optcg_caida"] = 0
             if r.status_code != 200:
+                if r.status_code >= 500 or r.status_code == 429:
+                    completo = False
                 continue
             j = r.json()
             lista = j if isinstance(j, list) else [j]
-            lista = [c for c in lista if isinstance(c, dict) and c.get("card_image_id")]
-            if lista:
-                salida = [{"variante": c.get("card_image_id"), "code": c.get("card_set_id"), "name": c.get("card_name"),
-                         "set": c.get("set_id"), "set_name": c.get("set_name"), "rarity": c.get("rarity"),
-                         "color": c.get("card_color"), "type": c.get("card_type"), "img_src": c.get("card_image"),
-                         "usd": num(c.get("market_price")), "cost": c.get("card_cost"), "power": c.get("card_power"),
-                         "attr": c.get("attribute"), "text": c.get("card_text")} for c in lista]
-                vistos = {}                      # dos versiones con el mismo identificador (Reprint y SP): la 2.ª lleva ~2, como en la web
-                for c in salida:
-                    vistos[c["variante"]] = vistos.get(c["variante"], 0) + 1
-                    if vistos[c["variante"]] > 1:
-                        c["variante"] += f"~{vistos[c['variante']]}"
-                return salida
+            salida += [{"variante": c.get("card_image_id"), "code": c.get("card_set_id"), "name": c.get("card_name"),
+                        "set": c.get("set_id"), "set_name": c.get("set_name"), "rarity": c.get("rarity"),
+                        "color": c.get("card_color"), "type": c.get("card_type"), "img_src": c.get("card_image"),
+                        "usd": num(c.get("market_price")), "cost": c.get("card_cost"), "power": c.get("card_power"),
+                        "attr": c.get("attribute"), "text": c.get("card_text")}
+                       for c in lista if isinstance(c, dict) and c.get("card_image_id")]
         except requests.exceptions.ConnectionError as e:
+            completo = False
             DEBUG["optcg_caida"] = DEBUG.get("optcg_caida", 0) + 1
             DEBUG.setdefault("optcg_errores", []).append(f"{codigo}: {type(e).__name__}")
         except Exception as e:  # noqa: BLE001
+            completo = False
             DEBUG.setdefault("optcg_errores", []).append(f"{codigo}: {type(e).__name__}")
-    return []
+    vistos = {}                      # dos versiones con el mismo identificador (Reprint y SP, carta y su promo): la 2.ª lleva ~2, como en la web
+    for c in salida:
+        vistos[c["variante"]] = vistos.get(c["variante"], 0) + 1
+        if vistos[c["variante"]] > 1:
+            c["variante"] += f"~{vistos[c['variante']]}"
+    return salida, completo
+
+
+def origen_limpio(o):
+    o = re.sub(r"^[-\s]+", "", o or "")
+    o = re.sub(r"-\s*(?=\[)", " ", o)
+    return re.sub(r"\s+", " ", re.sub(r"\s*-\s*$", "", o)).strip()
+
+
+def de_catalogo(clave, catalogo):
+    """Carta del catálogo oficial (tcg-cat.json). Sus claves en la hoja acaban en «~o»."""
+    ident = clave[:-2]
+    a = catalogo.get(ident)
+    if not a:
+        return None
+    mini = f"tcg/cat/{re.sub(r'[^A-Za-z0-9_-]', '_', ident)}.webp"
+    codigo, o = ident.split("_")[0], origen_limpio(a[8])
+    base, m = catalogo.get(codigo), re.search(r"_([pr])(\d+)$", ident)
+    if ident == codigo:
+        sub = ""
+    elif not o or (base and origen_limpio(base[8]) == o):     # misma colección que la normal: se distingue por número
+        sub = (("Reimpresión " if m.group(1) == "r" else "Alternativa ") + m.group(2)) if m else "Versión alternativa"
+    else:
+        sub = o
+    return {"variante": clave, "code": codigo, "name": a[0], "rarity": a[1], "type": a[2], "color": a[3],
+            "cost": a[4], "power": a[5], "attr": a[6], "text": a[7], "set_name": o, "sub": sub,
+            "img_src": OFICIAL.format(ident), "usd": None, "cat": True, "mini": mini if os.path.exists(mini) else ""}
 
 
 def copiar_imagen(clave, url, rehacer=False):
@@ -277,6 +309,10 @@ def main():
     hoy = datetime.date.today().isoformat()
     print(f"TCG: {len(filas)} filas en la hoja")
 
+    try:
+        catalogo = json.load(open("tcg-cat.json", encoding="utf-8")).get("cards") or {}
+    except Exception:  # noqa: BLE001
+        catalogo = {}
     productos, precios = cardmarket((viejo.get("debug") or {}).get("game")) if filas else ([], {})
     idx = indices(productos)
 
@@ -285,12 +321,15 @@ def main():
         clave = f["variante"] or f["codigo"]
         if clave in cartas:
             continue
-        if f["codigo"] not in versiones:
-            versiones[f["codigo"]] = optcg(f["codigo"])
-        lista = versiones[f["codigo"]]
-        carta = next((v for v in lista if v["variante"] == clave), None)
-        if carta is None and lista:                    # versión que no está en la base de datos (lata, promo…)
-            carta = dict(lista[0], variante=clave, usd=None, own=True, name=re.sub(r"\s*\([^)]*\)\s*$", "", lista[0].get("name") or ""))
+        es_oficial, es_propia = clave.endswith("~o"), bool(re.search(r"_m\d+$", clave))
+        carta, completo = (de_catalogo(clave, catalogo) if es_oficial else None), True
+        if carta is None:
+            if f["codigo"] not in versiones:
+                versiones[f["codigo"]] = optcg(f["codigo"])
+            lista, completo = versiones[f["codigo"]]
+            carta = next((v for v in lista if v["variante"] == clave), None)
+            if carta is None and lista and es_propia:      # versión que no está en ninguna base de datos (lata, premio…)
+                carta = dict(lista[0], variante=clave, usd=None, own=True, name=re.sub(r"\s*\([^)]*\)\s*$", "", lista[0].get("name") or ""))
         if carta is None:                             # optcgapi no ha respondido
             sin_datos.append(clave)
             if clave in viejas and not viejas[clave].get("parcial"):
@@ -298,7 +337,7 @@ def main():
             else:                                     # solo Cardmarket: la web completa nombre e imagen por su cuenta
                 prods = idx[1].get(f["codigo"]) or []
                 nombre = re.sub(r"\s*\([^)]*\)", "", (prods[0].get("name") or "") if prods else "").strip()
-                propia_v = clave != f["codigo"] and not re.search(r"_(p|r)\d+(~\d+)?$", clave)
+                propia_v = es_propia
                 carta = {"variante": clave, "code": f["codigo"], "name": nombre or f["codigo"], "parcial": True,
                          "img_src": "" if propia_v else OFICIAL.format(clave.split("~")[0])}
                 if propia_v:
@@ -312,8 +351,11 @@ def main():
         ruta = copiar_imagen(clave, carta.get("img_src"), rehacer=(viejas.get(clave) or {}).get("img_src") != carta.get("img_src"))
         if ruta:
             carta["img"] = ruta
-        if carta.get("parcial") and carta.get("img_src", "").startswith("https://en.onepiece-cardgame.com"):
-            carta["img_src"] = ""
+        if (carta.get("img_src") or "").startswith("https://en.onepiece-cardgame.com"):
+            carta["img_src"] = ""                      # la imagen oficial no se puede enlazar: solo vale la copia
+        mini = carta.pop("mini", "")
+        if not carta.get("img") and mini:
+            carta["img"] = mini
         cm, eur, cand = casar(f, carta, idx, precios)
         if cm:
             carta["cm"] = cm
@@ -333,7 +375,7 @@ def main():
     usadas = {os.path.basename(c["img"]) for c in cartas.values() if c.get("img")}
     if os.path.isdir(IMG_DIR):
         for fichero in os.listdir(IMG_DIR):
-            if fichero not in usadas:
+            if fichero not in usadas and os.path.isfile(os.path.join(IMG_DIR, fichero)):
                 os.remove(os.path.join(IMG_DIR, fichero))
 
     DEBUG.update({"filas": len(filas), "cartas": len(cartas), "sin_datos": sin_datos,
