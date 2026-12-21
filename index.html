@@ -1653,6 +1653,26 @@ body.gyro .tcm-card{--rx:calc((var(--gy,50) - 50)*-.22deg);--ry:calc((var(--gx,5
   .modal.drag{transition:none}
   .overlay .m-pager{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:102}
 }
+/* Sobre mí: entradilla, cifras y bloques cortos en vez de un muro de texto */
+.am-lead{font-family:var(--disp);font-size:clamp(18px,2.2vw,24px);line-height:1.4;font-weight:600;color:var(--text);max-width:34em;padding-left:16px;border-left:3px solid var(--sec,var(--gold));margin:0 0 22px!important}
+.am-facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.am-facts div{flex:1 1 120px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.am-facts b{display:block;font-family:var(--disp);font-size:26px;font-weight:800;color:var(--gold-hi);letter-spacing:-.02em}
+.am-facts span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.am-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.am-c{padding:18px 18px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--line-soft,var(--line))}
+.am-c em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--sec,var(--gold));margin-bottom:8px}
+.am-c p{margin:0!important;font-size:15px;line-height:1.65;color:#cfcdc4}
+.am-more{display:none;margin-top:14px}
+@media(max-width:640px){.am-c.am-x{display:none}.about-me.open .am-c.am-x{display:block}.am-more{display:inline-flex}.am-facts div{flex-basis:calc(50% - 5px)}.am-facts b{font-size:22px}}
+/* rosco de Stats */
+.dn{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dn-g{position:relative;width:148px;flex:none}.dn-g svg{display:block;width:100%}.dn-g circle{stroke-linecap:butt}
+.dn-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn-c b{font-family:var(--disp);font-size:28px;font-weight:800;letter-spacing:-.02em}.dn-c span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dn-l{flex:1;min-width:170px}
+.hb.dn-r{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:7px 0}
+.dn-r i{width:10px;height:10px;border-radius:3px}.dn-r span{font-size:14px}.dn-r b{font-family:var(--mono);font-size:13px}.dn-r em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);min-width:38px;text-align:right}
 /* cada sección lleva su color en la cabecera, el menú y los detalles */
 .view:not(#view-home) .eyebrow{color:var(--sec,var(--gold))}
 .view:not(#view-home) .eyebrow::after{background:linear-gradient(90deg,var(--sec,var(--gold-deep)),transparent 70%);opacity:.7}
@@ -1907,7 +1927,7 @@ body.public .foot .priv-only{display:none}
       <p class="about" id="chAbout"></p>
     </div>
     <div class="eyebrow about-only" style="margin-top:38px">Sobre mí</div>
-    <div class="about about-me" id="chAboutMe" style="max-width:72ch"></div>
+    <div class="about about-me" id="chAboutMe"></div>
     <div class="eyebrow ask-only" style="margin-top:38px">Escríbeme</div>
     <div class="ask-cta ask-only">
       <div><b>¿Una pregunta sobre alguna pieza? ¿Un vídeo que te gustaría ver?</b><p>Mándamelo directamente desde aquí. También podéis hacerlo desde la ficha de cualquier pieza.</p></div>
@@ -2146,7 +2166,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -2490,7 +2510,12 @@ function renderCanal(){applySite();
   document.getElementById("chHandle").textContent=CHANNEL.handle||"";
   const EN=LANG==="en"&&CHANNEL.aboutEn;document.getElementById("chAbout").textContent=(EN?CHANNEL.aboutEn:CHANNEL.about)||"";
   document.body.classList.toggle("no-about",![].concat(CHANNEL.aboutMe||[]).length);
-  const me=document.getElementById("chAboutMe"); if(me)me.innerHTML=[].concat((EN&&CHANNEL.aboutMeEn)||CHANNEL.aboutMe||[]).map(t=>`<p>${esc(FORM&&FORM.id?t.replace("Muy pronto también podréis escribirme","También podéis escribirme"):t)}</p>`).join("");
+  const me=document.getElementById("chAboutMe"); if(me){const P=[].concat((EN&&CHANNEL.aboutMeEn)||CHANNEL.aboutMe||[]).map(t=>esc(FORM&&FORM.id?t.replace("Muy pronto también podréis escribirme","También podéis escribirme"):t));
+    const src=[].concat(CHANNEL.aboutMe||[]).join(" "),y1=(src.match(/desde (\d{4})/i)||[])[1],y2=(src.match(/naci[oó] en (\d{4})/i)||[])[1],D=typeof DATA!=="undefined"?DATA:[],nf=D.filter(d=>d.firmado).length,nv=typeof ALL_VIDEOS!=="undefined"?ALL_VIDEOS.length:0;
+    const facts=[y1&&[y1,"Coleccionando desde"],D.length&&[D.length,"Piezas"],nf&&[nf,"Firmados"],nv&&[nv,"Vídeos"],y2&&[y2,"Canal desde"]].filter(Boolean);
+    me.innerHTML=(P[0]?`<p class="am-lead">${P[0]}</p>`:"")+(facts.length?`<div class="am-facts">${facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>`:"")
+      +(P.length>1?`<div class="am-grid">${P.slice(1).map((t,i)=>`<div class="am-c${i>1?" am-x":""}"><em>${String(i+1).padStart(2,"0")}</em><p>${t}</p></div>`).join("")}</div>${P.length>3?`<button type="button" class="x-btn am-more">Seguir leyendo</button>`:""}`:"");
+    const mb=me.querySelector(".am-more");if(mb)mb.onclick=()=>{me.classList.add("open");mb.remove()}}
   const sub=document.getElementById("chSub"), navSub=document.getElementById("navSub");
   if(CHANNEL.url){sub.href=CHANNEL.url;navSub.href=CHANNEL.url;navSub.target="_blank"}
   // redes
@@ -2651,7 +2676,7 @@ function markSigned(list){applyMirror(list);list.forEach(d=>{
 function cardTitle(d){const full=d.titulo||d.nombre||"",tags=[];
   const t=full.replace(/\s*\(([^)]*)\)/g,(m,x)=>{x=x.trim();if(!x)return "";
     if(/^ingl[eé]s$/i.test(x))tags.push(["","Inglés",x]);
-    else if(/varian|cover|portada/i.test(x))tags.push(["t-var","Variante",x]);
+    else if(/varian|cover|portada/i.test(x)){const who=(x.match(/\b(?:by|de|por)\s+(.+)$/i)||[])[1];tags.push(["t-var",who?"Var. "+who:"Variante",x])}
     else if(x.length<=22)tags.push(["",x,x]);else return m;return ""}).replace(/\s{2,}/g," ").trim();
   return {t:t||full,tags:tags.slice(0,3)}}
 function cardHTML(d,i){const CT=cardTitle(d);
@@ -3093,8 +3118,8 @@ function renderFirmas(){
   const people=new Set(),events=new Set();S.forEach(d=>{splitPeople(d.firmante).forEach(p=>people.add(norm(p)));if(d.lugarFirma)events.add(norm(d.lugarFirma))});
   const conFoto=S.filter(d=>d.fotos&&d.fotos.length).length;
   document.getElementById("firmasKpis").innerHTML=[
-    [S.length,"Piezas firmadas",1],[people.size,"Autores"],[events.size,"Eventos"],[conFoto+`<small>/ ${S.length}</small>`,"Con foto propia"]]
-    .map(k=>`<div class="kpi${k[2]?" gold":""}"><div class="v">${k[0]}</div><div class="k">${k[1]}</div></div>`).join("");
+    [S.length,"Piezas firmadas",1],[people.size,"Autores"],[events.size,"Eventos"],[conFoto?conFoto+`<small>/ ${S.length}</small>`:0,"Con foto propia"]]
+    .filter(k=>k[0]!==0).map(k=>`<div class="kpi${k[2]?" gold":""}"><div class="v">${k[0]}</div><div class="k">${k[1]}</div></div>`).join("");
   const groups=new Map();const add=(key,label,d)=>{if(!groups.has(key))groups.set(key,{label,items:[]});const g=groups.get(key);if(!g.items.includes(d))g.items.push(d)};
   if(firmasMode==="evento"){S.forEach(d=>d.lugarFirma?add(norm(d.lugarFirma),d.lugarFirma,d):add("~","Sin lugar indicado",d))}
   else{S.forEach(d=>{const ps=splitPeople(d.firmante);ps.length?ps.forEach(p=>add(norm(p),p,d)):add("~","Firmante sin indicar",d)})}
@@ -3174,13 +3199,18 @@ function renderSeries(){const g=document.getElementById("seriesGrid");if(!g)retu
 function countBy(list,fn){const m=new Map();list.forEach(d=>{const ks=fn(d);(Array.isArray(ks)?ks:[ks]).forEach(k=>{if(!k)return;const nk=norm(k);if(!m.has(nk))m.set(nk,{label:k,n:0,v:0});const e=m.get(nk);e.n++;e.v+=d.precio||0})});return [...m.values()].sort((a,b)=>b.n-a.n||b.v-a.v)}
 function barsCard(title,rows,opt){opt=opt||{};rows=rows.slice(0,opt.max||8);if(!rows.length)return"";const key=opt.by==="v"?"v":"n";const mx=Math.max(...rows.map(r=>r[key]))||1;
   return `<div class="sc"><h4>${title}</h4>${rows.map(r=>`<div class="hb" data-q="${esc(r.q||r.label)}" data-tip="<b>${esc(r.label)}</b><br>${r.n} ${r.n===1?"pieza":"piezas"}${OWNER?" · "+eur(r.v):""}">
-    <span class="hb-l">${esc(r.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5,100*r[key]/mx)}%;${r.color?`background:${r.color}`:""}"></i></span><span class="hb-v">${key==="v"?eur(r.v).replace(",00",""):r.n}</span></div>`).join("")}</div>`}
+    <span class="hb-l">${esc(r.label)}</span><span class="hb-t"><i style="width:${Math.max(1.5,100*r[key]/mx)}%;${r.color?`background:${r.color}`:`opacity:${Math.max(.42,1-rows.indexOf(r)*.085).toFixed(2)}`}"></i></span><span class="hb-v">${key==="v"?eur(r.v).replace(",00",""):r.n}</span></div>`).join("")}</div>`}
+/* rosco: reparto en un golpe de vista */
+function donutCard(title,rows){const tot=rows.reduce((a,r)=>a+r.n,0);if(!tot)return"";const R=42,C=2*Math.PI*R;let off=0;
+  const segs=rows.filter(r=>r.n).map(r=>{const len=C*r.n/tot,o=off;off+=len;return `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${r.color}" stroke-width="13" stroke-dasharray="${Math.max(0,len-2.5).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-o).toFixed(1)}"/>`}).join("");
+  return `<div class="sc sc-donut"><h4>${title}</h4><div class="dn"><div class="dn-g"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="13"/><g transform="rotate(-90 60 60)">${segs}</g></svg><div class="dn-c"><b>${tot}</b><span>piezas</span></div></div>
+    <div class="dn-l">${rows.map(r=>`<div class="hb dn-r" data-q="${esc(r.q||r.label)}" data-tip="<b>${esc(r.label)}</b><br>${r.n} ${r.n===1?"pieza":"piezas"}"><i style="background:${r.color}"></i><span>${esc(r.label)}</span><b>${r.n}</b><em>${Math.round(100*r.n/tot)} %</em></div>`).join("")}</div></div></div>`}
 function renderStats(){const kp=document.getElementById("statKpis");if(!kp)return;try{renderAch();renderMirState()}catch(e){console.error(e)}
   if(_statsKey===String(DATA_VER)&&kp.childElementCount)return;_statsKey=String(DATA_VER);
   const total=DATA.reduce((a,d)=>a+(d.precio||0),0),wp=DATA.filter(d=>d.precio!=null),avg=wp.length?total/wp.length:0;
   const conImg=DATA.filter(d=>d.imagen).length,firm=DATA.filter(d=>d.firmado).length;
   kp.innerHTML=[[DATA.length,"Piezas"],...(OWNER?[[eur(total).replace(/,\d\d €/," €"),"Valor total",1],[eur(avg),"Precio medio"]]:[[DATA.filter(d=>d.categoria==="Figuras y Réplicas").length,"Figuras"],[DATA.filter(d=>d.categoria!=="Figuras y Réplicas").length,"Cómics y mangas"]]),[firm,"Firmados",1],
-    [`${conImg}<small>/ ${DATA.length}</small>`,"Con imagen",0,conImg/DATA.length]]
+    ...(OWNER?[[`${conImg}<small>/ ${DATA.length}</small>`,"Con imagen",0,conImg/DATA.length]]:[])]
     .map(k=>`<div class="kpi${k[2]?" gold":""}"><div class="v">${k[0]}</div><div class="k">${k[1]}</div>${k[3]!=null?`<div class="bar"><i style="width:${Math.round(k[3]*100)}%"></i></div>`:""}</div>`).join("");
   const CATS=[["Figuras y Réplicas","#37D0C4"],["Cómics","#F2A73B"],["Mangas","#FF6FA3"]];
   const catRows=CATS.map(([c,col])=>{const L=DATA.filter(d=>d.categoria===c);return{label:c,q:c,n:L.length,v:L.reduce((a,d)=>a+(d.precio||0),0),color:col}});
@@ -3188,7 +3218,7 @@ function renderStats(){const kp=document.getElementById("statKpis");if(!kp)retur
   const top=DATA.filter(d=>d.precio!=null).sort((a,b)=>b.precio-a.precio).slice(0,6);
   const covC=C.filter(d=>d.imagen).length;
   document.getElementById("statGrid").innerHTML=
-    barsCard("Piezas por categoría",catRows)+
+    donutCard("Piezas por categoría",catRows)+
     (OWNER?barsCard("Valor por categoría",catRows.slice().sort((a,b)=>b.v-a.v),{by:"v"}):"")+
     (!OWNER?"":`<div class="sc"><h4>Las más caras</h4><div class="top-list">${top.map((d,i)=>`<div class="tp" data-id="${d.id}"><span class="n">${i+1}</span><span class="im">${d.imagen?`<img src="${esc(d.imagen)}" alt="" loading="lazy">`:""}</span><b>${esc(d.titulo||d.nombre)}</b><span class="pv">${eur(d.precio)}</span></div>`).join("")}</div></div>`)+
     barsCard("Franquicias",countBy(DATA,d=>d.franquicia))+
@@ -4267,7 +4297,7 @@ function firmaGroups(){const S=DATA.filter(d=>d.firmado);const G=new Map();
     const ek=d.lugarFirma||"Sin lugar indicado";if(!g.ev.has(ek))g.ev.set(ek,[]);g.ev.get(ek).push(d)});return G}
 function renderFirmaMap(){const box=document.getElementById("fMapBox");if(!box)return;const key=String(DATA_VER);if(_fmapKey===key)return;_fmapKey=key;
   const G=firmaGroups(),places=[...G.values()].filter(g=>g.p);const tot=[...G.values()].reduce((a,g)=>a+g.n,0);
-  box.hidden=!tot;if(!tot)return;
+  box.hidden=!tot||!places.length;if(!tot||!places.length)return;
   const evs=new Set();G.forEach(g=>g.ev.forEach((v,k)=>{if(k!=="Sin lugar indicado")evs.add(k)}));
   document.getElementById("fMapSum").textContent=`${tot} firmas · ${evs.size} eventos · ${places.length} ${places.length===1?"ciudad":"ciudades"}`;
   const panel=document.getElementById("fMapPanel");
