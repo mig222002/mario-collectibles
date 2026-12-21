@@ -1258,6 +1258,106 @@ body.no-yt-link .canal{display:none!important}
 .foot-lang{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold-hi);background:transparent;border:1px solid var(--gold-deep);border-radius:999px;padding:5px 12px;cursor:pointer}
 .foot-lang:hover{background:var(--gold);color:#1a1400}
 @media(max-width:640px){.nav-lang{display:none}}
+/* barra superior con 8 secciones: que quepa sin apretar los iconos */
+.nav-ic,.nav-dice,.nav-cta,.nav-install{flex-shrink:0}
+@media(max-width:1480px){.nav-in{gap:14px}.nav-links{gap:2px}.nav-links a{padding:8px 10px;letter-spacing:.03em}}
+@media(max-width:1240px){.nav-links a{padding:8px 7px;font-size:11.5px;letter-spacing:0}.nav-brand b{font-size:13px}}
+@media(max-width:1060px) and (min-width:641px){.nav-brand b{display:none}.nav-links a{padding:6px 6px;font-size:11px}}
+@media(max-width:900px) and (min-width:641px){.nav-cta,.nav-vit,.nav-ic.snd{display:none!important}.nav-in{gap:8px}.nav-links a{padding:6px 4px;font-size:10.5px}}
+/* ===== EDITOR DE PIEZAS (dueño) ===== */
+.add-piece{display:inline-flex;align-items:center;gap:6px;margin-right:10px;padding:6px 12px;font-size:10.5px}
+.m-edit{border-color:var(--line)!important;color:var(--muted)!important}
+.ed-box{width:min(760px,100%)}
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.ed-w{grid-column:1/-1}
+.ed-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ed-f>span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ed-f input,.ed-f select{width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.ed-f input:focus,.ed-f select:focus{border-color:var(--gold)}
+.ed-img{display:flex;gap:12px;align-items:flex-start}
+.ed-prev{flex:none;width:92px;height:122px;border-radius:10px;overflow:hidden;background:#17171c;border:1px solid var(--line);display:grid;place-items:center;text-align:center}
+.ed-prev img{width:100%;height:100%;object-fit:cover}.ed-prev em{font-style:normal;font-size:10.5px;color:var(--muted);padding:6px}
+.ed-imgc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ed-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ed-sign{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0}
+.ed-sign legend{font-size:13px;padding:0 6px}.ed-sign legend label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.ed-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px 18px;border-top:1px solid var(--line-soft)}
+.ed-foot .ed-msg{flex:1;min-width:160px;font-size:12.5px;color:var(--muted)}
+.ed-pos small{font-size:11.5px;color:var(--muted)}.ed-pos select{border-color:var(--gold-deep)}
+.ed-del{border-color:rgba(224,82,79,.5)!important;color:#ff8a8a!important}
+@media(max-width:700px){.ed-grid{grid-template-columns:1fr}.ed-foot{padding:12px 16px 16px}}
+/* ===== TCG ===== */
+body:not(.has-tcg) [data-view="tcg"]{display:none!important}
+.tcg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.tcg-head p{color:var(--muted);font-size:14px;max-width:620px;margin-top:6px}
+.tcg-load,.tcg-empty{padding:60px 20px;text-align:center;color:var(--muted)}
+.tcg-spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:tcgsp .8s linear infinite;vertical-align:-4px;margin-right:10px}
+@keyframes tcgsp{to{transform:rotate(360deg)}}
+.tcg-empty h3{font-family:var(--disp);font-size:22px;color:var(--text);margin:18px 0 8px}.tcg-empty p{max-width:460px;margin:0 auto 18px}
+.tcg-empty-c{width:96px;height:134px;margin:0 auto;border-radius:10px;border:2px dashed var(--gold-deep);background:repeating-linear-gradient(135deg,rgba(var(--gold-rgb),.06) 0 8px,transparent 8px 16px)}
+.tcg-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.tcg-kpis .kpi{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.tcg-kpis .kpi b{display:block;font-family:var(--disp);font-size:24px}.tcg-kpis .kpi span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tcg-top{display:flex!important;align-items:center;gap:12px;cursor:pointer}.tcg-top img{width:44px;height:61px;border-radius:5px;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.tcg-top b{font-size:15px!important;line-height:1.2}
+.tcg-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tcg-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1}
+.tcg-chip{font-family:var(--mono);font-size:11px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tcg-chip.on{border-color:var(--gold);color:var(--gold-hi);background:rgba(var(--gold-rgb),.1)}
+.tcg-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:var(--dc);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.tcg-dot.on{border-color:#fff}
+.tcg-binder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:18px;padding:18px;border-radius:22px;border:1px solid var(--line);
+  background:radial-gradient(120% 80% at 50% 0%,rgba(var(--gold-rgb),.05),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px),var(--panel)}
+.tcg-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;color:var(--text);cursor:pointer;text-align:left;perspective:800px}
+.tc-img{position:relative;display:block;aspect-ratio:63/88;border-radius:10px;overflow:hidden;background:#141418;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;transform-style:preserve-3d}
+.tcg-card:hover .tc-img{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px var(--cc),0 0 26px color-mix(in srgb,var(--cc) 40%,transparent)}
+.tc-img img{width:100%;height:100%;object-fit:cover}.tc-img em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:var(--mono);color:var(--muted)}
+.tc-shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:overlay}
+.tcg-card:hover .tc-shine{opacity:1}
+.tcg-card.holo .tc-shine{opacity:.55;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 40%),linear-gradient(115deg,transparent 20%,rgba(255,0,180,.22) 35%,rgba(0,220,255,.22) 50%,rgba(255,230,0,.22) 65%,transparent 80%);background-size:100% 100%,250% 250%;background-position:center,var(--mx,50%) var(--my,50%);mix-blend-mode:color-dodge}
+.tcg-card.holo:hover .tc-shine{opacity:.9}
+.tc-qty{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.75);color:var(--gold-hi);padding:2px 7px;border-radius:7px}
+.tc-b{display:flex;flex-direction:column;gap:2px;padding:0 2px}
+.tc-name{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.tc-price{font-family:var(--mono);font-size:13px;color:var(--gold-hi);font-weight:700}
+.tcg-note{font-size:11.5px;color:var(--muted);margin-top:14px}
+@media(max-width:800px){.tcg-kpis{grid-template-columns:1fr 1fr}.tcg-binder{gap:12px;padding:12px}}
+/* ficha de carta */
+.tcg-ov .x-box{width:min(920px,100%)}
+.tcg-m{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;padding:24px;overflow:auto}
+.tcm-img{display:flex;justify-content:center;align-items:flex-start;perspective:1000px}
+.tcm-card{position:relative;width:min(340px,100%);aspect-ratio:63/88;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.65);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+.tcm-card img{width:100%;height:100%;object-fit:cover}.tcm-card .tc-shine{opacity:.6}
+.tcm-info h3{font-family:var(--disp);font-size:28px;line-height:1.1;margin:8px 0 10px}
+.tcm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.tcm-tags span{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tcm-col{border-color:var(--dc)!important;color:#fff!important;background:color-mix(in srgb,var(--dc) 30%,transparent)}
+.tcm-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tcm-prices>div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);display:flex;flex-direction:column;gap:3px}
+.tcm-prices small,.tcm-hist small,.tcm-facts small,.tcm-match small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tcm-prices b{font-family:var(--disp);font-size:24px;color:var(--gold-hi)}.tcm-prices em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.tcm-hist{margin-bottom:14px}.tcg-spark{width:100%;height:70px;display:block;margin-top:6px}.tcm-hr{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.tcm-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:16px}.tcm-facts b{display:block;font-size:14px;font-weight:600}
+.tcm-act{display:flex;gap:8px;flex-wrap:wrap}
+.tcm-match{margin-top:16px;display:flex;flex-direction:column;gap:6px}.tcm-match select{font:inherit;font-size:13px;color:var(--text);background:var(--panel-2);border:1px solid var(--gold-deep);border-radius:10px;padding:9px 10px}
+.tcm-cm{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:700px){.tcg-m{grid-template-columns:1fr;padding:16px;gap:16px}.tcm-card{width:min(240px,70vw)}.tcm-info h3{font-size:23px}}
+/* añadir carta */
+.ta-row{display:flex;gap:8px}.ta-row input{flex:1;font:inherit;font-size:16px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.ta-row input:focus{border-color:var(--gold)}
+.ta-msg{font-size:12.5px;color:var(--muted);min-height:18px;margin:10px 0}
+.ta-vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ta-v{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid transparent;background:var(--panel-2);color:var(--text);cursor:pointer;text-align:left}
+.ta-v img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px}.ta-v b{font-size:11.5px;line-height:1.2}.ta-v small{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.ta-v.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
+.ta-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.ta-form label{display:flex;flex-direction:column;gap:5px}.ta-form label span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ta-form input,.ta-form select{font:inherit;font-size:14px;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.ta-form .ta-w{grid-column:1/-1}
+@media(max-width:700px){.ta-form{grid-template-columns:1fr 1fr}.ta-vars{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+@media(max-width:700px){.tabbar{grid-template-columns:repeat(8,1fr)!important}.tabbar a{font-size:8px!important}}
+body:not(.has-tcg) .tabbar{grid-template-columns:repeat(7,1fr)!important}
 /* ===== NAVEGACIÓN FICHA ===== */
 .overlay{flex-direction:column;gap:14px}
 .overlay.has-nav .modal{max-height:calc(100vh - 110px)}
@@ -1399,6 +1499,7 @@ body.public .foot .priv-only{display:none}
     <a href="#coleccion" data-view="coleccion">Colección</a>
     <a href="#personajes" data-view="personajes">Personajes</a>
     <a href="#firmas" data-view="firmas">Firmas</a>
+    <a href="#tcg" data-view="tcg">TCG</a>
     <a href="#stats" data-view="stats">Stats</a>
     <a href="#videos" data-view="videos">Vídeos</a>
     <a href="#canal" data-view="canal">El Canal</a>
@@ -1411,7 +1512,7 @@ body.public .foot .priv-only{display:none}
   <a class="nav-cta" id="navSub" target="_blank" rel="noopener" href="https://www.youtube.com/@mariocollectibles">Suscríbete</a>
 </div></nav>
 
-<nav class="tabbar" aria-label="Secciones"><a href="#home" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a><a href="#coleccion" data-view="coleccion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Colección</span></a><a href="#personajes" data-view="personajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Personajes</span></a><a href="#firmas" data-view="firmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-1 4.5-4 7-4s1.5 3 4 3 3-2 7-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg><span>Firmas</span></a><a href="#stats" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></a><a href="#videos" data-view="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Vídeos</span></a><a href="#canal" data-view="canal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Canal</span></a></nav>
+<nav class="tabbar" aria-label="Secciones"><a href="#home" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a><a href="#coleccion" data-view="coleccion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Colección</span></a><a href="#personajes" data-view="personajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Personajes</span></a><a href="#firmas" data-view="firmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-1 4.5-4 7-4s1.5 3 4 3 3-2 7-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg><span>Firmas</span></a><a href="#tcg" data-view="tcg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="17" rx="2"/><path d="M4.5 6.5 3.2 18a2 2 0 0 0 1.8 2.2l7 .8"/></svg><span>TCG</span></a><a href="#stats" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></a><a href="#videos" data-view="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Vídeos</span></a><a href="#canal" data-view="canal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Canal</span></a></nav>
 <main>
 <!-- ===== HOME ===== -->
 <section class="view active" id="view-home">
@@ -1502,7 +1603,7 @@ body.public .foot .priv-only{display:none}
   <div class="wrap">
     <div class="fchips" id="fChips"></div>
     <div class="countbar"><span><b id="shownCount">0</b> piezas<span id="shownValW"> · <span id="shownVal">0 €</span></span></span>
-      <span class="cb-r"><span class="rhs" id="ctxNote"></span><span class="vsel" id="vSel" role="group" aria-label="Vista"><button data-v="grid" title="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button data-v="compact" title="Compacta"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg></button><button data-v="list" title="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 6.5h10M11 17.5h10"/></svg></button></span></span></div>
+      <span class="cb-r"><button type="button" class="x-btn main owner-only add-piece" data-add-piece>+ Añadir pieza</button><span class="rhs" id="ctxNote"></span><span class="vsel" id="vSel" role="group" aria-label="Vista"><button data-v="grid" title="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button data-v="compact" title="Compacta"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg></button><button data-v="list" title="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 6.5h10M11 17.5h10"/></svg></button></span></span></div>
     <nav class="az" id="azBar" aria-label="Saltar por letra" hidden></nav>
     <div class="grid" id="grid"><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div></div>
   </div>
@@ -1566,6 +1667,15 @@ body.public .foot .priv-only{display:none}
   </div>
 </section>
 
+<!-- ===== TCG ===== -->
+<section class="view" id="view-tcg">
+  <div class="wrap sec-pad">
+    <div class="eyebrow">TCG · One Piece Card Game</div>
+    <div class="tcg-head"><div><h2 class="sec-title">Mi carpeta de cartas</h2><p>Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.</p></div></div>
+    <div id="tcgBox"></div>
+  </div>
+</section>
+
 <!-- ===== EL CANAL ===== -->
 <section class="view" id="view-canal">
   <div class="wrap sec-pad">
@@ -1601,7 +1711,7 @@ body.public .foot .priv-only{display:none}
   <div class="wrap f2-in">
     <div class="f2-brand"><img id="footLogo" alt=""><div><b>MARIO COLLECTIBLES</b><span>La bóveda del canal y de la colección</span></div></div>
     <div class="f2-stats" id="footStats"></div>
-    <nav class="f2-links" aria-label="Secciones"><a href="#home" data-view="home">Inicio</a><a href="#coleccion" data-view="coleccion">Colección</a><a href="#personajes" data-view="personajes">Personajes</a><a href="#firmas" data-view="firmas">Firmas</a><a href="#stats" data-view="stats">Stats</a><a href="#videos" data-view="videos">Vídeos</a><a href="#canal" data-view="canal">El Canal</a></nav>
+    <nav class="f2-links" aria-label="Secciones"><a href="#home" data-view="home">Inicio</a><a href="#coleccion" data-view="coleccion">Colección</a><a href="#personajes" data-view="personajes">Personajes</a><a href="#firmas" data-view="firmas">Firmas</a><a href="#tcg" data-view="tcg">TCG</a><a href="#stats" data-view="stats">Stats</a><a href="#videos" data-view="videos">Vídeos</a><a href="#canal" data-view="canal">El Canal</a></nav>
     <div class="f2-bottom"><button class="foot-snd snd" id="footSound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sw-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sw-off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonidos</span></button><span class="sync">Sincronización: <b id="syncMode">datos embebidos</b><em id="syncTime"></em></span>
       <button class="login-btn" id="loginBtn" title="Acceso del mantenedor"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.3 12 2.3 6.6 2.3 2.3 6.6 2.3 12S6.6 21.7 12 21.7c5.6 0 9.3-3.9 9.3-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>Acceso</button>
       <button class="owner-tag" id="ownerTag" title="Cerrar sesión de mantenedor">🔑 Mantenedor · salir</button>
@@ -1651,6 +1761,23 @@ body.public .foot .priv-only{display:none}
 </div>
 <div class="splash" id="splash" hidden><div class="sp-in"><img id="splashImg" alt=""><div class="sp-ring"></div></div></div>
 
+<div class="x-ov tcg-ov" id="tcgOv" role="dialog" aria-modal="true" aria-label="Carta" hidden><div class="x-box"><button type="button" class="x-x tcg-x" id="tcgX" aria-label="Cerrar" style="position:absolute;top:12px;right:12px;z-index:3">×</button><div class="tcg-m"></div></div></div>
+<div class="x-ov" id="tcgAddOv" role="dialog" aria-modal="true" aria-labelledby="taTitle" hidden><div class="x-box">
+  <div class="x-head"><div><h3 id="taTitle">Añadir carta</h3><p>Escribe su código (viene abajo a la derecha de la carta, p. ej. OP01-120)</p></div><button type="button" class="x-x" id="taX" aria-label="Cerrar">×</button></div>
+  <div class="x-body"><div class="ta-row"><input id="taCode" placeholder="OP01-120" autocomplete="off" spellcheck="false"><button type="button" class="x-btn main" id="taGo">Buscar</button></div>
+    <p class="ta-msg" id="taMsg" aria-live="polite"></p><div class="ta-vars" id="taVars"></div>
+    <div class="ta-form" id="taForm" hidden>
+      <label><span>Cantidad</span><input id="taQty" type="number" min="1" value="1"></label>
+      <label><span>Idioma</span><select id="taLang"><option>Inglés</option><option>Japonés</option><option>Español</option><option>Francés</option><option>Chino</option><option>Coreano</option></select></label>
+      <label><span>Estado</span><select id="taCond"><option>Near Mint</option><option>Excellent</option><option>Good</option><option>Played</option><option>Gradeada</option></select></label>
+      <label><span>&nbsp;</span><button type="button" class="x-btn main" id="taSave">Añadir a mi carpeta</button></label>
+      <label class="ta-w"><span>Notas</span><input id="taNotes" placeholder="opcional: de dónde la sacaste, PSA 10…"></label>
+    </div></div></div></div>
+<div class="x-ov" id="edOv" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden><div class="x-box ed-box">
+  <div class="x-head"><div><h3 id="edTitle">Añadir pieza</h3><p>Se guarda directamente en tu Google Sheet</p></div><button type="button" class="x-x" id="edX" aria-label="Cerrar">×</button></div>
+  <form class="x-body" id="edForm" autocomplete="off"></form>
+  <div class="ed-foot"><button type="button" class="x-btn ghost ed-del" id="edDel" hidden>Borrar pieza</button><span class="ed-msg" id="edMsg" aria-live="polite"></span><button type="button" class="x-btn ghost" id="edCancel">Cancelar</button><button type="button" class="x-btn main" id="edSave">Guardar</button></div>
+</div></div>
 <div class="x-ov" id="buyOv" role="dialog" aria-modal="true" aria-labelledby="buyTitle" hidden><div class="x-box">
   <div class="x-head"><div><h3 id="buyTitle">Lista de la compra</h3><p id="buySum"></p></div><button type="button" class="x-x" id="buyX" aria-label="Cerrar">×</button></div>
   <div class="x-tools"><div class="seg" id="buySeg"><button data-m="all" class="on">Todo</button><button data-m="cur">En curso</button><button data-m="fin">Cerradas</button></div>
@@ -1798,6 +1925,12 @@ const I18N={
 Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collection at","Mira esta pieza de mi colección 👉":"Check out this piece from my collection 👉",
   "Cambiar idioma":"Change language","Copiar enlace":"Copy link","Permite las ventanas emergentes para crear el inventario":"Allow pop-ups to create the inventory",
   "completa ✓":"complete ✓","al día ✓":"up to date ✓","Comprobando las fotos que no se pudieron copiar…":"Checking the photos that couldn't be copied…","Ningún enlace roto.":"No broken links.","✓ Ningún enlace roto.":"✓ No broken links."});
+Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
+  "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
+  "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes",
+  "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
+  "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
 const I18N_T={
 "{n} piezas":"{n} pieces","{n} piezas ·":"{n} pieces ·","{n} firmas":"{n} signatures","{n} de {n} aciertos · récord {n}":"{n} of {n} correct · record {n}","Récord: {n}":"Record: {n}",
@@ -2082,6 +2215,10 @@ const PLACES = [
    Además de los huecos de tus series (automático), puedes añadir piezas que buscas en una pestaña «Deseos» del Google Sheet
    (columnas: nombre, imagen, nota, prioridad [alta/media/baja], enlace), publicarla como CSV y pegar aquí el enlace. */
 const WISH_URL = "";
+/* ===== TCG · ONE PIECE CARD GAME =====
+   url: enlace CSV de la pestaña «TCG» publicada (Archivo → Compartir → Publicar en la web → TCG → CSV).
+   Sin él, solo tú (con tu cuenta) ves las cartas; con él las ven todos y la tarea nocturna busca sus precios. */
+const TCG = { url: "", sheet: "TCG" };
 const FORM = { id: "", entries: { tipo: "", pieza: "", mensaje: "", nombre: "", email: "" } };
 try{localStorage.removeItem("mc-owner")}catch(_){}
 </script>
@@ -2397,7 +2534,7 @@ function openModal(d,list,fromRoute){_fromRoute=!!fromRoute;mCur=d;
    <div class="m-grid">
     <div class="m-visual${d.firmado?" signed":""}" style="--cc-a:rgba(${ft},.22)"><span class="m-cat" style="color:${CAT_COLORS[d.categoria]}">${esc(d.categoria)}</span><div class="glow"></div>${img}${d.firmado&&!dual?`<span class="m-seal">${PEN_SVG}Firmado</span>`:""}</div>
     <div class="m-info">
-      <div class="m-ref">${d.ref}<button class="m-share" id="mShare" title="Copiar enlace a esta pieza">${LINK_SVG}<span>Compartir</span></button><button class="m-share m-story" id="mStory" title="Crear imagen para historia de Instagram">${IG_SVG}<span>Historia</span></button></div>${title}
+      <div class="m-ref">${d.ref}<button class="m-share" id="mShare" title="Copiar enlace a esta pieza">${LINK_SVG}<span>Compartir</span></button><button class="m-share m-edit owner-only" id="mEdit" title="Editar esta pieza en tu hoja">✎<span>Editar</span></button><button class="m-share m-story" id="mStory" title="Crear imagen para historia de Instagram">${IG_SVG}<span>Historia</span></button></div>${title}
       ${d.firmado?`<div class="ink-row">${inkHTML(d)}${stampHTML(d)}</div>`:""}
       <div class="m-facts">${facts.map(f=>`<div class="fact${f[2]?" pricefact":""}${f[3]?" "+f[3]:""}"><div class="k">${f[0]}</div><div class="v${f[2]?" price":""}">${f[1]}</div></div>`).join("")}</div>
       ${synHtml}
@@ -2463,7 +2600,7 @@ document.getElementById("refine").addEventListener("change",e=>{state.refine=e.t
 document.getElementById("sort").addEventListener("change",e=>{state.sort=e.target.value;render()});
 {const vs=document.getElementById("vidSearch");let vt;if(vs)vs.addEventListener("input",e=>{clearTimeout(vt);vt=setTimeout(()=>{vidQ=e.target.value.trim();renderVideos()},120)});}
 /* ===== ROUTER (SPA) ===== */
-const VIEWS=["home","coleccion","personajes","firmas","stats","videos","canal"];let curView="home",modalPushed=false;
+const VIEWS=["home","coleccion","personajes","firmas","tcg","stats","videos","canal"];let curView="home",modalPushed=false;
 const hashFor=n=>n==="home"?location.pathname+location.search:(n==="coleccion"&&state.fr?"#u/"+state.fr:"#"+n);
 function applyView(name){
   if(!VIEWS.includes(name))name="home";
@@ -2471,7 +2608,7 @@ function applyView(name){
 function applyViewNow(name){curView=name;try{gcHit("/"+name)}catch(_){}{const az=document.getElementById("azBar");if(az)az.hidden=name!=="coleccion"||state.sort!=="az"||!az.innerHTML}
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   document.querySelectorAll('.nav-links a,.tabbar a').forEach(a=>a.classList.toggle("on",a.dataset.view===name));
-  if(name==="firmas")renderFirmas();if(name==="stats")renderStats();if(name==="personajes")renderChars();
+  if(name==="firmas")renderFirmas();if(name==="stats")renderStats();if(name==="personajes")renderChars();if(name==="tcg")renderTCG();
   uniViewHook(name);
   window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
 }
@@ -2609,6 +2746,7 @@ function renderRelated(m,d){const box=m.querySelector("#mRel");if(!box)return;co
   box.innerHTML=G.map((g,i)=>`<div><h4>${esc(g.t)} <b>${esc(g.b)}</b></h4><div class="mr-row">${g.L.map(x=>`<button type="button" class="mr-it" data-g="${i}" data-id="${x.id}" title="${esc(x.titulo||x.nombre)}"><span><img src="${esc(x.thumb||x.imagen)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><small>${esc(x.titulo||x.nombre)}</small></button>`).join("")}</div></div>`).join("");
   box.querySelectorAll(".mr-it").forEach(b=>b.onclick=e=>{e.stopPropagation();const g=G[+b.dataset.g];const x=g.L.find(y=>String(y.id)===b.dataset.id);if(x)openModal(x,[d,...g.L])})}
 function wireModalExtras(m,d){
+  {const eb=m.querySelector("#mEdit");if(eb)eb.onclick=e=>{e.stopPropagation();openEditor(d)}}
   try{renderRelated(m,d)}catch(e){console.error(e)}
   const sto=m.querySelector("#mStory");if(sto)sto.onclick=e=>{e.stopPropagation();makeStory(d)};
   m.querySelectorAll(".ask-open").forEach(b=>b.onclick=e=>{e.stopPropagation();openAsk(b.dataset.t,d)});
@@ -3064,7 +3202,7 @@ function toggleSound(){SND=!SND;try{localStorage.setItem("mc-sound",SND?"1":"0")
 document.getElementById("navSound").onclick=toggleSound;document.getElementById("footSound").onclick=toggleSound;sndUI();
 
 /* ===================== PAUSA DEL FONDO ===================== */
-(function busyWatch(){const ids=["overlay","vit","lb","shelfOv","ask","buyOv","storyOv","gameOv"];const upd=()=>{const busy=document.getElementById("overlay").classList.contains("open")||["vit","lb","shelfOv","ask","buyOv","storyOv","gameOv"].some(i=>{const e=document.getElementById(i);return e&&!e.hidden});
+(function busyWatch(){const ids=["overlay","vit","lb","shelfOv","ask","buyOv","storyOv","gameOv","tcgOv","tcgAddOv","edOv"];const upd=()=>{const busy=document.getElementById("overlay").classList.contains("open")||["vit","lb","shelfOv","ask","buyOv","storyOv","gameOv","tcgOv","tcgAddOv","edOv"].some(i=>{const e=document.getElementById(i);return e&&!e.hidden});
   document.body.classList.toggle("busy-ui",busy)};const mo=new MutationObserver(upd);ids.forEach(i=>{const e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["class","hidden"]})});upd()})();
 
 /* ===================== (1) FLIP ===================== */
@@ -3155,9 +3293,9 @@ function renderFooter(){const fs=document.getElementById("footStats");if(!fs)ret
 let _gtok=null,_gclient=null;
 function gLoad(){try{const s=JSON.parse(sessionStorage.getItem("mc-gtok")||localStorage.getItem("mc-gtok")||"null");if(s&&s.exp>Date.now()+60000)_gtok=s}catch(_){}}
 function gToken(){return _gtok&&_gtok.exp>Date.now()+30000?_gtok.t:null}
-function gSave(t,secs){_gtok={t,exp:Date.now()+(secs||3600)*1000};try{localStorage.setItem("mc-gtok",JSON.stringify(_gtok));localStorage.setItem(GAUTH_KEY,"1")}catch(_){}}
+function gSave(t,secs,w){_gtok={t,exp:Date.now()+(secs||3600)*1000,w:!!w};try{localStorage.setItem("mc-gtok",JSON.stringify(_gtok));localStorage.setItem(GAUTH_KEY,"1")}catch(_){}}
 function gClear(denied){_gtok=null;try{localStorage.removeItem("mc-gtok");sessionStorage.removeItem("mc-gtok");if(denied)localStorage.removeItem(GAUTH_KEY)}catch(_){}}
-function setOwner(on){OWNER=on;if(on)try{localStorage.setItem("mc-nocount","1")}catch(_){}document.body.classList.toggle("public",!on);document.body.classList.toggle("owner",on);
+function setOwner(on){OWNER=on;document.body.classList.toggle("has-tcg",on||!!(typeof TCGS!=="undefined"&&TCGS.rows.length));if(typeof TCGS!=="undefined")TCGS.loaded=false;if(on)try{localStorage.setItem("mc-nocount","1")}catch(_){}document.body.classList.toggle("public",!on);document.body.classList.toggle("owner",on);
   let was=false;try{was=localStorage.getItem(GAUTH_KEY)==="1"}catch(_){}document.getElementById("reLogin").hidden=on||!was;try{if(typeof renderNext==="function")renderNext()}catch(_){}}
 function gInit(){if(_gclient||!(window.google&&google.accounts&&google.accounts.oauth2))return !!_gclient;
   _gclient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"https://www.googleapis.com/auth/spreadsheets.readonly",
@@ -4023,6 +4161,287 @@ function gcHit(path,title){if(!GC.on||OWNER||!window.goatcounter||!goatcounter.c
   try{goatcounter.count({path,title:title||document.title})}catch(_){}}
 gcInit();
 
+/* =====================================================================
+   EDITAR DESDE LA APP (solo dueño): añadir, cambiar y borrar piezas en el Google Sheet
+   Usa la misma cuenta de Google con la que entras; la primera vez pide permiso de escritura.
+   ===================================================================== */
+const SHEET_W_SCOPE="https://www.googleapis.com/auth/spreadsheets";
+let _gwClient=null;
+function gWriteToken(){return (_gtok&&_gtok.w&&_gtok.exp>Date.now()+30000)?_gtok.t:null}
+function gWriteAuth(){return new Promise((res,rej)=>{const t=gWriteToken();if(t)return res(t);
+  if(!(window.google&&google.accounts&&google.accounts.oauth2)){rej(new Error("Google aún no ha cargado, prueba en un segundo"));return}
+  if(!_gwClient)_gwClient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:SHEET_W_SCOPE,callback:()=>{}});
+  _gwClient.callback=r=>{if(!r||r.error||!r.access_token){rej(new Error("Sin permiso para editar la hoja"));return}gSave(r.access_token,r.expires_in,true);res(r.access_token)};
+  _gwClient.error_callback=e=>rej(new Error(e&&e.type==="popup_closed"?"Has cerrado la ventana de Google":"No se pudo pedir el permiso"));
+  _gwClient.requestAccessToken({prompt:""})})}
+async function sheetsApi(path,opt){opt=opt||{};const t=await gWriteAuth();
+  const r=await fetch("https://sheets.googleapis.com/v4/spreadsheets/"+PRIVATE_SHEET_ID+path,{method:opt.method||"GET",body:opt.body?JSON.stringify(opt.body):undefined,
+    headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},cache:"no-store"});
+  if(r.status===401){gClear();throw new Error("La sesión ha caducado: vuelve a pulsar Guardar")}
+  if(!r.ok){let m="HTTP "+r.status;try{m=(await r.json()).error.message||m}catch(_){}throw new Error(m)}
+  return r.status===204?null:r.json()}
+async function sheetInfo(){const j=await sheetsApi("?fields=sheets(properties(sheetId,title))");const o={};(j.sheets||[]).forEach(s=>o[s.properties.title]=s.properties.sheetId);return o}
+async function sheetValues(tab,render){const j=await sheetsApi("/values/"+encodeURIComponent(tab+"!A:Z")+"?valueRenderOption="+(render||"UNFORMATTED_VALUE"));return j.values||[]}
+const colLetter=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const COL_TAB=(PRIVATE_RANGE||"Coleccion!A:M").split("!")[0];
+const normCat=c=>{const k=norm(c).trim();return k.startsWith("manga")?"Mangas":/^comic/.test(k)?"Cómics":k.startsWith("figura")?"Figuras y Réplicas":c};
+/* fila de la hoja (1 = cabecera) que corresponde a una pieza; exige que sea única */
+function findRow(rows,d){const H=rows[0].map(h=>norm(h).trim()),ix=k=>H.indexOf(k);const iN=ix("nombre"),iC=ix("categoria"),iM=ix("marca"),iR=ix("ref");
+  const L=[];rows.forEach((r,i)=>{if(!i)return;const nom=String(r[iN]||"").trim();if(!nom)return;
+    if(iR>=0&&d._sheetRef&&String(r[iR]||"").trim()===d._sheetRef){L.push(i);return}
+    if(nom===String(d.nombre||"").trim()&&normCat(r[iC]||"")===d.categoria&&String(r[iM]||"").trim()===String(d.marca||"").trim())L.push(i)});
+  return L.length===1?L[0]:(L.length?-2:-1)}
+const ED_FIELDS=[["categoria","Categoría"],["nombre","Nombre"],["franquicia","Franquicia"],["tipo","Tipo"],["marca","Marca / Editorial"],["linea","Línea / Formato"],
+  ["personajes","Personajes"],["autores","Autores"],["precio","Precio de compra (€)"],["imagen","Imagen (enlace)"],["foto_firma","Foto propia de la firma"],["lugar_firma","Lugar de la firma"]];
+let ED={d:null};
+function edDatalists(){const by=k=>[...new Set(DATA.map(d=>d[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+  return ["franquicia","tipo","marca","linea"].map(k=>`<datalist id="dl-${k}">${by(k).slice(0,400).map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`).join("")}
+function openEditor(d){if(!OWNER){toast("Entra con tu cuenta para editar");return}ED={d:d||null};
+  const ov=document.getElementById("edOv");const m=d&&d.nombre?String(d.nombre).match(SIGN_RE):null;
+  const v=k=>{if(!d)return k==="categoria"?(state.cat!=="Todo"?state.cat:"Figuras y Réplicas"):"";if(k==="nombre")return m?String(d.nombre).replace(SIGN_RE,"").replace(/\s{2,}/g," ").trim():d.nombre||"";
+    if(k==="imagen")return d._img0||d.imagen||"";if(k==="foto_firma")return (d.fotos||[]).join(" | ");if(k==="lugar_firma")return d.lugarFirma||"";if(k==="precio")return d.precio!=null?String(d.precio).replace(".",","):"";return d[k]||""};
+  document.getElementById("edTitle").textContent=d?"Editar pieza":"Añadir pieza";
+  document.getElementById("edDel").hidden=!d;
+  const f=document.getElementById("edForm");
+  f.innerHTML=edDatalists()+`<div class="ed-grid">
+    <label class="ed-f"><span>Categoría</span><select name="categoria">${["Figuras y Réplicas","Cómics","Mangas"].map(c=>`<option${v("categoria")===c?" selected":""}>${c}</option>`).join("")}</select></label>
+    <label class="ed-f ed-w"><span>Nombre *</span><input name="nombre" required value="${esc(v("nombre"))}" placeholder="p. ej. Iron Man Mark III · Absolute Batman #1"></label>
+    <label class="ed-f"><span>Franquicia</span><input name="franquicia" list="dl-franquicia" value="${esc(v("franquicia"))}" placeholder="MARVEL, DC, ONE PIECE…"></label>
+    <label class="ed-f"><span>Tipo</span><input name="tipo" list="dl-tipo" value="${esc(v("tipo"))}" placeholder="Figura, Estatua, Réplica…"></label>
+    <label class="ed-f"><span>Marca / Editorial</span><input name="marca" list="dl-marca" value="${esc(v("marca"))}"></label>
+    <label class="ed-f"><span>Línea / Formato</span><input name="linea" list="dl-linea" value="${esc(v("linea"))}"></label>
+    <label class="ed-f"><span>Personajes</span><input name="personajes" value="${esc(v("personajes"))}" placeholder="separados por comas"></label>
+    <label class="ed-f"><span>Autores</span><input name="autores" value="${esc(v("autores"))}"></label>
+    <label class="ed-f"><span>Precio de compra (€)</span><input name="precio" inputmode="decimal" value="${esc(v("precio"))}" placeholder="solo lo ves tú"></label>
+    <div class="ed-f ed-w"><span>Imagen</span><div class="ed-img"><div class="ed-prev" id="edPrev"></div><div class="ed-imgc"><input name="imagen" value="${esc(v("imagen"))}" placeholder="pega el enlace de la foto (clic derecho en la imagen → Copiar dirección de la imagen)">
+      <div class="ed-btns"><button type="button" class="x-btn ghost" id="edSearch">Buscar imagen en Google ↗</button><button type="button" class="x-btn ghost" id="edPaste">Pegar enlace</button></div></div></div></div>
+    ${d?"":`<div class="ed-f ed-w ed-pos"><span>Dónde la coloco en tu hoja</span><select name="pos" id="edPos"></select>
+      <input name="posCustom" id="edPosC" list="dl-pos" placeholder="Escribe el nombre de la pieza que irá justo antes" hidden><datalist id="dl-pos"></datalist><small id="edPosHint"></small></div>`}
+    <fieldset class="ed-sign ed-w"><legend><label><input type="checkbox" name="firmado"${m||(d&&(d.fotos||[]).length)||(d&&d.lugarFirma)?" checked":""}> Pieza firmada</label></legend>
+      <div class="ed-grid"><label class="ed-f"><span>Firmado por</span><input name="firmante" value="${esc(m&&m[1]?m[1].trim():"")}"></label>
+      <label class="ed-f"><span>Lugar de la firma</span><input name="lugar_firma" value="${esc(v("lugar_firma"))}" placeholder="Cómic Barcelona 2026"></label>
+      <label class="ed-f ed-w"><span>Foto propia (ruta o enlace)</span><input name="foto_firma" value="${esc(v("foto_firma"))}" placeholder="firmados/mi-foto.jpg"></label></div></fieldset>
+  </div>`;
+  const img=f.querySelector('[name="imagen"]'),prev=document.getElementById("edPrev");
+  const up=()=>{const u=img.value.trim();prev.innerHTML=u?`<img src="${esc(u)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('em'),{textContent:'No se puede ver esta imagen'}))">`:`<em>Sin imagen</em>`};up();img.addEventListener("input",up);
+  document.getElementById("edSearch").onclick=()=>{const q=[f.nombre.value,f.marca.value,f.linea.value].filter(Boolean).join(" ");window.open("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q),"_blank","noopener")};
+  document.getElementById("edPaste").onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(/^https?:\/\//.test(t)){img.value=t;up()}else toast("En el portapapeles no hay un enlace")}catch(_){toast("No puedo leer el portapapeles: pégalo a mano")}};
+  if(!d){const upd=()=>edPosUpdate();clearTimeout(edPosUpdate._t);["categoria","nombre","franquicia","marca","linea","personajes"].forEach(k=>{const el=f[k];if(el){el.addEventListener("input",()=>{clearTimeout(edPosUpdate._t);edPosUpdate._t=setTimeout(upd,250)});el.addEventListener("change",upd)}});
+    f.pos.addEventListener("change",()=>{const c=f.pos.value==="custom";document.getElementById("edPosC").hidden=!c;if(c)document.getElementById("edPosC").focus()});upd()}
+  document.getElementById("edMsg").textContent="";ov.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>f.nombre.focus(),60)}
+/* ---------- dónde colocar una pieza nueva (como lo harías a mano) ----------
+   0) Las figuras van siempre al final de su categoría.
+   1) Si es un número de una serie (#N o N/M): justo después del número anterior que tengas de esa serie.
+   2) Si no: junto a las piezas más parecidas (misma línea, marca, franquicia, personaje o nombre).
+   3) Si no se parece a nada: al final de su categoría. Siempre puedes elegir otra posición. */
+const serieOf=n=>{const s=String(n||"").replace(SIGN_RE,"").replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+  let m=s.match(/^(.*?)\s+(\d{1,3})\s*\/\s*\d{1,3}\b/);if(!m)m=s.match(/^(.*?)\s*#\s*(\d{1,4})\b/);return m?{base:norm(m[1].replace(/[:\-–\s]+$/,"")),num:+m[2]}:null};
+const tokens=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(the|del|los|las|con|por|para|edicion|version)$/.test(w));
+const isVar=n=>/variant|ingl[eé]s|\(cover/i.test(String(n||""));
+function suggestPos(x){const cat=normCat(x.categoria);const vx=isVar(x.nombre);
+  if(cat==="Figuras y Réplicas")return {after:null,why:"al final de Figuras y Réplicas (como siempre)"};   /* las figuras, siempre al final */
+  /* las variantes/ediciones en inglés se colocan entre las variantes; las normales, entre las normales */
+  let L=DATA.filter(d=>d.categoria===cat&&isVar(d.nombre)===vx);if(!L.length)L=DATA.filter(d=>d.categoria===cat);if(!L.length||!x.nombre)return {after:null,why:"al final de "+cat};
+  const sx=serieOf(x.nombre);
+  if(sx){const S=L.map(d=>({d,s:serieOf(d.nombre)})).filter(o=>o.s&&o.s.base===sx.base);
+    if(S.length){const lower=S.filter(o=>o.s.num<=sx.num).sort((a,b)=>b.s.num-a.s.num||DATA.indexOf(b.d)-DATA.indexOf(a.d))[0];
+      if(lower)return {after:lower.d,why:`detrás de «${lower.d.nombre}» (misma serie)`};
+      const higher=S.sort((a,b)=>DATA.indexOf(a.d)-DATA.indexOf(b.d))[0];const i=L.indexOf(higher.d);
+      return {after:i>0?L[i-1]:null,before:higher.d,why:`delante de «${higher.d.nombre}» (misma serie)`}}}
+  const tx=new Set(tokens(x.nombre)),px=new Set(String(x.personajes||"").split(/\s*,\s*/).map(norm).filter(Boolean));
+  let best=null,bs=0;
+  L.forEach(d=>{let s=0;if(x.linea&&norm(d.linea)===norm(x.linea))s+=3;if(x.marca&&norm(d.marca)===norm(x.marca))s+=1;if(x.franquicia&&norm(d.franquicia)===norm(x.franquicia))s+=1;
+    String(d.personajes||"").split(/\s*,\s*/).map(norm).forEach(p=>{if(p&&px.has(p))s+=2});
+    const td=tokens(d.titulo||d.nombre);let sh=0;td.forEach(w=>{if(tx.has(w))sh++});s+=Math.min(sh,3)*1.5;
+    if(s>bs||(s===bs&&s>0&&DATA.indexOf(d)>DATA.indexOf(best)))bs=s,best=d});
+  if(best&&bs>=3)return {after:best,why:`junto a «${best.nombre}» (la más parecida)`};
+  return {after:null,why:"al final de "+cat}}
+function edPosUpdate(){const f=document.getElementById("edForm"),sel=document.getElementById("edPos");if(!sel)return;const x=edCollect();
+  const sg=suggestPos(x),cat=normCat(x.categoria),keep=sel.value;ED.sug=sg;
+  sel.innerHTML=`<option value="auto">Sugerida: ${esc(sg.why)}</option><option value="end">Al final de ${esc(cat)}</option><option value="custom">Justo después de otra pieza…</option>`;
+  if(keep==="end"||keep==="custom")sel.value=keep;
+  document.getElementById("dl-pos").innerHTML=DATA.filter(d=>d.categoria===cat).map(d=>`<option value="${esc(d.nombre)}">`).join("");
+  document.getElementById("edPosHint").textContent=""}
+function closeEditor(){document.getElementById("edOv").hidden=true;document.body.style.overflow=""}
+function edCollect(){const f=document.getElementById("edForm"),g=k=>(f[k]?String(f[k].value||"").trim():"");
+  let nombre=g("nombre");const firm=f.firmado.checked,who=g("firmante");if(firm&&who)nombre+=` (Firmado por ${who})`;else if(firm&&!g("lugar_firma")&&!g("foto_firma"))nombre+=" (Firmado)";
+  const pr=g("precio").replace(/\s|€/g,"").replace(",",".");
+  return {categoria:g("categoria"),nombre,franquicia:g("franquicia"),tipo:g("tipo"),marca:g("marca"),linea:g("linea"),personajes:g("personajes"),autores:g("autores"),
+    precio:pr===""?"":(isNaN(+pr)?pr:+pr),imagen:g("imagen"),foto_firma:firm?g("foto_firma"):"",lugar_firma:firm?g("lugar_firma"):""}}
+async function edSave(){const btn=document.getElementById("edSave"),msg=document.getElementById("edMsg");const x=edCollect();
+  if(!x.nombre){msg.textContent="Falta el nombre";return}
+  btn.disabled=true;msg.textContent="Guardando en tu hoja…";
+  try{const info=await sheetInfo();if(info[COL_TAB]==null)throw new Error("No encuentro la pestaña «"+COL_TAB+"»");
+    const rows=await sheetValues(COL_TAB);if(!rows.length)throw new Error("La hoja está vacía");
+    const H=rows[0].map(h=>norm(h).trim());const line=H.map(h=>{const k=h.replace(/\s+/g,"_");return k in x?x[k]:null});
+    if(ED.d){const i=findRow(rows,ED.d);if(i<0)throw new Error(i===-2?"Hay varias filas iguales: edítala en el Sheet":"No encuentro la fila en la hoja (¿la has cambiado?)");
+      const old=rows[i];const vals=line.map((v,j)=>v==null?(old[j]==null?"":old[j]):v);
+      await sheetsApi("/values/"+encodeURIComponent(`${COL_TAB}!A${i+1}:${colLetter(H.length-1)}${i+1}`)+"?valueInputOption=USER_ENTERED",{method:"PUT",body:{values:[vals]}})}
+    else{const iC=H.indexOf("categoria"),iN=H.indexOf("nombre");let last=-1;rows.forEach((r,i)=>{if(i&&String(r[iN]||"").trim()&&normCat(r[iC]||"")===normCat(x.categoria))last=i});
+      let at=last>0?last+1:rows.length;  /* por defecto: justo después de la última pieza de su categoría */
+      const f=document.getElementById("edForm"),mode=f.pos?f.pos.value:"end";
+      const rowOf=nom=>{const L=[];rows.forEach((r,i)=>{if(i&&String(r[iN]||"").trim()===nom&&normCat(r[iC]||"")===normCat(x.categoria))L.push(i)});return L};
+      if(mode==="custom"){const nom=String(f.posCustom.value||"").trim();const L=rowOf(nom);if(!L.length)throw new Error("No encuentro «"+nom+"» en tu hoja: elige un nombre de la lista");at=L[L.length-1]+1}
+      else if(mode==="auto"){const sg=suggestPos(x);if(sg.after){const L=rowOf(sg.after.nombre);if(L.length)at=L[L.length-1]+1}else if(sg.before){const L=rowOf(sg.before.nombre);if(L.length)at=L[0]}}
+      await sheetsApi(":batchUpdate",{method:"POST",body:{requests:[{insertDimension:{range:{sheetId:info[COL_TAB],dimension:"ROWS",startIndex:at,endIndex:at+1},inheritFromBefore:at>1}}]}});
+      await sheetsApi("/values/"+encodeURIComponent(`${COL_TAB}!A${at+1}:${colLetter(H.length-1)}${at+1}`)+"?valueInputOption=USER_ENTERED",{method:"PUT",body:{values:[line.map(v=>v==null?"":v)]}})}
+    msg.textContent="Guardado ✓ Actualizando la colección…";
+    await refreshData();closeEditor();toast(ED.d?"Pieza actualizada ✓":"Pieza añadida ✓");
+    const n=DATA.find(d=>d.nombre===x.nombre&&d.categoria===normCat(x.categoria));if(n)setTimeout(()=>openModal(n,DATA),250)}
+  catch(e){msg.textContent="No se pudo guardar: "+e.message}finally{btn.disabled=false}}
+async function edDelete(){const d=ED.d;if(!d)return;if(!confirm(`¿Borrar «${d.titulo||d.nombre}» de tu hoja? Se elimina la fila entera.`))return;
+  const msg=document.getElementById("edMsg");msg.textContent="Borrando…";
+  try{const info=await sheetInfo();const rows=await sheetValues(COL_TAB);const i=findRow(rows,d);if(i<0)throw new Error(i===-2?"Hay varias filas iguales: bórrala en el Sheet":"No encuentro la fila");
+    await sheetsApi(":batchUpdate",{method:"POST",body:{requests:[{deleteDimension:{range:{sheetId:info[COL_TAB],dimension:"ROWS",startIndex:i,endIndex:i+1}}}]}});
+    closeEditor();closeModal({noFocus:true});await refreshData();toast("Pieza borrada")}catch(e){msg.textContent="No se pudo borrar: "+e.message}}
+(function wireEditor(){const ov=document.getElementById("edOv");if(!ov)return;
+  document.getElementById("edX").onclick=closeEditor;document.getElementById("edCancel").onclick=closeEditor;
+  document.getElementById("edSave").onclick=edSave;document.getElementById("edDel").onclick=edDelete;
+  document.getElementById("edForm").addEventListener("submit",e=>{e.preventDefault();edSave()});
+  document.querySelectorAll("[data-add-piece]").forEach(b=>b.onclick=()=>openEditor(null))})();
+
+/* =====================================================================
+   TCG · ONE PIECE CARD GAME
+   Tus cartas están en la pestaña «TCG» del Sheet (código, versión, cantidad…).
+   Imagen y datos de cada carta: optcgapi.com (por su código). Precios: Cardmarket (€, guía oficial diaria)
+   y TCGplayer ($). La tarea nocturna de GitHub guarda todo en tcg.json con el historial de precios.
+   ===================================================================== */
+const TCG_HEAD=["codigo","variante","cantidad","idioma","estado","id_cardmarket","notas","fecha_alta"];
+const TCGS={rows:[],cards:{},json:null,loaded:false,filter:{set:"",color:"",sort:"valor"},live:{}};
+const OPT_API="https://optcgapi.com/api/sets/card/";
+const tcgImg=c=>c&&(c.img?mirBase()+c.img:c.img_src)||"";
+function tcgParse(rows){if(!rows||!rows.length)return[];const H=rows[0].map(h=>norm(h).trim());const ix=k=>H.indexOf(k);
+  return rows.slice(1).map((r,i)=>({row:i+2,codigo:String(r[ix("codigo")]||"").trim().toUpperCase(),variante:String(r[ix("variante")]||"").trim(),cantidad:+(r[ix("cantidad")]||1)||1,
+    idioma:String(r[ix("idioma")]||"").trim(),estado:String(r[ix("estado")]||"").trim(),idcm:String(r[ix("id_cardmarket")]||"").trim(),notas:String(r[ix("notas")]||"").trim(),fecha:String(r[ix("fecha_alta")]||"").trim()}))
+    .filter(x=>x.codigo)}
+async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=gToken();
+      const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(TCG.sheet+"!A:H")}?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
+      if(r.ok)return tcgParse((await r.json()).values||[]);if(r.status===400)return []}catch(_){}}
+  if(TCG.url){try{const r=await fetch(TCG.url+(TCG.url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(r.ok)return tcgParse(parseCSV(await r.text()).filter(r=>r.length>1))}catch(_){}}
+  return (TCGS.json&&TCGS.json.rows)||[]}
+async function tcgLive(code){if(TCGS.live[code])return TCGS.live[code];
+  try{const c=JSON.parse(localStorage.getItem("mc-opt-"+code)||"null");if(c&&Date.now()-c.t<864e5)return TCGS.live[code]=c.v}catch(_){}
+  const r=await fetch(OPT_API+encodeURIComponent(code)+"/");if(!r.ok)throw new Error("No encuentro la carta "+code);
+  const j=await r.json();const v=(Array.isArray(j)?j:[j]).map(c=>({variante:c.card_image_id,code:c.card_set_id,name:c.card_name,set:c.set_id,set_name:c.set_name,rarity:c.rarity,color:c.card_color,type:c.card_type,
+    img_src:c.card_image,usd:c.market_price,cost:c.card_cost,power:c.card_power,attr:c.attribute,text:c.card_text}));
+  try{localStorage.setItem("mc-opt-"+code,JSON.stringify({t:Date.now(),v}))}catch(_){}return TCGS.live[code]=v}
+async function tcgLoad(force){if(TCGS.loaded&&!force)return;
+  try{const r=await fetch("tcg.json",{cache:"no-cache"});if(r.ok)TCGS.json=await r.json()}catch(_){}
+  TCGS.rows=await tcgFetchRows();
+  const J=(TCGS.json&&TCGS.json.cards)||{};TCGS.cards={};
+  const need=[...new Set(TCGS.rows.filter(x=>!J[x.variante||x.codigo]).map(x=>x.codigo))];
+  await Promise.all(need.map(c=>tcgLive(c).catch(()=>null)));
+  TCGS.rows.forEach(x=>{const k=x.variante||x.codigo;let c=J[k];
+    if(!c){const L=TCGS.live[x.codigo]||[];c=L.find(v=>v.variante===k)||L[0]||null;if(c)c=Object.assign({},c,{live:true})}
+    if(c)TCGS.cards[k]=c});
+  TCGS.loaded=true;document.body.classList.toggle("has-tcg",!!TCGS.rows.length||OWNER)}
+const tcgVal=(x,c)=>{c=c||TCGS.cards[x.variante||x.codigo]||{};const e=c.eur&&(c.eur.trend||c.eur.avg30||c.eur.avg)||null;return {eur:e,usd:c.usd||null}};
+const TCG_COL={Red:"#e5484d",Green:"#30a46c",Blue:"#3e8eef",Purple:"#8e4ec6",Black:"#6f6e77",Yellow:"#f5d90a"};
+const tcgColors=c=>String(c&&c.color||"").split(/[\/\s]+/).filter(Boolean);
+const fmtE=n=>n==null?"—":n.toLocaleString(LOCALE,{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const fmtD=n=>n==null?"—":"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const RAR_ORDER=["SEC","SR","SP","TR","L","R","UC","C","P"];
+async function renderTCG(force){const box=document.getElementById("tcgBox");if(!box)return;
+  if(!TCGS.loaded||force){box.innerHTML=`<div class="tcg-load"><span class="tcg-spin"></span>Cargando tus cartas…</div>`;await tcgLoad(force)}
+  const R=TCGS.rows;const own=OWNER;
+  if(!R.length){box.innerHTML=`<div class="tcg-empty"><div class="tcg-empty-c"></div><h3>${own?"Tu carpeta de cartas está vacía":"Aún no hay cartas"}</h3><p>${own?"Añade tu primera carta con su código (por ejemplo OP01-120). Yo me encargo de la imagen y del precio.":"Muy pronto aquí estarán las cartas de One Piece de la colección."}</p>${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>`;
+    box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);return}
+  const items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null}));
+  let tE=0,tD=0,nC=0;items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur)tE+=v.eur*x.cantidad;if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
+  const top=items.slice().sort((a,b)=>(tcgVal(b.x,b.c).eur||tcgVal(b.x,b.c).usd||0)-(tcgVal(a.x,a.c).eur||tcgVal(a.x,a.c).usd||0))[0];
+  const sets=[...new Set(items.map(i=>i.c&&i.c.set).filter(Boolean))].sort();const cols=[...new Set(items.flatMap(i=>tcgColors(i.c)))].sort();
+  const F=TCGS.filter;let L=items.filter(i=>(!F.set||(i.c&&i.c.set)===F.set)&&(!F.color||tcgColors(i.c).includes(F.color)));
+  const val=i=>{const v=tcgVal(i.x,i.c);return v.eur||(v.usd?v.usd*.92:0)};
+  L.sort(F.sort==="codigo"?(a,b)=>a.x.codigo.localeCompare(b.x.codigo)||a.x.variante.localeCompare(b.x.variante):F.sort==="reciente"?(a,b)=>b.x.row-a.x.row:(a,b)=>val(b)-val(a));
+  const made=TCGS.json&&TCGS.json.made;
+  box.innerHTML=`<div class="tcg-kpis">
+      <div class="kpi"><b>${nC}</b><span>Cartas</span></div>
+      <div class="kpi"><b>${tE?fmtE(tE):"—"}</b><span>Valor Cardmarket</span></div>
+      <div class="kpi"><b>${tD?fmtD(tD):"—"}</b><span>Valor TCGplayer</span></div>
+      <div class="kpi tcg-top"${top?` data-k="${esc(top.x.variante||top.x.codigo)}"`:""}>${top&&top.c?`<img src="${esc(tcgImg(top.c))}" alt="" loading="lazy">`:""}<div><b>${top&&top.c?esc(top.c.name):"—"}</b><span>La joya de la carpeta</span></div></div></div>
+    <div class="tcg-tools"><div class="seg" id="tcgSort">${[["valor","Más valiosas"],["codigo","Por código"],["reciente","Recientes"]].map(([k,t])=>`<button data-s="${k}"${F.sort===k?' class="on"':""}>${t}</button>`).join("")}</div>
+      <div class="tcg-chips">${sets.length>1?`<button class="tcg-chip${!F.set?" on":""}" data-set="">Todas</button>${sets.map(s=>`<button class="tcg-chip${F.set===s?" on":""}" data-set="${esc(s)}">${esc(s)}</button>`).join("")}`:""}
+        ${cols.length>1?cols.map(c=>`<button class="tcg-dot${F.color===c?" on":""}" data-col="${esc(c)}" style="--dc:${TCG_COL[c]||"#999"}" title="${esc(c)}"></button>`).join(""):""}</div>
+      ${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>
+    <div class="tcg-binder">${L.map(({x,c})=>{const v=tcgVal(x,c);const k=x.variante||x.codigo;const alt=/_p\d|_r\d/.test(k)||/parallel|alternate|manga/i.test(c&&c.name||"");
+      return `<button type="button" class="tcg-card${alt?" holo":""}" data-k="${esc(k)}" data-row="${x.row}" style="--cc:${TCG_COL[tcgColors(c)[0]]||"#d4af37"}">
+        <span class="tc-img">${c?`<img src="${esc(tcgImg(c))}" alt="${esc(c.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:`<em>${esc(x.codigo)}</em>`}<i class="tc-shine"></i>${x.cantidad>1?`<b class="tc-qty">×${x.cantidad}</b>`:""}</span>
+        <span class="tc-b"><span class="tc-name">${esc(c?c.name:x.codigo)}</span><span class="tc-meta">${esc(x.codigo)}${c&&c.rarity?` · ${esc(c.rarity)}`:""}</span>
+        <span class="tc-price">${v.eur?fmtE(v.eur):v.usd?fmtD(v.usd):"—"}</span></span></button>`}).join("")}</div>
+    <p class="tcg-note">Precios: Cardmarket (tendencia, en €) y TCGplayer (en $). ${made?`Actualizados el ${esc(made)}.`:"Los precios de Cardmarket se actualizan cada noche."} Imágenes y datos: optcgapi.com.</p>`;
+  box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);
+  box.querySelectorAll("#tcgSort button").forEach(b=>b.onclick=()=>{F.sort=b.dataset.s;renderTCG()});
+  box.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{F.set=b.dataset.set;renderTCG()});
+  box.querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{F.color=F.color===b.dataset.col?"":b.dataset.col;renderTCG()});
+  box.querySelectorAll(".tcg-card").forEach(b=>{b.onclick=()=>openTcgCard(b.dataset.k,+b.dataset.row);
+    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;b.style.setProperty("--rx",((py-.5)*-12).toFixed(2)+"deg");b.style.setProperty("--ry",((px-.5)*14).toFixed(2)+"deg");b.style.setProperty("--mx",(px*100).toFixed(1)+"%");b.style.setProperty("--my",(py*100).toFixed(1)+"%")});
+    b.addEventListener("pointerleave",()=>{b.style.removeProperty("--rx");b.style.removeProperty("--ry")})});
+  const tp=box.querySelector(".tcg-top[data-k]");if(tp)tp.onclick=()=>openTcgCard(tp.dataset.k);
+  observeReveal(box)}
+function sparkSVG(H){if(!H||H.length<2)return "";const P=H.map(h=>h[1]||h[2]||0).filter(v=>v>0);if(P.length<2)return "";
+  const mn=Math.min(...P),mx=Math.max(...P),W=300,Hh=70,sx=W/(P.length-1),sy=v=>Hh-6-(mx===mn?.5:(v-mn)/(mx-mn))*(Hh-12);
+  const d=P.map((v,i)=>`${i?"L":"M"}${(i*sx).toFixed(1)},${sy(v).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="tcg-spark"><path d="${d} L${W},${Hh} L0,${Hh}Z" fill="rgba(var(--gold-rgb),.14)"/><path d="${d}" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg>`}
+function openTcgCard(k,row){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&(!row||r.row===row))||TCGS.rows.find(r=>(r.variante||r.codigo)===k);const c=TCGS.cards[k];if(!x)return;
+  const v=tcgVal(x,c),H=(TCGS.json&&TCGS.json.hist&&TCGS.json.hist[k])||[];const ov=document.getElementById("tcgOv");
+  const cm=c&&c.cm,cand=(c&&c.cand)||[];
+  ov.querySelector(".tcg-m").innerHTML=`<div class="tcm-img"><div class="tcm-card" id="tcmCard">${c?`<img src="${esc(tcgImg(c))}" alt="${esc(c.name)}">`:""}<i class="tc-shine"></i></div></div>
+    <div class="tcm-info"><div class="eyebrow" style="margin:0">${esc(x.codigo)}${c&&c.set_name?` · ${esc(c.set_name)}`:""}</div>
+      <h3>${esc(c?c.name:x.codigo)}</h3>
+      <div class="tcm-tags">${c&&c.rarity?`<span>${esc(c.rarity)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
+      <div class="tcm-prices"><div><small>Cardmarket · tendencia</small><b>${v.eur?fmtE(v.eur):"—"}</b>${c&&c.eur&&c.eur.avg30?`<em>media 30 días ${fmtE(c.eur.avg30)}</em>`:""}${c&&c.eur&&c.eur.low?`<em>desde ${fmtE(c.eur.low)}</em>`:""}</div>
+        <div><small>TCGplayer · mercado</small><b>${v.usd?fmtD(v.usd):"—"}</b></div></div>
+      ${H.length>1?`<div class="tcm-hist"><small>Evolución del precio</small>${sparkSVG(H)}<div class="tcm-hr"><span>${esc(H[0][0])}</span><span>${esc(H[H.length-1][0])}</span></div></div>`:""}
+      <div class="tcm-facts">${[["Cantidad",x.cantidad],["Idioma",x.idioma],["Estado",x.estado],["Notas",x.notas]].filter(f=>f[1]).map(f=>`<div><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>
+      <div class="tcm-act"><a class="x-btn" target="_blank" rel="noopener" href="https://www.cardmarket.com/es/OnePiece/Products/Search?searchString=${encodeURIComponent(x.codigo)}">Ver en Cardmarket ↗</a>
+        ${OWNER?`<button type="button" class="x-btn ghost" id="tcmDel">Quitar de mi carpeta</button>`:""}</div>
+      ${OWNER&&!cm&&cand.length?`<div class="tcm-match"><small>¿Cuál es tu carta en Cardmarket? Elige para tener su precio en €:</small><select id="tcmCm"><option value="">— elegir —</option>${cand.map(o=>`<option value="${o.id}">${esc(o.name)}${o.exp?` · exp ${o.exp}`:""}${o.trend?` · ${fmtE(o.trend)}`:""}</option>`).join("")}</select></div>`:""}
+      ${OWNER&&cm?`<p class="tcm-cm">Cardmarket: <b>${esc(cm.name||("#"+cm.id))}</b>${cm.auto?" (elegida sola)":""}</p>`:""}
+      ${c&&c.live?`<p class="tcm-cm">Carta recién añadida: su precio de Cardmarket aparecerá tras la actualización de esta noche.</p>`:""}</div>`;
+  ov.hidden=false;document.body.style.overflow="hidden";
+  const card=document.getElementById("tcmCard");if(card)card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.setProperty("--rx",((py-.5)*-16).toFixed(2)+"deg");card.style.setProperty("--ry",((px-.5)*18).toFixed(2)+"deg");card.style.setProperty("--mx",(px*100).toFixed(1)+"%");card.style.setProperty("--my",(py*100).toFixed(1)+"%")});
+  const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);
+  const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value)}
+function closeTcgCard(){document.getElementById("tcgOv").hidden=true;document.body.style.overflow=""}
+/* ---------- añadir carta (dueño) ---------- */
+let TADD={list:[],pick:null};
+function openTcgAdd(){if(!OWNER){toast("Entra con tu cuenta para añadir cartas");return}const ov=document.getElementById("tcgAddOv");ov.hidden=false;document.body.style.overflow="hidden";
+  TADD={list:[],pick:null};document.getElementById("taCode").value="";document.getElementById("taVars").innerHTML="";document.getElementById("taMsg").textContent="";document.getElementById("taForm").hidden=true;
+  setTimeout(()=>document.getElementById("taCode").focus(),60)}
+function closeTcgAdd(){document.getElementById("tcgAddOv").hidden=true;document.body.style.overflow=""}
+async function taSearch(){const code=document.getElementById("taCode").value.trim().toUpperCase().replace(/\s+/g,"");const msg=document.getElementById("taMsg"),box=document.getElementById("taVars");
+  if(!/^[A-Z]{1,4}\d{0,2}-?\d{1,3}$/.test(code)){msg.textContent="Escribe el código de la carta, por ejemplo OP01-120 o ST10-005";return}
+  msg.textContent="Buscando…";box.innerHTML="";document.getElementById("taForm").hidden=true;
+  try{const L=await tcgLive(code);if(!L.length)throw new Error("Sin resultados");TADD.list=L;msg.textContent=L.length>1?`${L.length} versiones de esta carta: elige la tuya`:"";
+    box.innerHTML=L.map((v,i)=>`<button type="button" class="ta-v" data-i="${i}"><img src="${esc(v.img_src)}" alt="" loading="lazy"><b>${esc(v.name)}</b><small>${esc(v.set||"")} · ${esc(v.rarity||"")}${v.usd?` · ${fmtD(v.usd)}`:""}</small></button>`).join("");
+    box.querySelectorAll(".ta-v").forEach(b=>b.onclick=()=>{box.querySelectorAll(".ta-v").forEach(x=>x.classList.toggle("on",x===b));TADD.pick=L[+b.dataset.i];document.getElementById("taForm").hidden=false;document.getElementById("taQty").focus()});
+    if(L.length===1)box.querySelector(".ta-v").click()}
+  catch(e){msg.textContent="No encuentro esa carta. Revisa el código (las promos y algunas cartas especiales pueden no estar)."}}
+async function tcgEnsureSheet(){const info=await sheetInfo();if(info[TCG.sheet]!=null)return info[TCG.sheet];
+  const r=await sheetsApi(":batchUpdate",{method:"POST",body:{requests:[{addSheet:{properties:{title:TCG.sheet}}}]}});
+  await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A1:H1")+"?valueInputOption=RAW",{method:"PUT",body:{values:[TCG_HEAD]}});
+  return r.replies[0].addSheet.properties.sheetId}
+async function taSave(){const p=TADD.pick,msg=document.getElementById("taMsg");if(!p){msg.textContent="Elige primero la versión de la carta";return}
+  const btn=document.getElementById("taSave");btn.disabled=true;msg.textContent="Guardando en tu hoja…";
+  try{await tcgEnsureSheet();const g=id=>document.getElementById(id).value.trim();
+    const row=[p.code||g("taCode").toUpperCase(),p.variante,+g("taQty")||1,g("taLang"),g("taCond"),"",g("taNotes"),new Date().toISOString().slice(0,10)];
+    await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A:H")+":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",{method:"POST",body:{values:[row]}});
+    closeTcgAdd();toast("Carta añadida ✓");await renderTCG(true)}catch(e){msg.textContent="No se pudo guardar: "+e.message}finally{btn.disabled=false}}
+async function tcgDelete(x){if(!confirm("¿Quitar esta carta de tu carpeta? Se borra su fila de la pestaña TCG."))return;
+  try{const id=await tcgEnsureSheet();const rows=await sheetValues(TCG.sheet);const R=tcgParse(rows);const i=R.findIndex(r=>r.row===x.row&&r.codigo===x.codigo&&r.variante===x.variante);
+    if(i<0)throw new Error("la fila ha cambiado, recarga");await sheetsApi(":batchUpdate",{method:"POST",body:{requests:[{deleteDimension:{range:{sheetId:id,dimension:"ROWS",startIndex:x.row-1,endIndex:x.row}}}]}});
+    closeTcgCard();toast("Carta quitada");await renderTCG(true)}catch(e){toast("No se pudo quitar: "+e.message)}}
+async function tcgSetCm(x,id){try{const rows=await sheetValues(TCG.sheet);const H=rows[0].map(h=>norm(h).trim());let ci=H.indexOf("id_cardmarket");if(ci<0)throw new Error("falta la columna id_cardmarket");
+    await sheetsApi("/values/"+encodeURIComponent(`${TCG.sheet}!${colLetter(ci)}${x.row}`)+"?valueInputOption=RAW",{method:"PUT",body:{values:[[id]]}});
+    toast("Hecho ✓ Su precio en € saldrá tras la actualización de esta noche")}catch(e){toast("No se pudo guardar: "+e.message)}}
+(function wireTcg(){const ov=document.getElementById("tcgOv"),ad=document.getElementById("tcgAddOv");if(!ov)return;
+  document.getElementById("tcgX").onclick=closeTcgCard;ov.addEventListener("click",e=>{if(e.target===ov)closeTcgCard()});
+  document.getElementById("taX").onclick=closeTcgAdd;ad.addEventListener("click",e=>{if(e.target===ad)closeTcgAdd()});
+  document.getElementById("taGo").onclick=taSearch;document.getElementById("taCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();taSearch()}});
+  document.getElementById("taSave").onclick=taSave;
+  document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!ad.hidden){e.stopImmediatePropagation();closeTcgAdd()}else if(!ov.hidden){e.stopImmediatePropagation();closeTcgCard()}
+    else{const ed=document.getElementById("edOv");if(ed&&!ed.hidden){e.stopImmediatePropagation();closeEditor()}}},true)})();
+
 async function boot(){
   try{await spCallback()}catch(_){}
   const _sp=splashStart();
@@ -4039,7 +4458,7 @@ async function boot(){
   markSigned(DATA);buildSlugs();computeRarity();computeUniverses();DATA_VER++;
   {const h1=decodeURIComponent((location.hash||"").slice(1));if(h1.startsWith("u/")&&UNI_BY[h1.slice(2)])state.fr=h1.slice(2)}
   renderFooter();document.body.dataset.firstPaint="1";
-  renderCanal();renderVideos();renderHero();renderChips();buildRefine();render();renderUniShelf();renderUniHero();try{renderNext();renderWish()}catch(e){console.error(e)}
+  renderCanal();renderVideos();renderHero();renderChips();buildRefine();render();renderUniShelf();renderUniHero();setTimeout(()=>{tcgLoad().then(()=>{if(curView==="tcg")renderTCG()}).catch(()=>{})},1500);try{renderNext();renderWish()}catch(e){console.error(e)}
   renderNovedades();renderDay();renderTape();wireRail();applyVSel();delete document.body.dataset.firstPaint;
   observeReveal(document);
   if(spOn()&&!spIsMobile())setTimeout(()=>spSdk(),4000);
