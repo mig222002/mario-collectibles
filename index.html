@@ -4333,9 +4333,11 @@ async function tcgLoad(force){if(TCGS.loaded&&!force)return;
   try{const r=await fetch("tcg.json",{cache:"no-cache"});if(r.ok)TCGS.json=await r.json()}catch(_){}
   TCGS.rows=await tcgFetchRows();
   const J=(TCGS.json&&TCGS.json.cards)||{};TCGS.cards={};
-  const need=[...new Set(TCGS.rows.filter(x=>!J[x.variante||x.codigo]).map(x=>x.codigo))];
+  const need=[...new Set(TCGS.rows.filter(x=>{const j=J[x.variante||x.codigo];return !j||j.parcial}).map(x=>x.codigo))];
   await Promise.all(need.map(c=>tcgLive(c).catch(()=>null)));
   TCGS.rows.forEach(x=>{const k=x.variante||x.codigo;let c=J[k];
+    if(c&&c.parcial){const L=TCGS.live[x.codigo]||[],v=L.find(v=>v.variante===k)||(c.own?L[0]:null);   /* la tarea solo trajo precios: el resto, en directo */
+      if(v){const o=Object.assign({},v,c,{name:c.own?c.name:v.name});if(!c.img&&!c.own)o.img_src=v.img_src;if(c.own){o.usd=null;if(!c.img)o.img_src=""}c=o}}
     if(!c){const L=TCGS.live[x.codigo]||[];c=L.find(v=>v.variante===k)||null;
       if(c)c=Object.assign({},c,{live:true});
       else if(L[0])c=Object.assign({},L[0],{live:true,variante:k,usd:null,own:true,img_src:"",name:String(L[0].name||"").replace(/\s*\([^)]*\)\s*$/,"")})}

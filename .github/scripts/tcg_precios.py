@@ -17,6 +17,7 @@ SALIDA = "tcg.json"
 IMG_DIR = "tcg"
 OPT = "https://optcgapi.com/api/{}/card/{}/"
 OPT_RUTAS = ("sets", "decks", "promos")          # la web usa «sets»; las otras dos son de respaldo (mazos y promos)
+OFICIAL = "https://en.onepiece-cardgame.com/images/cardlist/card/{}.png"   # respaldo de imagen si optcgapi no responde
 CM = "https://downloads.s3.cardmarket.com/productCatalog/"
 CM_PRODUCTOS = CM + "productList/products_singles_{}.json"
 CM_PRECIOS = CM + "priceGuide/price_guide_{}.json"
@@ -83,8 +84,11 @@ def leer_filas():
 def optcg(codigo):
     """Todas las versiones de una carta, con los mismos campos que usa la web."""
     for ruta in OPT_RUTAS:
+        if DEBUG.get("optcg_caida", 0) >= 2:          # no responde desde aquí: no se pierde más tiempo
+            return []
         try:
-            r = requests.get(OPT.format(ruta, codigo), headers=HEADERS, timeout=30)
+            r = requests.get(OPT.format(ruta, codigo), headers=HEADERS, timeout=20)
+            DEBUG["optcg_caida"] = 0
             if r.status_code != 200:
                 continue
             j = r.json()
@@ -96,6 +100,9 @@ def optcg(codigo):
                          "color": c.get("card_color"), "type": c.get("card_type"), "img_src": c.get("card_image"),
                          "usd": num(c.get("market_price")), "cost": c.get("card_cost"), "power": c.get("card_power"),
                          "attr": c.get("attribute"), "text": c.get("card_text")} for c in lista]
+        except requests.exceptions.ConnectionError as e:
+            DEBUG["optcg_caida"] = DEBUG.get("optcg_caida", 0) + 1
+            DEBUG.setdefault("optcg_errores", []).append(f"{codigo}: {type(e).__name__}")
         except Exception as e:  # noqa: BLE001
             DEBUG.setdefault("optcg_errores", []).append(f"{codigo}: {type(e).__name__}")
     return []
@@ -274,12 +281,18 @@ def main():
         carta = next((v for v in lista if v["variante"] == clave), None)
         if carta is None and lista:                    # versión que no está en la base de datos (lata, promo…)
             carta = dict(lista[0], variante=clave, usd=None, own=True, name=re.sub(r"\s*\([^)]*\)\s*$", "", lista[0].get("name") or ""))
-        if carta is None:
-            if clave in viejas:                       # la API ha fallado hoy: se conserva lo de ayer
-                cartas[clave] = viejas[clave]
-            else:
-                sin_datos.append(clave)
-            continue
+        if carta is None:                             # optcgapi no ha respondido
+            sin_datos.append(clave)
+            if clave in viejas and not viejas[clave].get("parcial"):
+                carta = {k: v for k, v in viejas[clave].items() if k not in ("eur", "cm", "cand")}   # datos de ayer, precios de hoy
+            else:                                     # solo Cardmarket: la web completa nombre e imagen por su cuenta
+                prods = idx[1].get(f["codigo"]) or []
+                nombre = re.sub(r"\s*\([^)]*\)", "", (prods[0].get("name") or "") if prods else "").strip()
+                propia_v = clave != f["codigo"] and not re.search(r"_(p|r)\d+$", clave)
+                carta = {"variante": clave, "code": f["codigo"], "name": nombre or f["codigo"], "parcial": True,
+                         "img_src": "" if propia_v else OFICIAL.format(clave)}
+                if propia_v:
+                    carta["own"] = True
         carta = dict(carta)
         propia = f["img"] if f["img"].lower().startswith("https://") else ""
         if propia:
@@ -289,6 +302,8 @@ def main():
         ruta = copiar_imagen(clave, carta.get("img_src"), rehacer=(viejas.get(clave) or {}).get("img_src") != carta.get("img_src"))
         if ruta:
             carta["img"] = ruta
+        if carta.get("parcial") and carta.get("img_src", "").startswith("https://en.onepiece-cardgame.com"):
+            carta["img_src"] = ""
         cm, eur, cand = casar(f, carta, idx, precios)
         if cm:
             carta["cm"] = cm
