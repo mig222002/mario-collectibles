@@ -1451,6 +1451,24 @@ body.gyro .tcm-card{--rx:calc((var(--gy,50) - 50)*-.22deg);--ry:calc((var(--gx,5
 .ta-row{display:flex;gap:8px}.ta-row input{flex:1;font:inherit;font-size:16px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
 .ta-row input:focus{border-color:var(--gold)}
 .ta-msg{font-size:12.5px;color:var(--muted);min-height:18px;margin:10px 0}
+.ta-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:14px}
+#tcgAddOv.prod .x-body>.ta-row,#tcgAddOv.prod #taMsg,#tcgAddOv.prod #taVars,#tcgAddOv.prod #taForm,#tcgAddOv:not(.prod) #taProd{display:none}
+#taProd .ta-row input{text-transform:none;letter-spacing:0;font-family:inherit}
+.tp-list{display:flex;flex-direction:column;gap:6px}
+.tp-p{display:block;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;font:inherit}
+.tp-p:hover{border-color:var(--gold)}.tp-p b{display:block;font-size:13.5px}.tp-p small{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.tp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.tp-c{position:relative;display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:11px;border:2px solid transparent;background:var(--panel-2);cursor:pointer;opacity:.5}
+.tp-c:has(input:checked){border-color:var(--gold);background:rgba(var(--gold-rgb),.1);opacity:1}
+.tp-c input{position:absolute;top:9px;left:9px;z-index:2;width:18px;height:18px;accent-color:var(--gold)}
+.tp-i{position:relative;display:grid;place-items:center;aspect-ratio:63/88;border-radius:6px;border:1.5px dashed var(--line);overflow:hidden}
+.tp-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tp-i em{font-style:normal;font-family:var(--mono);font-size:20px;color:var(--gold)}
+.tp-c b{font-size:11px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tp-c small{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.tp-foot{position:sticky;bottom:-18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:14px;padding:12px 0 6px;background:var(--panel)}
+.tp-foot label{display:flex;flex-direction:column;gap:4px;margin-right:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tp-foot select{font:inherit;font-size:14px;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-transform:none;letter-spacing:0}
+.tcg-tabs{margin-bottom:16px}.tcg-tabs button{display:inline-flex;align-items:center;gap:6px}.tcg-tabs b{font-weight:700;opacity:.7}
+.tcg-hero.wish{--cc:#ff6b9a!important}.tcm-wish{color:#ff8fb1!important;border-color:rgba(255,107,154,.5)!important}
 .ta-vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .ta-v{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:2px solid transparent;background:var(--panel-2);color:var(--text);cursor:pointer;text-align:left}
 .ta-v img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:7px}.ta-v b{font-size:11.5px;line-height:1.2}.ta-v small{font-family:var(--mono);font-size:10px;color:var(--muted)}
@@ -2074,7 +2092,11 @@ body.public .foot .priv-only{display:none}
 <div class="x-ov tcg-ov" id="tcgOv" role="dialog" aria-modal="true" aria-label="Carta" hidden><div class="x-box"><button type="button" class="x-x tcg-x" id="tcgX" aria-label="Cerrar" style="position:absolute;top:12px;right:12px;z-index:3">×</button><div class="tcg-m"></div></div></div>
 <div class="x-ov" id="tcgAddOv" role="dialog" aria-modal="true" aria-labelledby="taTitle" hidden><div class="x-box">
   <div class="x-head"><div><h3 id="taTitle">Añadir carta</h3><p>Escribe su código (viene abajo a la derecha de la carta, p. ej. OP01-120)</p></div><button type="button" class="x-x" id="taX" aria-label="Cerrar">×</button></div>
-  <div class="x-body"><div class="ta-row"><input id="taCode" placeholder="OP01-120" autocomplete="off" spellcheck="false"><button type="button" class="x-btn main" id="taGo">Buscar</button></div>
+  <div class="x-body"><div class="ta-top"><div class="seg" id="taMode"><button type="button" data-m="one" class="on">Una carta</button><button type="button" data-m="prod">Mazo o caja</button></div><div class="seg" id="taWish"><button type="button" data-w="0" class="on">La tengo</button><button type="button" data-w="1">La quiero</button></div></div>
+    <div id="taProd"><div class="ta-row"><input id="tpQ" placeholder="Baroque, ST-21, Gift Collection, Illustration Box…" autocomplete="off" spellcheck="false" aria-label="Buscar mazo o caja"></div>
+      <p class="ta-msg" id="tpMsg" aria-live="polite"></p><div class="tp-list" id="tpList"></div><div class="tp-cards" id="tpCards"></div>
+      <div class="tp-foot" id="tpFoot" hidden><label><span>Idioma</span><select id="tpLang"><option>Inglés</option><option>Japonés</option><option>Español</option><option>Francés</option><option>Chino</option><option>Coreano</option></select></label><button type="button" class="x-btn ghost" id="tpBack">← Otro producto</button><button type="button" class="x-btn main" id="tpSave">Añadir</button></div></div>
+    <div class="ta-row"><input id="taCode" placeholder="OP01-120" autocomplete="off" spellcheck="false"><button type="button" class="x-btn main" id="taGo">Buscar</button></div>
     <p class="ta-msg" id="taMsg" aria-live="polite"></p><div class="ta-vars" id="taVars"></div>
     <div class="ta-form" id="taForm" hidden>
       <label><span>Cantidad</span><input id="taQty" type="number" min="1" value="1"></label>
@@ -2241,7 +2263,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Ir a":"Go to","Piezas, personajes, firmas, cartas, vídeos…":"Pieces, characters, signatures, cards, videos…","Buscar en toda la bóveda":"Search the whole vault","Una pieza de la selección":"A piece from the selection","La Colección":"The Collection","El salón de la fama":"The hall of fame","La bóveda en números":"The vault in numbers","Todos los vídeos":"All videos","{n} piezas firmadas":"{n} signed pieces","{n} cartas":"{n} cards","{n} vídeos":"{n} videos","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Lo que cuesta tu lista de deseos":"What your wishlist costs","El deseo más caro":"The priciest wish","¡Ya la tengo!":"Got it!","Quitar de la lista":"Remove from list","Una carta":"One card","Mazo o caja":"Deck or box","La tengo":"I own it","La quiero":"I want it","Tu lista de deseos está vacía":"Your wishlist is empty","Ir a":"Go to","Piezas, personajes, firmas, cartas, vídeos…":"Pieces, characters, signatures, cards, videos…","Buscar en toda la bóveda":"Search the whole vault","Una pieza de la selección":"A piece from the selection","La Colección":"The Collection","El salón de la fama":"The hall of fame","La bóveda en números":"The vault in numbers","Todos los vídeos":"All videos","{n} piezas firmadas":"{n} signed pieces","{n} cartas":"{n} cards","{n} vídeos":"{n} videos","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -4770,10 +4792,11 @@ const tcgOrigin=o=>String(o||"").replace(/^[-\s]+/,"").replace(/-\s*(?=\[)/," ")
 function tcgFromCat(id,C){const a=C&&C[id];if(!a)return null;const code=id.split("_")[0],base=C[code],o=tcgOrigin(a[8]),m=id.match(/_([pr])(\d+)$/);
   const sub=id===code?"":(base&&tcgOrigin(base[8])===o||!o)?(m?(m[1]==="r"?"Reimpresión ":"Alternativa ")+m[2]:"Versión alternativa"):o;
   return {variante:id+"~o",code,name:a[0],rarity:a[1],type:a[2],color:a[3],cost:a[4],power:a[5],attr:a[6],text:a[7],set_name:o,sub,
-    img:a[9]?"tcg/cat/"+id.replace(/[^A-Za-z0-9_-]/g,"_")+".webp":"",img_src:"",usd:null,cat:true}}
+    img:a[9]?"tcg/cat/"+id.replace(/[^A-Za-z0-9_-]/g,"_")+".webp":"",img_src:a[9]||id!==code?"":tcgPrev(id),usd:null,cat:true}}
+const tcgPrev=id=>`https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/${id.split("-")[0]}/${id}_EN.webp`;   /* vista previa hasta que la tarea nocturna copie la imagen oficial */
 async function tcgLoad(force){if(TCGS.loaded&&!force)return;
   try{const r=await fetch("tcg.json",{cache:"no-cache"});if(r.ok)TCGS.json=await r.json()}catch(_){}
-  TCGS.rows=await tcgFetchRows();
+  TCGS.rows=await tcgFetchRows();TCGS.rows.forEach(x=>x.wish=/^dese/i.test(x.estado||""));   /* estado «Deseo» = lista de deseos, no carpeta */
   const J=(TCGS.json&&TCGS.json.cards)||{};TCGS.cards={};
   const need=[...new Set(TCGS.rows.filter(x=>{const j=J[x.variante||x.codigo];return !j||j.parcial}).map(x=>x.codigo))];
   const CAT=TCGS.rows.some(x=>/~o$/.test(x.variante)&&!J[x.variante])?await tcgCat():null;
@@ -4846,7 +4869,7 @@ function gsRun(){const box=document.getElementById("gsRes"),raw=document.getElem
     if(P.length){html+=head(`Piezas · ${P.length}`,SEC_COL.coleccion);P.slice(0,6).forEach(d=>{const u=d.thumb||d.imagen||(d.fotos||[])[0]||"";html+=row({t:d.titulo||d.nombre,s:[d.marca,d.categoria==="Figuras y Réplicas"?d.linea:d.autores].filter(Boolean).join(" · "),r:d.firmado?"✍":"",th:u?th(u):ti("coleccion"),c:SEC_COL.coleccion,go:()=>openModal(d,P.slice(0,60))})});
       if(P.length>6)html+=row({more:1,t:`Ver las ${P.length} piezas en la colección →`,go:()=>goSearch(raw)})}
     if(F.size){html+=head("Firmas",SEC_COL.firmas);[...F.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([n,k])=>{html+=row({t:n,s:`${k} ${k===1?"pieza firmada":"piezas firmadas"}`,th:ti("firmas"),c:SEC_COL.firmas,go:()=>goSearch(n)})})}
-    if(T.length){html+=head("Cartas TCG",SEC_COL.tcg);T.slice(0,5).forEach(i=>{const nm=i.c?tcgNm(i.c,i.x):{n:i.x.codigo},u=i.c?tcgImg(i.c):"";html+=row({t:nm.n,s:[i.x.codigo,nm.sub||(i.c&&i.c.set_name)].filter(Boolean).join(" · "),th:u?th(u,"card"):ti("tcg"),c:SEC_COL.tcg,go:()=>{showView("tcg");setTimeout(()=>openTcgCard(i.k,i.x.row),80)}})})}
+    if(T.length){html+=head("Cartas TCG",SEC_COL.tcg);T.slice(0,5).forEach(i=>{const nm=i.c?tcgNm(i.c,i.x):{n:i.x.codigo},u=i.c?tcgImg(i.c):"";html+=row({t:nm.n,s:[i.x.codigo,nm.sub||(i.c&&i.c.set_name)].filter(Boolean).join(" · "),r:i.x.wish?"♡ deseo":"",th:u?th(u,"card"):ti("tcg"),c:SEC_COL.tcg,go:()=>{TCGS.filter.tab=i.x.wish?"deseos":"carpeta";showView("tcg");setTimeout(()=>openTcgCard(i.k,i.x.row),80)}})})}
     if(V.length){html+=head(`Vídeos · ${V.length}`,SEC_COL.videos);V.slice(0,4).forEach(v=>{html+=row({t:v.t,s:"YouTube ↗",th:th(`https://img.youtube.com/vi/${v.id}/default.jpg`),c:SEC_COL.videos,href:`https://www.youtube.com/watch?v=${v.id}`})})}
     if(!GS.items.length)html=`<div class="gs-none">No encuentro nada con «${esc(raw)}».</div>`}
   box.innerHTML=html;box.scrollTop=0;
@@ -4868,12 +4891,12 @@ function gsMove(d){const L=[...document.querySelectorAll("#gsRes .gs-r")];if(!L.
     const L=VIEWS.filter(v=>{const a=secLink(v);return a&&getComputedStyle(a).display!=="none"}),i=L.indexOf(curView);if(i<0)return;const n=L[i+(dx<0?1:-1)];if(!n)return;try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}showView(n)},{passive:true})})();
 /* accesos de la portada a cada sección, con su color y un dato vivo */
 function renderHomeNav(){const box=document.getElementById("homeNav");if(!box||typeof DATA==="undefined")return;
-  const nf=DATA.filter(d=>d.firmado).length,nt=(typeof TCGS!=="undefined"&&TCGS.rows||[]).reduce((a,x)=>a+(x.cantidad||1),0),nv=typeof ALL_VIDEOS!=="undefined"?ALL_VIDEOS.length:0;
+  const nf=DATA.filter(d=>d.firmado).length,nt=(typeof TCGS!=="undefined"&&TCGS.rows||[]).filter(x=>!x.wish).reduce((a,x)=>a+(x.cantidad||1),0),nv=typeof ALL_VIDEOS!=="undefined"?ALL_VIDEOS.length:0;
   const T=[["coleccion","La Colección",`${DATA.length} piezas`],["personajes","Personajes","El salón de la fama"],["firmas","Firmas",nf?`${nf} piezas firmadas`:"Muro de firmas"],["tcg","Cartas TCG",nt?`${nt} cartas`:"One Piece"],["stats","Stats","La bóveda en números"],["videos","Vídeos",nv?`${nv} vídeos`:"Todos los vídeos"]];
   box.innerHTML=T.map(([v,t,sub])=>{const a=secLink(v);return `<button type="button" class="hn" data-view="${v}" style="--c:${SEC_COL[v]}">${a?a.querySelector("svg").outerHTML:""}<span><b>${t}</b><span>${sub}</span></span></button>`}).join("");
   box.querySelectorAll(".hn").forEach(b=>b.onclick=()=>showView(b.dataset.view))}
 /* resumen de la carpeta en la portada y en Stats */
-function tcgHome(){try{renderHomeNav()}catch(_){}const R=TCGS.rows||[],h=document.getElementById("tcgHome"),st=document.getElementById("statTcg");if(h)h.hidden=!R.length;if(st)st.hidden=!R.length;if(!R.length||!h||!st)return;
+function tcgHome(){try{renderHomeNav()}catch(_){}const R=(TCGS.rows||[]).filter(x=>!x.wish),h=document.getElementById("tcgHome"),st=document.getElementById("statTcg");if(h)h.hidden=!R.length;if(st)st.hidden=!R.length;if(!R.length||!h||!st)return;
   const items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo}));let tE=0,tD=0,nC=0,nE=0;
   items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur){tE+=v.eur*x.cantidad;nE++}if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
   const ranked=items.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a)),top=ranked[0],fan=ranked.filter(i=>i.c&&tcgImg(i.c)).slice(0,3);
@@ -4894,14 +4917,21 @@ function tcgHome(){try{renderHomeNav()}catch(_){}const R=TCGS.rows||[],h=documen
   document.getElementById("statTcgGo").onclick=()=>go()}
 async function renderTCG(force){const box=document.getElementById("tcgBox");if(!box)return;
   if(!TCGS.loaded||force){box.innerHTML=`<div class="tcg-load"><span class="tcg-spin"></span>Cargando tus cartas…</div>`;await tcgLoad(force)}
-  const R=TCGS.rows;const own=OWNER;
+  const A=TCGS.rows,own=OWNER,F=TCGS.filter,nW=A.filter(x=>x.wish).length,nO=A.length-nW;
+  if(!F.tab)F.tab=!nO&&nW?"deseos":"carpeta";if(F.tab==="deseos"&&!nW&&!own)F.tab="carpeta";
+  const W=F.tab==="deseos",R=A.filter(x=>!!x.wish===W);
+  const HEART=`<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>`;
+  const tabs=nW||own?`<div class="seg tcg-tabs" id="tcgTab"><button data-t="carpeta"${W?"":' class="on"'}>Carpeta <b>${nO}</b></button><button data-t="deseos"${W?' class="on"':""}>${HEART} Lista de deseos <b>${nW}</b></button></div>`:"";
+  const wireTabs=()=>box.querySelectorAll("#tcgTab button").forEach(b=>b.onclick=()=>{if(F.tab===b.dataset.t)return;F.tab=b.dataset.t;F.q="";F.rar="";F.color="";try{sfx("tick")}catch(_){}renderTCG()});
+  if(A.length&&!R.length){TCGS.items=[];box.innerHTML=tabs+`<div class="tcg-empty"><div class="tcg-empty-c"></div><h3>${W?"Tu lista de deseos está vacía":"Tu carpeta de cartas está vacía"}</h3><p>${W?"Apunta aquí las cartas que quieres conseguir: verás cuánto cuesta cada una y el total de la lista.":"Añade tu primera carta con su código, o un mazo entero de una vez."}</p>${own?`<button type="button" class="x-btn main" data-tcg-add>${W?"+ Añadir deseo":"+ Añadir carta"}</button>`:""}</div>`;
+    box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);wireTabs();try{tcgHome()}catch(_){}return}
   if(!R.length){box.innerHTML=`<div class="tcg-empty"><div class="tcg-empty-c"></div><h3>${own?"Tu carpeta de cartas está vacía":"Aún no hay cartas"}</h3><p>${own?"Añade tu primera carta con su código (por ejemplo OP01-120). Yo me encargo de la imagen y del precio.":"Muy pronto aquí estarán las cartas de One Piece de la colección."}</p>${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>`;
     box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);return}
   const items=TCGS.items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo}));try{tcgHome()}catch(_){}
   let tE=0,tD=0,nC=0,nE=0;items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur){tE+=v.eur*x.cantidad;nE++}if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
   const ranked=items.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a)),top=ranked[0];
   const sets=[...new Set(items.map(i=>i.c&&i.c.set).filter(Boolean))].sort();const cols=[...new Set(items.flatMap(i=>tcgColors(i.c)))].sort();
-  const F=TCGS.filter;if(F.q==null){F.q="";F.rar="";try{F.view=localStorage.getItem("mc-tcgview")==="list"?"list":"grid"}catch(_){F.view="grid"}}
+  if(F.q==null){F.q="";F.rar="";try{F.view=localStorage.getItem("mc-tcgview")==="list"?"list":"grid"}catch(_){F.view="grid"}}
   const made=TCGS.json&&TCGS.json.made;
   const allE=nE===items.length&&tE>0,mainV=allE?tE:tD?tD:tE,mainF=allE||!tD?fmtE:fmtD;
   const sub=allE?(tD?`Cardmarket · en TCGplayer ${fmtD(tD)}`:"Cardmarket"):tD?(tE?`TCGplayer · en Cardmarket ${fmtE(tE)} (${nE} de ${items.length})`:"Según TCGplayer"):"";
@@ -4911,26 +4941,26 @@ async function renderTCG(force){const box=document.getElementById("tcgBox");if(!
   const colOf=c=>TCG_COL[tcgColors(c)[0]]||"var(--gold)";
   const fan=ranked.filter(i=>i.c&&tcgImg(i.c)).slice(0,3);
   const tr=tcgTrend(items),tp=tr.pts.map(p=>[p[0],p[1],0]);
-  box.innerHTML=`<div class="tcg-hero" style="--cc:${top&&top.c?colOf(top.c):"var(--gold)"}">
+  box.innerHTML=tabs+`<div class="tcg-hero${W?" wish":""}" style="--cc:${top&&top.c?colOf(top.c):"var(--gold)"}">
       <div class="th-stage">${fan.map((i,j)=>`<button type="button" class="th-c th-c${j}" data-k="${esc(i.k)}" data-row="${i.x.row}" aria-label="${esc(tcgNm(i.c,i.x).n)}"><img src="${esc(tcgImg(i.c))}" alt="" decoding="async"></button>`).reverse().join("")}</div>
-      <div class="th-info"><div class="th-lab">Valor de la carpeta</div><div class="th-val" id="thVal">${mainV?mainF(mainV):"—"}</div><div class="th-sub">${sub}</div>
+      <div class="th-info"><div class="th-lab">${W?"Lo que cuesta tu lista de deseos":"Valor de la carpeta"}</div><div class="th-val" id="thVal">${mainV?mainF(mainV):"—"}</div><div class="th-sub">${sub}</div>
         ${tr.delta!=null||tp.length>2?`<div class="th-trend">${tcgDeltaHTML(tr.delta,"th-delta")}${tp.length>2?sparkSVG(tp):""}</div>`:""}
         <div class="th-stats"><div><b>${nC}</b><span>Cartas</span></div><div><b>${items.length}</b><span>Distintas</span></div><div><b>${sets.length||1}</b><span>Colecciones</span></div></div>
         <div class="th-bar">${rk.map(r=>`<i style="flex:${rc[r]};--rc:${TCG_RAR[r]||"#777"}" title="${esc(r)}"></i>`).join("")}</div>
         <div class="th-leg">${rk.map(r=>`<span style="--rc:${TCG_RAR[r]||"#777"}"><i></i>${esc(r)} <b>${rc[r]}</b></span>`).join("")}</div>
         ${Object.keys(cc).length>1?`<div class="th-cols">${Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<span style="--dc:${TCG_COL[c]||"#999"}"><i></i>${esc(c)} <b>${cc[c]}</b></span>`).join("")}</div>`:""}
-        ${top&&top.c?`<button type="button" class="th-gem" data-k="${esc(top.k)}" data-row="${top.x.row}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></svg><div><small>La joya de la carpeta</small><b>${esc(tcgNm(top.c,top.x).n)}</b></div><em>${tcgShow(tcgVal(top.x,top.c))}</em></button>`:""}</div></div>
+        ${top&&top.c?`<button type="button" class="th-gem" data-k="${esc(top.k)}" data-row="${top.x.row}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6"/></svg><div><small>${W?"El deseo más caro":"La joya de la carpeta"}</small><b>${esc(tcgNm(top.c,top.x).n)}</b></div><em>${tcgShow(tcgVal(top.x,top.c))}</em></button>`:""}</div></div>
     <div class="tcg-tools"><label class="tcg-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tcgQ" type="search" placeholder="Buscar carta o código…" autocomplete="off" value="${esc(F.q)}" aria-label="Buscar carta o código"></label>
       <div class="seg" id="tcgSort">${[["valor","Más valiosas"],["coleccion","Por colección"],["codigo","Por código"],["reciente","Recientes"]].map(([k,t])=>`<button data-s="${k}"${F.sort===k?' class="on"':""}>${t}</button>`).join("")}</div>
       <div class="tcg-vw" id="tcgVw">${["grid","list"].map(v=>`<button type="button" data-v="${v}"${F.view===v?' class="on"':""} aria-label="${v==="grid"?"Vista de carpeta":"Vista de lista"}" title="${v==="grid"?"Vista de carpeta":"Vista de lista"}">${TCG_VIEW_ICON[v]}</button>`).join("")}</div>
-      ${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>
+      ${own?`<button type="button" class="x-btn main" data-tcg-add>${W?"+ Añadir deseo":"+ Añadir carta"}</button>`:""}</div>
     <div class="tcg-tools2">${rk.length>1?rk.map(r=>`<button type="button" class="tcg-rchip${F.rar===r?" on":""}" data-rar="${esc(r)}" style="--rc:${TCG_RAR[r]||"#9a9aa6"}">${esc(r)}</button>`).join(""):""}
       ${cols.length>1?cols.map(c=>`<button class="tcg-dot${F.color===c?" on":""}" data-col="${esc(c)}" style="--dc:${TCG_COL[c]||"#999"}" title="${esc(c)}" aria-label="${esc(c)}"></button>`).join(""):""}
       <span class="tcg-count" id="tcgCount"></span></div>
     <div class="tcg-binder" id="tcgBinder"></div>
     <p class="tcg-note">Precios: Cardmarket (tendencia, en €) y TCGplayer (en $). ${made?`Actualizados el ${esc(made)}.`:"Los precios de Cardmarket se actualizan cada noche."} Imágenes y datos: lista oficial de cartas y optcgapi.com.</p>`;
   if(mainV)tcgCountUp(document.getElementById("thVal"),mainV,mainF);
-  box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);
+  box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);wireTabs();
   const sync=()=>{box.querySelectorAll("#tcgSort button").forEach(b=>b.classList.toggle("on",b.dataset.s===F.sort));box.querySelectorAll("[data-rar]").forEach(b=>b.classList.toggle("on",b.dataset.rar===F.rar));
     box.querySelectorAll("[data-col]").forEach(b=>b.classList.toggle("on",b.dataset.col===F.color));box.querySelectorAll("#tcgVw button").forEach(b=>b.classList.toggle("on",b.dataset.v===F.view));tcgDraw()};
   box.querySelectorAll("#tcgSort button").forEach(b=>b.onclick=()=>{F.sort=b.dataset.s;sync()});
@@ -4978,22 +5008,22 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
       <div class="tcm-card${tcgFx(k,c)}" id="tcmCard" title="Ampliar">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}">`:""}<i class="tc-shine"></i></div>${O.length>1&&at>=0?`<div class="tcm-pos">${at+1} / ${O.length}</div>`:""}</div>
     <div class="tcm-info"><div class="eyebrow" style="margin:0">${esc(x.codigo)}${c&&c.set_name?` · ${esc(c.set_name)}`:""}</div>
       <h3>${esc(nm.n)}</h3>${nm.sub&&nm.sub!==(c&&c.set_name)?`<div class="tcm-var">${esc(nm.sub)}</div>`:""}
-      <div class="tcm-tags">${r?`<span class="tcm-rar" style="--rc:${TCG_RAR[r]||"#9a9aa6"}">${esc(r)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
+      <div class="tcm-tags">${x.wish?`<span class="tcm-wish">♡ En mi lista de deseos</span>`:""}${r?`<span class="tcm-rar" style="--rc:${TCG_RAR[r]||"#9a9aa6"}">${esc(r)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
       <div class="tcm-prices"><div${v.eur?' class="main"':""}><small>Cardmarket · tendencia</small><b>${v.eur?ap+fmtE(v.eur):"—"}</b>${c&&c.eur&&c.eur.avg30?`<em>media 30 días ${fmtE(c.eur.avg30)}</em>`:""}${c&&c.eur&&c.eur.low?`<em>desde ${fmtE(c.eur.low)}</em>`:""}</div>
         <div${!v.eur&&v.usd?' class="main"':""}><small>TCGplayer · mercado</small><b>${v.usd?fmtD(v.usd):"—"}</b></div></div>
       ${H.length>1?`<div class="tcm-hist"><small>Evolución del precio${dl!=null?`<b class="${dl>0?"up":"down"}">${dl>0?"▲":"▼"} ${Math.abs(dl).toLocaleString(LOCALE,{maximumFractionDigits:1})} %</b>`:""}</small>${sparkSVG(H)}<div class="tcm-hr"><span>${esc(H[0][0])}</span><span>${esc(H[H.length-1][0])}</span></div></div>`:""}
       ${st.length?`<div class="tcm-stats">${st.map(f=>`<div><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>`:""}
       ${txt?`<div class="tcm-text"><small>Efecto</small><p>${txt}</p></div>`:""}
-      <div class="tcm-facts">${[["Cantidad",x.cantidad],["Idioma",x.idioma],["Estado",x.estado],["Notas",x.notas,1]].filter(f=>f[1]).map(f=>`<div${f[2]?' class="w"':""}><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>
+      <div class="tcm-facts">${[["Cantidad",x.wish&&x.cantidad<2?"":x.cantidad],["Idioma",x.idioma],["Estado",x.wish?"":x.estado],["Notas",x.notas,1]].filter(f=>f[1]).map(f=>`<div${f[2]?' class="w"':""}><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>
       <div class="tcm-act"><a class="x-btn" target="_blank" rel="noopener" href="https://www.cardmarket.com/es/OnePiece/Products/Search?searchString=${encodeURIComponent(x.codigo)}">Ver en Cardmarket ↗</a>
-        ${OWNER?`<button type="button" class="x-btn ghost" id="tcmDel">Quitar de mi carpeta</button>`:""}</div>
+        ${OWNER&&x.wish?`<button type="button" class="x-btn main" id="tcmGot">¡Ya la tengo!</button>`:""}${OWNER?`<button type="button" class="x-btn ghost" id="tcmDel">${x.wish?"Quitar de la lista":"Quitar de mi carpeta"}</button>`:""}</div>
       ${OWNER&&cand.length&&(!cm||cm.auto)?`<div class="tcm-match"><small>${cm?"He elegido la versión de Cardmarket que más se parece en precio. Si no es la tuya, cámbiala:":"¿Cuál es tu carta en Cardmarket? Elige para tener su precio en €:"}</small><select id="tcmCm">${cm?"":`<option value="">— elegir —</option>`}${cand.map(o=>`<option value="${o.id}"${cm&&String(cm.id)===String(o.id)?" selected":""}>${esc(o.name)}${o.exp?` · exp ${o.exp}`:""}${o.trend?` · ${fmtE(o.trend)}`:""}</option>`).join("")}</select></div>`:""}
       ${OWNER&&cm&&!cm.auto?`<p class="tcm-cm">Cardmarket: <b>${esc(cm.name||("#"+cm.id))}</b></p>`:""}
       ${c&&c.live?`<p class="tcm-cm">Carta recién añadida: su precio de Cardmarket aparecerá tras la actualización de esta noche.</p>`:""}</div>`;
   ov.hidden=false;document.body.style.overflow="hidden";
   const card=document.getElementById("tcmCard");if(card){tcgTilt(card,16,18);card.onclick=()=>box.classList.toggle("zoom")}
   const pv=document.getElementById("tcmPrev"),nx=document.getElementById("tcmNext");if(pv)pv.onclick=()=>tcgStep(-1);if(nx)nx.onclick=()=>tcgStep(1);box.scrollTop=0;
-  const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);
+  const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);const got=document.getElementById("tcmGot");if(got)got.onclick=()=>{got.disabled=true;tcgGot(x).finally(()=>got.disabled=false)};
   const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value);
   /* entrada de la carta: vuela desde su hueco de la carpeta, o entra de lado al pasar de una a otra (solo transform y opacity) */
   if(card&&card.animate&&from!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const E="cubic-bezier(.2,.8,.2,1)";
@@ -5007,8 +5037,38 @@ function closeTcgCard(){document.getElementById("tcgOv").hidden=true;document.bo
 /* ---------- añadir carta (dueño) ---------- */
 let TADD={list:[],pick:null};
 function openTcgAdd(){if(!OWNER){toast("Entra con tu cuenta para añadir cartas");return}const ov=document.getElementById("tcgAddOv");ov.hidden=false;document.body.style.overflow="hidden";
-  TADD={list:[],pick:null};document.getElementById("taCode").value="";document.getElementById("taVars").innerHTML="";document.getElementById("taMsg").textContent="";document.getElementById("taForm").hidden=true;document.getElementById("taImg").value="";document.getElementById("taImgL").hidden=true;document.getElementById("taNotes").value="";
+  TADD={list:[],pick:null,wish:TCGS.filter.tab==="deseos",mode:"one",prod:null};taSync();document.getElementById("tpQ").value="";document.getElementById("tpList").innerHTML="";document.getElementById("tpCards").innerHTML="";document.getElementById("tpFoot").hidden=true;document.getElementById("tpMsg").textContent="";document.getElementById("taCode").value="";document.getElementById("taVars").innerHTML="";document.getElementById("taMsg").textContent="";document.getElementById("taForm").hidden=true;document.getElementById("taImg").value="";document.getElementById("taImgL").hidden=true;document.getElementById("taNotes").value="";
   setTimeout(()=>document.getElementById("taCode").focus(),60)}
+function taSync(){const ov=document.getElementById("tcgAddOv");ov.classList.toggle("prod",TADD.mode==="prod");
+  ov.querySelectorAll("#taMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===TADD.mode));ov.querySelectorAll("#taWish button").forEach(b=>b.classList.toggle("on",(b.dataset.w==="1")===!!TADD.wish));
+  document.getElementById("taTitle").textContent=TADD.mode==="prod"?"Añadir mazo o caja":TADD.wish?"Añadir deseo":"Añadir carta";
+  {const hp=ov.querySelector(".x-head p");if(hp)hp.textContent=TADD.mode==="prod"?"Busca el mazo, la caja de regalo o el set y añade todas sus cartas de una vez":"Escribe su código (viene abajo a la derecha de la carta, p. ej. OP01-120)"}
+  document.getElementById("taSave").textContent=TADD.wish?"Añadir a mi lista de deseos":"Añadir a mi carpeta";ov.querySelectorAll("#taForm label").forEach(l=>{if(l.querySelector("#taCond"))l.style.visibility=TADD.wish?"hidden":""});tpCount()}
+/* ---------- mazos y cajas: todas las cartas de un producto de una vez (catálogo oficial, agrupado por producto) ---------- */
+async function tcgProducts(){if(TCGS.prods)return TCGS.prods;const C=await tcgCat(),M=new Map();
+  Object.keys(C).forEach(id=>{const o=tcgOrigin(C[id][8]);if(!o)return;if(!M.has(o))M.set(o,[]);M.get(o).push(id)});
+  const L=[...M].filter(([o,ids])=>ids.length>=2&&ids.length<=60&&!/\[(OP|EB|PRB)[-\d]/i.test(o)&&!/booster/i.test(o)).map(([o,ids])=>{const m=o.match(/\[ST-?(\d+)\]/i);return {name:o,ids:ids.sort(),deck:!!m||/deck/i.test(o),n:m?+m[1]:0}});
+  L.sort((a,b)=>(b.deck-a.deck)||(b.n-a.n)||a.name.localeCompare(b.name));if(L.length)TCGS.prods=L;return L}
+async function tpSearch(){const box=document.getElementById("tpList"),msg=document.getElementById("tpMsg");document.getElementById("tpCards").innerHTML="";document.getElementById("tpFoot").hidden=true;TADD.prod=null;
+  const P=await tcgProducts();if(!P.length){msg.textContent="No he podido cargar el catálogo de productos. Prueba otra vez en unos segundos.";return}
+  const toks=norm(document.getElementById("tpQ").value).split(/\s+/).filter(Boolean),L=P.filter(p=>{const h=norm(p.name)+" "+norm(p.name).replace(/[^a-z0-9]/g,"");return toks.every(t=>h.includes(t)||h.includes(t.replace(/[^a-z0-9]/g,"")||t))});
+  msg.textContent=L.length?(toks.length?`${L.length} ${L.length===1?"producto":"productos"}: elige el tuyo`:"Mazos de inicio, cajas de regalo, Illustration Box, Premium Card Collection… Escribe para filtrar."):"No encuentro ese producto. Prueba con parte del nombre o su código (ST-21).";
+  box.innerHTML=L.slice(0,60).map(p=>`<button type="button" class="tp-p" data-n="${esc(p.name)}"><b>${esc(p.name)}</b><small>${p.deck?"Mazo":"Caja / set"} · ${new Set(p.ids.map(i=>i.split("_")[0])).size} cartas distintas</small></button>`).join("");
+  box.querySelectorAll(".tp-p").forEach(b=>b.onclick=()=>tpPick(P.find(p=>p.name===b.dataset.n)))}
+async function tpPick(p){if(!p)return;const C=await tcgCat(),box=document.getElementById("tpCards");TADD.prod=p;document.getElementById("tpList").innerHTML="";
+  const have=new Set(TCGS.rows.filter(x=>!x.wish).map(x=>x.variante||x.codigo)),bases=new Set(p.ids.filter(i=>!i.includes("_")));
+  const mixed=bases.size>0&&p.ids.some(i=>i.includes("_")&&bases.has(i.split("_")[0]));
+  box.innerHTML=p.ids.map(id=>{const c=tcgFromCat(id,C),code=id.split("_")[0],par=id!==code,own=have.has(id+"~o")||have.has(id),on=!own&&!(mixed&&par),u=tcgImg(c);
+    return `<label class="tp-c${own?" own":""}"><input type="checkbox" value="${esc(id)}"${on?" checked":""}><span class="tp-i">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:""}<em>${esc(c.rarity||"")}</em></span><b>${esc(c.name)}</b><small>${esc(code)}${par&&mixed?" · paralela":""}${own?" · ya la tienes":""}</small></label>`}).join("");
+  box.querySelectorAll("input").forEach(i=>i.onchange=tpCount);document.getElementById("tpFoot").hidden=false;
+  document.getElementById("tpMsg").textContent=p.name+(mixed?" · las versiones paralelas van sin marcar: marca las que te hayan salido.":" · desmarca las que no tengas.")+(p.deck?" Se añade una copia de cada carta.":"");tpCount()}
+function tpCount(){const b=document.getElementById("tpSave");if(!b)return;const n=document.querySelectorAll("#tpCards input:checked").length;b.textContent=n?`Añadir ${n} ${n===1?"carta":"cartas"} a mi ${TADD.wish?"lista de deseos":"carpeta"}`:"Elige alguna carta";b.disabled=!n}
+async function tpSave(){const p=TADD.prod,ids=[...document.querySelectorAll("#tpCards input:checked")].map(i=>i.value),msg=document.getElementById("tpMsg"),btn=document.getElementById("tpSave");if(!p||!ids.length)return;
+  btn.disabled=true;msg.textContent="Guardando en tu hoja…";
+  try{await tcgEnsureSheet();const d=new Date().toISOString().slice(0,10),lang=document.getElementById("tpLang").value;
+    const rows=ids.map(id=>[id.split("_")[0],id+"~o",1,lang,TADD.wish?"Deseo":"Near Mint","",p.name,d,""]);
+    await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A:I")+":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",{method:"POST",body:{values:rows}});
+    const w=TADD.wish;closeTcgAdd();TCGS.filter.tab=w?"deseos":"carpeta";toast(`${rows.length} ${rows.length===1?"carta añadida":"cartas añadidas"} ✓`);await renderTCG(true)}catch(e){msg.textContent="No se pudo guardar: "+e.message;btn.disabled=false}}
 function closeTcgAdd(){document.getElementById("tcgAddOv").hidden=true;document.body.style.overflow=""}
 const TCG_ALT="https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/";
 const imgOk=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>50);i.onerror=()=>r(false);i.src=u});
@@ -5046,10 +5106,15 @@ async function taSave(){const p=TADD.pick,msg=document.getElementById("taMsg");i
       if(H.indexOf("imagen")<0)await sheetsApi("/values/"+encodeURIComponent(`${TCG.sheet}!${colLetter(Math.max(H.length,8))}1`)+"?valueInputOption=RAW",{method:"PUT",body:{values:[["imagen"]]}});
       const used=new Set(tcgParse(rows).map(r=>r.variante));let n=1;while(used.has(code+"_m"+n))n++;vr=code+"_m"+n;
       if(H.indexOf("imagen")>=0&&H.indexOf("imagen")!==8){msg.textContent="La columna «imagen» de la pestaña TCG tiene que ser la I";btn.disabled=false;return}}
-    const row=[code,vr,+g("taQty")||1,g("taLang"),g("taCond"),"",g("taNotes"),new Date().toISOString().slice(0,10),img];
+    const row=[code,vr,+g("taQty")||1,g("taLang"),TADD.wish?"Deseo":g("taCond"),"",g("taNotes"),new Date().toISOString().slice(0,10),img];
     await sheetsApi("/values/"+encodeURIComponent(TCG.sheet+"!A:I")+":append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS",{method:"POST",body:{values:[row]}});
-    closeTcgAdd();toast("Carta añadida ✓");await renderTCG(true)}catch(e){msg.textContent="No se pudo guardar: "+e.message}finally{btn.disabled=false}}
-async function tcgDelete(x){if(!confirm("¿Quitar esta carta de tu carpeta? Se borra su fila de la pestaña TCG."))return;
+    const w=TADD.wish;closeTcgAdd();TCGS.filter.tab=w?"deseos":"carpeta";toast(w?"Apuntada en tu lista de deseos ✓":"Carta añadida ✓");await renderTCG(true)}catch(e){msg.textContent="No se pudo guardar: "+e.message}finally{btn.disabled=false}}
+async function tcgGot(x){try{const rows=await sheetValues(TCG.sheet),H=rows[0].map(h=>norm(h).trim()),r=tcgParse(rows).find(r=>r.row===x.row&&r.codigo===x.codigo&&r.variante===x.variante);
+    if(!r)throw new Error("la fila ha cambiado, recarga");
+    const put=async(n,v)=>{const ci=H.indexOf(n);if(ci<0)throw new Error("falta la columna "+n);await sheetsApi("/values/"+encodeURIComponent(`${TCG.sheet}!${colLetter(ci)}${x.row}`)+"?valueInputOption=USER_ENTERED",{method:"PUT",body:{values:[[v]]}})};
+    await put("estado","Near Mint");await put("fecha_alta",new Date().toISOString().slice(0,10));
+    closeTcgCard();TCGS.filter.tab="carpeta";toast("¡Conseguida! Ya está en tu carpeta ✓");try{sfx("fan")}catch(_){}await renderTCG(true)}catch(e){toast("No se pudo guardar: "+e.message)}}
+async function tcgDelete(x){if(!confirm(x.wish?"¿Quitar esta carta de tu lista de deseos?":"¿Quitar esta carta de tu carpeta? Se borra su fila de la pestaña TCG."))return;
   try{const id=await tcgEnsureSheet();const rows=await sheetValues(TCG.sheet);const R=tcgParse(rows);const i=R.findIndex(r=>r.row===x.row&&r.codigo===x.codigo&&r.variante===x.variante);
     if(i<0)throw new Error("la fila ha cambiado, recarga");await sheetsApi(":batchUpdate",{method:"POST",body:{requests:[{deleteDimension:{range:{sheetId:id,dimension:"ROWS",startIndex:x.row-1,endIndex:x.row}}}]}});
     closeTcgCard();toast("Carta quitada");await renderTCG(true)}catch(e){toast("No se pudo quitar: "+e.message)}}
@@ -5063,7 +5128,10 @@ async function tcgSetCm(x,id){try{const rows=await sheetValues(TCG.sheet);const 
     ov.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)tcgStep(dx<0?1:-1)},{passive:true})}ov.addEventListener("click",e=>{if(e.target===ov)closeTcgCard()});
   document.getElementById("taX").onclick=closeTcgAdd;ad.addEventListener("click",e=>{if(e.target===ad)closeTcgAdd()});
   document.getElementById("taGo").onclick=taSearch;document.getElementById("taCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();taSearch()}});
-  document.getElementById("taSave").onclick=taSave;
+  document.getElementById("taSave").onclick=taSave;document.getElementById("tpSave").onclick=tpSave;document.getElementById("tpBack").onclick=()=>{tpSearch();document.getElementById("tpQ").focus()};
+  document.querySelectorAll("#taMode button").forEach(b=>b.onclick=()=>{TADD.mode=b.dataset.m;taSync();if(TADD.mode==="prod"){if(!TADD.prod)tpSearch();document.getElementById("tpQ").focus()}else document.getElementById("taCode").focus()});
+  document.querySelectorAll("#taWish button").forEach(b=>b.onclick=()=>{TADD.wish=b.dataset.w==="1";taSync()});
+  {let t=0;document.getElementById("tpQ").addEventListener("input",()=>{clearTimeout(t);t=setTimeout(tpSearch,160)})}
   document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!ad.hidden){e.stopImmediatePropagation();closeTcgAdd()}else if(!ov.hidden){e.stopImmediatePropagation();closeTcgCard()}
     else{const ed=document.getElementById("edOv");if(ed&&!ed.hidden){e.stopImmediatePropagation();closeEditor()}}},true)})();
 
