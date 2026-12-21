@@ -4321,9 +4321,10 @@ async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=
   return (TCGS.json&&TCGS.json.rows)||[]}
 async function tcgLive(code){if(TCGS.live[code])return TCGS.live[code];
   try{const c=JSON.parse(localStorage.getItem("mc-opt-"+code)||"null");if(c&&Date.now()-c.t<864e5)return TCGS.live[code]=c.v}catch(_){}
-  let r=null;for(const k of ["sets","decks","promos"]){try{r=await fetch(OPT_API.replace("/sets/","/"+k+"/")+encodeURIComponent(code)+"/")}catch(_){r=null}if(r&&r.ok)break}
-  if(!r||!r.ok)throw new Error("No encuentro la carta "+code);
-  const j=await r.json();const v=(Array.isArray(j)?j:[j]).map(c=>({variante:c.card_image_id,code:c.card_set_id,name:c.card_name,set:c.set_id,set_name:c.set_name,rarity:c.rarity,color:c.card_color,type:c.card_type,
+  let j=[];for(const k of ["sets","decks","promos"]){try{const r=await fetch(OPT_API.replace("/sets/","/"+k+"/")+encodeURIComponent(code)+"/");if(!r.ok)continue;
+      const a=await r.json();j=(Array.isArray(a)?a:[a]).filter(c=>c&&c.card_image_id);if(j.length)break}catch(_){}}
+  if(!j.length)throw new Error("No encuentro la carta "+code);
+  const v=j.map(c=>({variante:c.card_image_id,code:c.card_set_id,name:c.card_name,set:c.set_id,set_name:c.set_name,rarity:c.rarity,color:c.card_color,type:c.card_type,
     img_src:c.card_image,usd:c.market_price,cost:c.card_cost,power:c.card_power,attr:c.attribute,text:c.card_text}));
   try{localStorage.setItem("mc-opt-"+code,JSON.stringify({t:Date.now(),v}))}catch(_){}return TCGS.live[code]=v}
 async function tcgLoad(force){if(TCGS.loaded&&!force)return;
