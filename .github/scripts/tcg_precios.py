@@ -103,7 +103,7 @@ def optcg(codigo):
                         "set": c.get("set_id"), "set_name": c.get("set_name"), "rarity": c.get("rarity"),
                         "color": c.get("card_color"), "type": c.get("card_type"), "img_src": c.get("card_image"),
                         "usd": num(c.get("market_price")), "cost": c.get("card_cost"), "power": c.get("card_power"),
-                        "attr": c.get("attribute"), "text": c.get("card_text")}
+                        "attr": c.get("attribute"), "text": c.get("card_text"), "src": ruta}
                        for c in lista if isinstance(c, dict) and c.get("card_image_id")]
         except requests.exceptions.ConnectionError as e:
             completo = False
@@ -124,6 +124,32 @@ def origen_limpio(o):
     o = re.sub(r"^[-\s]+", "", o or "")
     o = re.sub(r"-\s*(?=\[)", " ", o)
     return re.sub(r"\s+", " ", re.sub(r"\s*-\s*$", "", o)).strip()
+
+
+def alnum(x):
+    return re.sub(r"[^a-z0-9]+", "", (x or "").lower())
+
+
+def id_oficial(clave, carta, catalogo):
+    """Identificador de esta carta en la lista oficial, para usar su imagen (None si no se sabe con seguridad).
+
+    Las promos de optcgapi traen un escaneo y un identificador propio: se casan con la oficial por código + origen
+    («Premium Card Collection -Best Selection Vol. 4-»), y solo si hay exactamente una coincidencia."""
+    if clave.endswith("~o"):
+        return clave[:-2] if clave[:-2] in catalogo else None
+    if carta.get("src") != "promos":
+        return None
+    m = re.search(r"\(([^)]*)\)\s*$", carta.get("name") or "")
+    etiqueta = alnum(m.group(1)) if m else ""
+    if not etiqueta:
+        return None
+    codigo = carta.get("code") or clave.split("_")[0].split("~")[0]
+    iguales = [k for k, v in catalogo.items() if k.split("_")[0] == codigo and alnum(v[8]) and
+               (alnum(v[8]) == etiqueta or etiqueta in alnum(v[8]) or alnum(v[8]) in etiqueta)]
+    exactas = [k for k in iguales if alnum(catalogo[k][8]) == etiqueta]
+    if len(exactas) == 1:
+        return exactas[0]
+    return iguales[0] if len(iguales) == 1 else None
 
 
 def de_catalogo(clave, catalogo):
@@ -348,7 +374,18 @@ def main():
             carta["img_src"] = propia
         elif carta.get("own"):
             carta["img_src"] = ""                      # sin imagen propia no se enseña la de otra versión
-        ruta = copiar_imagen(clave, carta.get("img_src"), rehacer=(viejas.get(clave) or {}).get("img_src") != carta.get("img_src"))
+        vieja = viejas.get(clave) or {}
+        oficial = None if (propia or carta.get("own")) else id_oficial(clave, carta, catalogo)
+        ruta = None
+        if oficial:                                    # imagen de la lista oficial (también para las promos)
+            ruta = copiar_imagen(clave, OFICIAL.format(oficial), rehacer=vieja.get("img_of") != oficial)
+            if ruta:
+                carta["img_of"] = oficial
+        if not ruta:
+            src = carta.get("img_src") or ""
+            if not src.startswith("https://en.onepiece-cardgame.com"):
+                ruta = copiar_imagen(clave, src, rehacer=bool(vieja.get("img_of")) or vieja.get("img_src") != src)
+        carta.pop("src", None)
         if ruta:
             carta["img"] = ruta
         if (carta.get("img_src") or "").startswith("https://en.onepiece-cardgame.com"):
