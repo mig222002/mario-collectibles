@@ -3351,7 +3351,7 @@ function gLoad(){try{const s=JSON.parse(sessionStorage.getItem("mc-gtok")||local
 function gToken(){return _gtok&&_gtok.exp>Date.now()+30000?_gtok.t:null}
 function gSave(t,secs,w){_gtok={t,exp:Date.now()+(secs||3600)*1000,w:!!w};try{localStorage.setItem("mc-gtok",JSON.stringify(_gtok));localStorage.setItem(GAUTH_KEY,"1")}catch(_){}}
 function gClear(denied){_gtok=null;try{localStorage.removeItem("mc-gtok");sessionStorage.removeItem("mc-gtok");if(denied)localStorage.removeItem(GAUTH_KEY)}catch(_){}}
-function setOwner(on){OWNER=on;document.body.classList.toggle("has-tcg",on||!!(typeof TCGS!=="undefined"&&TCGS.rows.length));if(typeof TCGS!=="undefined")TCGS.loaded=false;if(on)try{localStorage.setItem("mc-nocount","1")}catch(_){}document.body.classList.toggle("public",!on);document.body.classList.toggle("owner",on);
+function setOwner(on){OWNER=on;document.body.classList.toggle("has-tcg",on||!!TCG.url||!!(typeof TCGS!=="undefined"&&TCGS.rows.length));if(typeof TCGS!=="undefined")TCGS.loaded=false;if(on)try{localStorage.setItem("mc-nocount","1")}catch(_){}document.body.classList.toggle("public",!on);document.body.classList.toggle("owner",on);
   let was=false;try{was=localStorage.getItem(GAUTH_KEY)==="1"}catch(_){}document.getElementById("reLogin").hidden=on||!was;try{if(typeof renderNext==="function")renderNext()}catch(_){}}
 function gInit(){if(_gclient||!(window.google&&google.accounts&&google.accounts.oauth2))return !!_gclient;
   _gclient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"https://www.googleapis.com/auth/spreadsheets.readonly",
@@ -4364,6 +4364,7 @@ async function edDelete(){const d=ED.d;if(!d)return;if(!confirm(`¿Borrar «${d.
    ===================================================================== */
 const TCG_HEAD=["codigo","variante","cantidad","idioma","estado","id_cardmarket","notas","fecha_alta","imagen"];
 const TCGS={rows:[],cards:{},json:null,loaded:false,filter:{set:"",color:"",sort:"valor"},live:{}};
+if(TCG.url)document.body.classList.add("has-tcg");   /* con la pestaña publicada, TCG se ve siempre (también sin iniciar sesión) */
 const OPT_API="https://optcgapi.com/api/sets/card/";
 const tcgImg=c=>c&&(c.img?mirBase()+c.img:c.img_src)||"";
 function tcgParse(rows){if(!rows||!rows.length)return[];const H=rows[0].map(h=>norm(h).trim());const ix=k=>H.indexOf(k);
@@ -4373,7 +4374,7 @@ function tcgParse(rows){if(!rows||!rows.length)return[];const H=rows[0].map(h=>n
 async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=gToken();
       const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(TCG.sheet+"!A:I")}?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
       if(r.ok)return tcgParse((await r.json()).values||[]);if(r.status===400)return []}catch(_){}}
-  if(TCG.url){try{const r=await fetch(TCG.url+(TCG.url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(r.ok)return tcgParse(parseCSV(await r.text()).filter(r=>r.length>1))}catch(_){}}
+  if(TCG.url){try{const r=await fetch(TCG.url+(TCG.url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(r.ok){const L=tcgParse(parseCSV(await r.text()).filter(r=>r.length>1));if(L.length)return L}}catch(_){}}
   return (TCGS.json&&TCGS.json.rows)||[]}
 async function tcgLive(code){if(TCGS.live[code])return TCGS.live[code];
   try{const c=JSON.parse(localStorage.getItem("mc-opt2-"+code)||"null");if(c&&Date.now()-c.t<864e5)return TCGS.live[code]=c.v}catch(_){}
@@ -4401,7 +4402,7 @@ async function tcgLoad(force){if(TCGS.loaded&&!force)return;
       else if(L[0])c=Object.assign({},L[0],{live:true,variante:k,usd:null,own:true,img_src:"",name:String(L[0].name||"").replace(/\s*\([^)]*\)\s*$/,"")})}
     if(c&&x.img&&/^https?:/i.test(x.img)&&!c.img)c=Object.assign({},c,{img_src:x.img});
     if(c)TCGS.cards[k]=c});
-  TCGS.loaded=true;document.body.classList.toggle("has-tcg",!!TCGS.rows.length||OWNER)}
+  TCGS.loaded=true;document.body.classList.toggle("has-tcg",!!TCGS.rows.length||OWNER||!!TCG.url)}
 const tcgVal=(x,c)=>{c=c||TCGS.cards[x.variante||x.codigo]||{};const e=c.eur&&(c.eur.trend||c.eur.avg30||c.eur.avg)||null;return {eur:e,usd:c.usd||null}};
 const TCG_COL={Red:"#e5484d",Green:"#30a46c",Blue:"#3e8eef",Purple:"#8e4ec6",Black:"#6f6e77",Yellow:"#f5d90a"};
 const tcgColors=c=>String(c&&c.color||"").split(/[\/\s]+/).filter(Boolean);
