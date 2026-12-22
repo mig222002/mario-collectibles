@@ -29,16 +29,20 @@
  ],
  "shortcuts": [
   {
+   "name": "Buscar",
+   "url": "./#buscar"
+  },
+  {
+   "name": "Cartas TCG",
+   "url": "./#tcg"
+  },
+  {
    "name": "Colección",
    "url": "./#coleccion"
   },
   {
-   "name": "Muro de firmas",
-   "url": "./#firmas"
-  },
-  {
-   "name": "Estadísticas",
-   "url": "./#stats"
+   "name": "Una joya al azar",
+   "url": "./#joya"
   }
  ]
 }

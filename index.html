@@ -1451,6 +1451,27 @@ body.gyro .tcm-card{--rx:calc((var(--gy,50) - 50)*-.22deg);--ry:calc((var(--gx,5
 .ta-row{display:flex;gap:8px}.ta-row input{flex:1;min-width:0;font:inherit;font-size:16px;font-family:var(--mono);letter-spacing:.04em;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
 .ta-row input:focus{border-color:var(--gold)}
 .ta-msg{font-size:12.5px;color:var(--muted);min-height:18px;margin:10px 0}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html{overscroll-behavior-y:contain}
+.skl{position:relative;overflow:hidden;border-radius:16px;background:var(--panel-2)}
+.skl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-100%);animation:sklm 1.3s ease-in-out infinite}
+@keyframes sklm{to{transform:translateX(100%)}}
+.skl-hero{height:300px;border-radius:26px}.skl-bar{height:44px;margin:16px 0;border-radius:999px;max-width:520px}
+.skl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.skl-card{aspect-ratio:63/104}
+.set-box{width:min(520px,100%)}.set-g{padding:4px 0 18px}.set-g+.set-g{border-top:1px solid var(--line);padding-top:16px}
+.set-g h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:400}
+.set-th{display:flex;flex-wrap:wrap;gap:8px}.set-th button{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.set-th i{width:14px;height:14px;border-radius:50%;background:var(--tc)}.set-th button.on{border-color:var(--tc);box-shadow:inset 0 0 0 1px var(--tc)}
+.set-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:10px 0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.set-sw b{display:block;font-size:14.5px;font-weight:600}.set-sw small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.set-sw i{flex:none;position:relative;width:46px;height:27px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .2s}
+.set-sw i::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}
+.set-sw[aria-checked=true] i{background:var(--gold)}.set-sw[aria-checked=true] i::after{transform:translateX(19px)}
+.set-note{font-size:12.5px;color:var(--muted);margin:0 0 12px}.set-row{display:flex;flex-wrap:wrap;gap:8px}
+/* estados vacíos con el mismo dibujo en toda la app */
+.fw-empty::before,.tcg-none::before,.gs-none::before{content:"";display:block;width:52px;height:52px;margin:0 auto 12px;background:var(--sec,var(--gold));opacity:.5;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4z'/%3E%3Cpath d='M3 8v8l9 4 9-4V8M12 12v8'/%3E%3Cpath d='M17.500 2.500v3M16 4h3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4z'/%3E%3Cpath d='M3 8v8l9 4 9-4V8M12 12v8'/%3E%3Cpath d='M17.500 2.500v3M16 4h3'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:640px){#navTheme{display:none}}
 .toast.act{pointer-events:auto;padding-right:8px}.toast-b{margin-left:8px;font:inherit;font-weight:700;color:#1a1400;background:var(--gold);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .tcg-mov{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.tcg-mov small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .tm-c{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:12.5px;cursor:pointer}
@@ -1851,6 +1872,7 @@ body.public .foot .priv-only{display:none}
   </div>
   <button class="nav-ic snd" id="navSound" title="Sonidos" aria-label="Activar sonidos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sw-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sw-off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <button class="nav-ic" id="navSearch" title="Buscar en toda la bóveda ( / )" aria-label="Buscar en toda la bóveda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="nav-ic" id="navSet" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
   <button class="nav-ic" id="navTheme" title="Cambiar tema (Oro / Stark)" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><path d="M12 3v3.2M12 17.8V21M3 12h3.2M17.8 12H21M5.6 5.6l2.3 2.3M16.1 16.1l2.3 2.3M5.6 18.4l2.3-2.3M16.1 7.9l2.3-2.3"/></svg></button>
   <button class="nav-ic nav-vit" id="navVitrina" title="Modo vitrina" aria-label="Modo vitrina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z" fill="currentColor"/></svg></button>
   <button class="nav-dice" id="navDice" title="Una joya de la selección" aria-label="Una joya de la selección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg></button>
@@ -1859,7 +1881,7 @@ body.public .foot .priv-only{display:none}
 </div></nav>
 
 <nav class="tabbar" aria-label="Secciones"><a href="#home" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a><a href="#coleccion" data-view="coleccion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Colección</span></a><button type="button" class="tab-logo" id="tabLogo" aria-expanded="false" aria-controls="fan" aria-label="Más secciones"><span class="tl-disc"><img id="tabLogoImg" alt=""></span><span class="tl-t" id="tabLogoT">Más</span></button><a href="#firmas" data-view="firmas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-1 4.5-4 7-4s1.5 3 4 3 3-2 7-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg><span>Firmas</span></a><a href="#tcg" data-view="tcg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="17" rx="2"/><path d="M4.5 6.5 3.2 18a2 2 0 0 0 1.8 2.2l7 .8"/></svg><span>TCG</span></a></nav>
-<div class="fan" id="fan" aria-hidden="true"><div class="fan-bg" id="fanBg"></div><i class="fan-arc"></i><i class="fan-arc fan-arc2"></i><a href="#personajes" data-view="personajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Personajes</span></a><a href="#stats" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></a><a href="#videos" data-view="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Vídeos</span></a><a href="#canal" data-view="canal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Canal</span></a><button type="button" data-act="joya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span>Joya</span></button><button type="button" data-act="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span></button><button type="button" data-act="vitrina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z" fill="currentColor"/></svg><span>Vitrina</span></button></div>
+<div class="fan" id="fan" aria-hidden="true"><div class="fan-bg" id="fanBg"></div><i class="fan-arc"></i><i class="fan-arc fan-arc2"></i><a href="#personajes" data-view="personajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Personajes</span></a><a href="#stats" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></a><a href="#videos" data-view="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Vídeos</span></a><a href="#canal" data-view="canal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Canal</span></a><button type="button" data-act="joya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span>Joya</span></button><button type="button" data-act="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span></button><button type="button" data-act="vitrina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z" fill="currentColor"/></svg><span>Vitrina</span></button><button type="button" data-act="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><span>Ajustes</span></button></div>
 <div class="vx" id="vx" hidden aria-hidden="true"><div class="vx-sk"><i class="vx-a"></i><i class="vx-b"></i></div><div class="vx-t"><span class="vx-ic" id="vxIc"></span><b id="vxN"></b><em></em></div></div>
 <main>
 <!-- ===== HOME ===== -->
@@ -2132,6 +2154,7 @@ body.public .foot .priv-only{display:none}
       <label class="ta-w"><span>Notas</span><input id="taNotes" placeholder="opcional: de dónde la sacaste, PSA 10…"></label>
       <label class="ta-w" id="taImgL" hidden><span>Enlace de la imagen de tu versión</span><input id="taImg" type="url" inputmode="url" placeholder="https://… (clic derecho sobre la imagen → Copiar dirección de la imagen)"></label>
     </div></div></div></div>
+<div class="x-ov" id="setOv" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div class="x-box set-box"><div class="x-head"><div><h3 id="setT">Ajustes</h3><p>Se guardan en este dispositivo</p></div><button type="button" class="x-x" id="setX" aria-label="Cerrar">×</button></div><div class="x-body"></div></div></div>
 <div class="x-ov" id="tsOv" role="dialog" aria-modal="true" aria-labelledby="tsTitle" hidden><div class="x-box"><div class="x-head"><div><h3 id="tsTitle"></h3><p id="tsSub"></p></div><button type="button" class="x-x" id="tsX" aria-label="Cerrar">×</button></div><div class="x-body" id="tsBody"></div></div></div>
 <div class="x-ov tq-ov" id="tqOv" role="dialog" aria-modal="true" aria-labelledby="tqT" hidden><div class="tq"><button type="button" class="x-x" id="tqX" aria-label="Cerrar">×</button><h3 id="tqT"></h3><p id="tqS"></p>
   <div class="tq-row"><span>Cantidad</span><div class="tq-st"><button type="button" id="tqM" aria-label="Una menos">−</button><b id="tqQ">1</b><button type="button" id="tqP" aria-label="Una más">+</button></div></div>
@@ -2187,7 +2210,7 @@ body.public .foot .priv-only{display:none}
 </div>
 <div class="sprog" id="sProg" aria-hidden="true"><i></i></div>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-in"><img id="ptrImg" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="80 120" stroke-linecap="round"/></svg></div></div>
-<div class="offbar" id="offBar" hidden><span class="ob-dot"></span><span><b>La bóveda está desconectada.</b> Mostrando la última copia guardada.</span><button id="offRetry">Reintentar</button></div>
+<div class="offbar" id="offBar" hidden><span class="ob-dot"></span><span><b>La bóveda está desconectada.</b> <span id="offAge">Mostrando la última copia guardada.</span></span><button id="offRetry">Reintentar</button></div>
 <div class="thmenu" id="thMenu" hidden role="menu" aria-label="Tema"></div>
 <button class="relog" id="reLogin" hidden>🔑 Entrar para ver tus precios</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2294,7 +2317,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Progreso por colección":"Set progress","Últimos 30 días":"Last 30 days","Deshacer":"Undo","Me faltan":"Missing","Tengo":"Owned","Todas":"All","Cantidad":"Quantity","Lo que cuesta tu lista de deseos":"What your wishlist costs","El deseo más caro":"The priciest wish","¡Ya la tengo!":"Got it!","Quitar de la lista":"Remove from list","Una carta":"One card","Mazo o caja":"Deck or box","La tengo":"I own it","La quiero":"I want it","Tu lista de deseos está vacía":"Your wishlist is empty","Ir a":"Go to","Piezas, personajes, firmas, cartas, vídeos…":"Pieces, characters, signatures, cards, videos…","Buscar en toda la bóveda":"Search the whole vault","Una pieza de la selección":"A piece from the selection","La Colección":"The Collection","El salón de la fama":"The hall of fame","La bóveda en números":"The vault in numbers","Todos los vídeos":"All videos","{n} piezas firmadas":"{n} signed pieces","{n} cartas":"{n} cards","{n} vídeos":"{n} videos","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Ajustes":"Settings","Tema":"Theme","Idioma":"Language","Experiencia":"Experience","Datos":"Data","Animaciones":"Animations","Gestos":"Gestures","Actualizar ahora":"Refresh now","Instalar la app":"Install the app","Progreso por colección":"Set progress","Últimos 30 días":"Last 30 days","Deshacer":"Undo","Me faltan":"Missing","Tengo":"Owned","Todas":"All","Cantidad":"Quantity","Lo que cuesta tu lista de deseos":"What your wishlist costs","El deseo más caro":"The priciest wish","¡Ya la tengo!":"Got it!","Quitar de la lista":"Remove from list","Una carta":"One card","Mazo o caja":"Deck or box","La tengo":"I own it","La quiero":"I want it","Tu lista de deseos está vacía":"Your wishlist is empty","Ir a":"Go to","Piezas, personajes, firmas, cartas, vídeos…":"Pieces, characters, signatures, cards, videos…","Buscar en toda la bóveda":"Search the whole vault","Una pieza de la selección":"A piece from the selection","La Colección":"The Collection","El salón de la fama":"The hall of fame","La bóveda en números":"The vault in numbers","Todos los vídeos":"All videos","{n} piezas firmadas":"{n} signed pieces","{n} cartas":"{n} cards","{n} vídeos":"{n} videos","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -2611,6 +2634,13 @@ document.addEventListener("error",e=>{const i=e.target;if(!i||i.tagName!=="IMG"|
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let DATA=[]; let state={cat:"Todo",q:"",refine:"",sort:"ref",pending:false,signed:false,fr:""};
+/* ajustes del usuario: menos movimiento y gestos */
+let CALM=false,SWIPE_ON=true;try{CALM=localStorage.getItem("mc-calm")==="1";SWIPE_ON=localStorage.getItem("mc-swipe")!=="0"}catch(_){}
+if(CALM)document.body.classList.add("calm");
+function noMotion(){return CALM||matchMedia("(prefers-reduced-motion:reduce)").matches}
+/* posición de cada sección: al volver se queda donde estabas (también tras recargar) */
+let VPOS={};try{VPOS=JSON.parse(sessionStorage.getItem("mc-pos")||"{}")||{}}catch(_){}
+addEventListener("pagehide",()=>{try{VPOS[curView]=scrollY;sessionStorage.setItem("mc-pos",JSON.stringify(VPOS));sessionStorage.setItem("mc-st",JSON.stringify({cat:state.cat,refine:state.refine,q:state.q,sort:state.sort,signed:state.signed,tab:(typeof TCGS!=="undefined"&&TCGS.filter.tab)||""}))}catch(_){}});
 const LS_KEY="mc_enrich_v1";
 const keyOf=d=>[d.categoria,d.nombre,d.marca,d.linea,d.franquicia].join("§");
 let overrides={};
@@ -2692,7 +2722,7 @@ function renderHero(){
   const total=DATA.reduce((a,d)=>a+(d.precio||0),0);
   [["cPiezas",DATA.length],["cFig",cnt("Figuras y Réplicas")],["cCom",cnt("Cómics")],["cMan",cnt("Mangas")]].forEach(([id,v])=>countUp(document.getElementById(id),v));
   const el=document.getElementById("totalVal");
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=Math.round(total).toLocaleString("es-ES")}
+  if(noMotion()){el.textContent=Math.round(total).toLocaleString("es-ES")}
   else{const t0=performance.now(),dur=1500;(function tick(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(total*e).toLocaleString("es-ES");if(p<1)requestAnimationFrame(tick)})(t0)}
 }
 
@@ -2941,7 +2971,7 @@ let _navBusy=false;
 function navModal(step){if(!mList)return;sfx("tick");mIdx=(mIdx+step+mList.length)%mList.length;const d=mList[mIdx];
   const m=document.getElementById("modal"),g=m.querySelector(".m-grid");
   if(_navBusy)return;
-  if(!g||matchMedia("(prefers-reduced-motion:reduce)").matches){openModal(d);return}
+  if(!g||noMotion()){openModal(d);return}
   _navBusy=true;const h0=m.offsetHeight;m.style.height=h0+"px";
   m.dataset.dir=step>0?"next":"prev";g.classList.add("m-out");
   setTimeout(()=>{openModal(mList?mList[mIdx]:d);const g2=m.querySelector(".m-grid");g2.classList.add("m-in");
@@ -2983,7 +3013,7 @@ const hashFor=n=>n==="home"?location.pathname+location.search:(n==="coleccion"&&
 /* cada sección tiene su color; en el móvil, al cambiar, cae una cortina con su icono y su nombre */
 const SEC_COL={home:"var(--gold-hi)",coleccion:"#f0a23c",personajes:"#ff7d6b",firmas:"#6fc3ff",tcg:"#b592ff",stats:"#58d6a0",videos:"#ff6b7f",canal:"var(--gold-hi)"};
 const secLink=n=>document.querySelector(`.tabbar a[data-view="${n}"],.fan a[data-view="${n}"]`);
-function secFx(name){const vx=document.getElementById("vx");if(!vx||!vx.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+function secFx(name){const vx=document.getElementById("vx");if(!vx||!vx.animate||noMotion())return;
   const a=secLink(name);if(!a)return;vx.getAnimations({subtree:true}).forEach(x=>x.cancel());
   document.getElementById("vxIc").innerHTML=a.querySelector("svg").outerHTML;document.getElementById("vxN").textContent=(document.querySelector(`.nav-links a[data-view="${name}"]`)||a).textContent.trim();
   vx.style.setProperty("--sec",SEC_COL[name]);vx.hidden=false;const E="cubic-bezier(.7,0,.2,1)",o={duration:520,delay:330,easing:E,fill:"both"};
@@ -3005,23 +3035,24 @@ function fanSet(open){const f=document.getElementById("fan"),b=document.getEleme
   f.classList.toggle("open",open);b.classList.toggle("open",open);b.setAttribute("aria-expanded",open);f.setAttribute("aria-hidden",!open)}
 {const b=document.getElementById("tabLogo");if(b){b.onclick=()=>fanSet(!document.getElementById("fan").classList.contains("open"));document.getElementById("fanBg").onclick=()=>fanSet(false);
   document.querySelectorAll(".fan [data-act]").forEach(x=>x.onclick=()=>{const a=x.dataset.act;fanSet(false);
-    if(a==="joya")randomPiece();else if(a==="vitrina")openVitrina("all");
+    if(a==="joya")randomPiece();else if(a==="vitrina")openVitrina("all");else if(a==="ajustes")openSettings();
     else gsOpen()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")fanSet(false)})}}
-function applyViewNow(name){curView=name;try{gcHit("/"+name)}catch(_){}{const az=document.getElementById("azBar");if(az)az.hidden=name!=="coleccion"||state.sort!=="az"||!az.innerHTML}
+function applyViewNow(name){const _prev=curView;if(_prev!==name)VPOS[_prev]=scrollY;curView=name;try{gcHit("/"+name)}catch(_){}{const az=document.getElementById("azBar");if(az)az.hidden=name!=="coleccion"||state.sort!=="az"||!az.innerHTML}
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   document.querySelectorAll('.nav-links a,.tabbar a,.fan a').forEach(a=>a.classList.toggle("on",a.dataset.view===name));
   document.body.dataset.sec=name;document.body.style.setProperty("--sec",SEC_COL[name]);fanSet(false);
   {const b=document.getElementById("tabLogo"),fa=document.querySelector(`.fan a[data-view="${name}"]`);if(b){b.classList.toggle("on",!!fa);document.getElementById("tabLogoT").textContent=fa?fa.textContent.trim():(tr("Más")||"Más")}}
   if(name==="firmas")renderFirmas();if(name==="stats")renderStats();if(name==="personajes")renderChars();if(name==="tcg")renderTCG();
   uniViewHook(name);
-  window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+  {const y=_prev!==name||performance.now()<2500?(VPOS[name]||0):0,go=()=>window.scrollTo({top:y,behavior:"instant"});go();
+    if(y>0){let n=0;const again=()=>{if(curView!==name||n++>8)return;if(Math.abs(scrollY-y)>4&&document.documentElement.scrollHeight-innerHeight>=y-4)go();else if(Math.abs(scrollY-y)<=4)return;setTimeout(again,160)};setTimeout(again,160)}}
 }
 function showView(name){if(!VIEWS.includes(name))name="home";
   if(document.getElementById("overlay").classList.contains("open"))closeModal({goto:name,noFocus:true});
   else if(curView!==name)history.pushState(null,"",hashFor(name));
   applyView(name)}
-document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener("click",e=>{e.preventDefault();showView(el.dataset.view)}));
+document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener("click",e=>{e.preventDefault();if(el.dataset.view===curView&&!document.getElementById("overlay").classList.contains("open")){VPOS[curView]=0;window.scrollTo({top:0,behavior:noMotion()?"instant":"smooth"});return}showView(el.dataset.view)}));
 let _backClose=false;try{history.scrollRestoration="manual"}catch(_){}
 window.addEventListener("popstate",()=>{const hs=decodeURIComponent((location.hash||"").slice(1));
   if(_backClose){_backClose=false;return}
@@ -3037,7 +3068,7 @@ window.addEventListener("popstate",()=>{const hs=decodeURIComponent((location.ha
 const TH=()=>{const cs=getComputedStyle(document.body),v=k=>cs.getPropertyValue(k).trim().replace(/\s+/g,"");return{g:v("--gold-rgb")||"212,175,55",h:v("--goldhi-rgb")||"240,212,138",l:v("--goldlt-rgb")||"255,240,200"}};
 function initCircuit(){
   const cv=document.getElementById("circuit");if(!cv)return;const ctx=cv.getContext("2d");
-  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const reduce=noMotion();
   let W,H,DPR,traces,pulses,lastT=0,C,dirty=[],raf;
   const GAP=52;
   function build(){
@@ -3412,11 +3443,11 @@ function inkHTML(d){const ps=splitPeople(d.firmante);const txt=ps.length?ps.join
   const fs=txt.length>34?30:txt.length>22?36:44;return `<div class="ink" aria-label="Firmado por ${esc(txt)}" style="--ink-fs:${fs}px"><span>${esc(txt)}</span></div>`}
 
 /* ===================== CONTADORES ===================== */
-function countUp(el,v){if(!el)return;if(matchMedia("(prefers-reduced-motion:reduce)").matches||!document.body.dataset.firstPaint){el.textContent=v.toLocaleString("es-ES");return}
+function countUp(el,v){if(!el)return;if(noMotion()||!document.body.dataset.firstPaint){el.textContent=v.toLocaleString("es-ES");return}
   const t0=performance.now(),dur=1300;(function tick(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(v*e).toLocaleString("es-ES");if(p<1)requestAnimationFrame(tick)})(t0)}
 
 /* ===================== CARTAS HOLOGRÁFICAS ===================== */
-(function holo(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(function holo(){if(!matchMedia("(hover:hover) and (pointer:fine)").matches||noMotion())return;
   let cur=null,raf=0,ev=null;
   const apply=()=>{raf=0;if(!cur||!ev)return;const r=cur.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
     const k=cur.classList.contains("signed")?9:6;cur.style.setProperty("--ry",((x-.5)*k).toFixed(2)+"deg");cur.style.setProperty("--rx",((.5-y)*k).toFixed(2)+"deg");
@@ -3429,7 +3460,7 @@ function countUp(el,v){if(!el)return;if(matchMedia("(prefers-reduced-motion:redu
 /* ===================== ARRANQUE ===================== */
 function splashStart(){const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   let seen=false;try{seen=sessionStorage.getItem("mc-splash")==="1";sessionStorage.setItem("mc-splash","1")}catch(_){}
-  if((seen&&!standalone)||matchMedia("(prefers-reduced-motion:reduce)").matches)return null;
+  if((seen&&!standalone)||noMotion())return null;
   const s=document.getElementById("splash");document.getElementById("splashImg").src=typeof EMBLEM!=="undefined"?EMBLEM:"";s.hidden=false;return performance.now()}
 function splashEnd(t0){if(t0==null)return;const s=document.getElementById("splash");const wait=Math.max(0,1100-(performance.now()-t0));
   setTimeout(()=>{s.classList.add("out");setTimeout(()=>{s.hidden=true;s.classList.remove("out")},480)},wait)}
@@ -3547,7 +3578,7 @@ function stampHTML(d){const id="st"+(++_stN);
 
 /* ===================== (3) VUELO TARJETA → FICHA ===================== */
 let flyFrom=null,flyBackId=null;
-const canFly=()=>!matchMedia("(prefers-reduced-motion:reduce)").matches;
+const canFly=()=>!noMotion();
 function flyTarget(m){return m.querySelector('.sk[data-pos="0"] img')||m.querySelector("img.main")}
 function flyIn(m){const src=flyFrom;flyFrom=null;if(!src||!canFly()||innerWidth<=640)return;const tgt=flyTarget(m);if(!tgt)return;
   const r0=src.getBoundingClientRect();if(!r0.width||r0.bottom<0||r0.top>innerHeight)return;
@@ -3662,7 +3693,7 @@ document.getElementById("navSound").onclick=toggleSound;document.getElementById(
   document.body.classList.toggle("busy-ui",busy)};const mo=new MutationObserver(upd);ids.forEach(i=>{const e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["class","hidden"]})});upd()})();
 
 /* ===================== (1) FLIP ===================== */
-const canFlip=g=>!matchMedia("(prefers-reduced-motion:reduce)").matches&&curView==="coleccion"&&g.querySelector(".card:not(.sk-card)")&&g.querySelectorAll(".card").length<=PAGE+5;
+const canFlip=g=>!noMotion()&&curView==="coleccion"&&g.querySelector(".card:not(.sk-card)")&&g.querySelectorAll(".card").length<=PAGE+5;
 function snapCards(g){const m=new Map();g.querySelectorAll(".card[data-id]").forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>-300&&r.top<innerHeight+300)m.set(c.dataset.id,r)});return m.size?m:null}
 function playFlip(g,prev){let k=0;g.querySelectorAll(".card[data-id]").forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
   const o=prev.get(c.dataset.id);
@@ -3674,7 +3705,7 @@ function playFlip(g,prev){let k=0;g.querySelectorAll(".card[data-id]").forEach(c
 let revIO=null;
 function observeReveal(root){root=root||document;const sel=".home-block,.sc,.kpi,.fw-group,.sr,.sigtape,.foot2 .f2-stats div";
   const els=[...root.querySelectorAll(sel)].filter(e=>!e.classList.contains("rv"));
-  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches){els.forEach(e=>e.classList.add("rv","in"));return}
+  if(!("IntersectionObserver" in window)||noMotion()){els.forEach(e=>e.classList.add("rv","in"));return}
   if(!revIO)revIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revIO.unobserve(en.target)}}),{threshold:.08,rootMargin:"0px 0px -40px 0px"});
   els.forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=((i%6)*55)+"ms";revIO.observe(e)})}
 
@@ -3690,29 +3721,31 @@ async function fetchPrivate(){const t=gToken();if(!t)throw new Error("sin sesió
   const r=await fetch(u,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
   if(r.status===401||r.status===403){gClear(r.status===403);const e=new Error("no autorizado");e.auth=r.status;throw e}
   if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();const parsed=fromCSV(rowsToCSV(j.values||[]));return parsed.length?parsed:null}
-async function fetchData(){if(OWNER){try{return await fetchPrivate()}catch(e){if(!e.auth)throw e;setOwner(false);}}
+async function fetchData(){if(OWNER){try{return await fetchPrivate()}catch(e){if(e.auth)setOwner(false);else if(navigator.onLine!==false)throw e}}   /* sin conexión: la última copia pública guardada */
   const u0=DATA_SRC;if(!u0)return null;
   const r=await fetch(u0+(u0.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const parsed=fromCSV(await r.text());return parsed.length?parsed:null}
 function setSync(ok){document.getElementById("syncMode").textContent=ok?"sincronizado con Google Sheets ✓":"sin conexión con la hoja (datos guardados)";
   const t=document.getElementById("syncTime");if(t)t.textContent=ok?"· "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}):"";
-  document.getElementById("offBar").hidden=ok&&navigator.onLine!==false}
+  document.getElementById("offBar").hidden=ok&&navigator.onLine!==false;
+  try{if(ok)localStorage.setItem("mc-sync-t",Date.now());const t0=+localStorage.getItem("mc-sync-t")||0,el=document.getElementById("offAge");
+    if(el){const m=Math.round((Date.now()-t0)/6e4);el.textContent=!t0?"Mostrando la última copia guardada.":m<90?`Mostrando la copia de hace ${Math.max(1,m)} min.`:m<2880?`Mostrando la copia de hace ${Math.round(m/60)} h.`:`Mostrando la copia de hace ${Math.round(m/1440)} días.`}}catch(_){}}
 function afterData(){markSigned(DATA);buildSlugs();computeRarity();computeUniverses();if(state.fr&&!UNI_BY[state.fr])state.fr="";DATA_VER++;renderFooter();uniSync(true);
   renderHero();renderChips();buildRefine();render();renderNovedades();renderDay();renderTape();
   if(curView==="firmas")renderFirmas();if(curView==="stats")renderStats();try{renderNext();renderWish()}catch(e){console.error(e)}}
 async function refreshData(){try{const d=await fetchData();if(!OWNER)computeRarity();if(d){DATA=d;afterData();setSync(navigator.onLine!==false);return true}}catch(e){setSync(false)}return false}
 addEventListener("online",()=>{refreshData().then(ok=>ok&&toast("Conexión recuperada ✓"))});
-addEventListener("offline",()=>{document.getElementById("offBar").hidden=false});
+addEventListener("offline",()=>{setSync(false)});
 document.getElementById("offRetry").onclick=()=>refreshData().then(ok=>toast(ok?"Bóveda actualizada ✓":"Sigue sin conexión"));
 
 /* ===================== (5) DESLIZAR PARA ACTUALIZAR ===================== */
 (function ptr(){if(!("ontouchstart" in window))return;const el=document.getElementById("ptr");let y0=null,dy=0,busy=false;
   const blocked=()=>document.body.classList.contains("busy-ui")||!document.getElementById("vit").hidden||document.body.style.overflow==="hidden";
-  addEventListener("touchstart",e=>{if(busy||scrollY>2||blocked()||e.touches.length>1){y0=null;return}y0=e.touches[0].clientY;dy=0;el.classList.remove("back")},{passive:true});
+  addEventListener("touchstart",e=>{if(busy||scrollY>2||blocked()||e.touches.length>1||document.getElementById("fan").classList.contains("open")){y0=null;return}y0=e.touches[0].clientY;dy=0;el.classList.remove("back")},{passive:true});
   addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>2){el.style.setProperty("--po",0);return}
     const py=Math.min(dy*.5,96);el.style.setProperty("--py",py+"px");el.style.setProperty("--po",Math.min(1,py/60));el.style.setProperty("--pr",(dy*1.6)+"deg")},{passive:true});
   addEventListener("touchend",async()=>{if(y0==null)return;y0=null;const ok=dy*.5>72;el.classList.add("back");
     if(!ok){el.style.setProperty("--py","0px");el.style.setProperty("--po",0);return}
-    busy=true;el.style.setProperty("--py","78px");el.classList.add("go");sfx("reactor");const t0=Date.now();const done=await refreshData();
+    busy=true;el.style.setProperty("--py","78px");el.classList.add("go");sfx("reactor");const t0=Date.now();const done=await refreshData();try{await tcgLoad(true);tcgHome();if(curView==="tcg")await renderTCG()}catch(_){}
     await new Promise(r=>setTimeout(r,Math.max(0,800-(Date.now()-t0))));el.classList.remove("go");el.style.setProperty("--py","0px");el.style.setProperty("--po",0);busy=false;
     toast(done?`Bóveda actualizada ✓ · ${DATA.length} piezas`:"No hay conexión, sigue la última copia")},{passive:true})})();
 
@@ -3731,7 +3764,7 @@ function renderFooter(){const fs=document.getElementById("footStats");if(!fs)ret
   document.querySelectorAll(".foot2 [data-view]").forEach(a=>{if(!a.dataset.w){a.dataset.w=1;a.addEventListener("click",e=>{e.preventDefault();showView(a.dataset.view)})}})}
 
 /* ===================== (4) GIROSCOPIO ===================== */
-(function gyro(){if(!matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches||!("DeviceOrientationEvent" in window))return;
+(function gyro(){if(!matchMedia("(pointer:coarse)").matches||noMotion()||!("DeviceOrientationEvent" in window))return;
   let base=null,raf=0,gx=50,gy=50,started=false;const root=document.documentElement;
   const on=e=>{if(e.beta==null||e.gamma==null)return;if(!base)base={b:e.beta,g:e.gamma};
     gx=Math.max(0,Math.min(100,50+(e.gamma-base.g)*2.2));gy=Math.max(0,Math.min(100,50+(e.beta-base.b)*2.2));
@@ -3959,7 +3992,7 @@ function exitUni(){if(!state.fr)return;const wasC=state.fr.startsWith("c-");clos
   state.fr="";state.cat="Todo";state.refine="";document.body.dataset.cat="Todo";
   uniSync(true);history.pushState(null,"",hashFor("coleccion"));applyView("coleccion")}
 function uniWipe(u,el,cb){const w=document.getElementById("uniWipe");
-  if(!w||matchMedia("(prefers-reduced-motion:reduce)").matches||!w.animate){cb();return}
+  if(!w||noMotion()||!w.animate){cb();return}
   const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,x=r?r.left+r.width/2:innerWidth/2,y=r?r.top+r.height/2:innerHeight/2;
   w.style.setProperty("--uc",u.c);w.style.setProperty("--ud",u.deep);w.style.setProperty("--wx",x+"px");w.style.setProperty("--wy",y+"px");
   w.innerHTML=u.logo?`<span class="uw-logo"><img src="${esc(uLogoUrl(u))}" data-logo="${esc(uLogoUrl(u))}" alt=""></span>`:`<span style="font-family:${uniFF(u)};font-weight:${u.fw||700};font-size:calc(clamp(46px,10vw,120px) * ${u.fs||1})">${esc(u.name)}</span>`;w.classList.add("on");uniLogoFix(w);
@@ -4799,7 +4832,7 @@ function tcgParse(rows){if(!rows||!rows.length)return[];const H=rows[0].map(h=>n
     idioma:String(r[ix("idioma")]||"").trim(),estado:String(r[ix("estado")]||"").trim(),idcm:String(r[ix("id_cardmarket")]||"").trim(),notas:String(r[ix("notas")]||"").trim(),fecha:String(r[ix("fecha_alta")]||"").trim(),img:ix("imagen")<0?"":String(r[ix("imagen")]||"").trim(),obj:ix("objetivo")<0?0:(parseFloat(String(r[ix("objetivo")]||"").replace(",","."))||0)}))
     .filter(x=>x.codigo)}
 async function tcgFetchRows(){if(OWNER&&gToken()&&PRIVATE_SHEET_ID){try{const t=gToken();
-      const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(TCG.sheet+"!A:I")}?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
+      const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(TCG.sheet+"!A:J")}?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+t},cache:"no-store"});
       if(r.ok)return tcgParse((await r.json()).values||[]);if(r.status===400)return []}catch(_){}}
   if(TCG.url){try{const r=await fetch(TCG.url+(TCG.url.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"});if(r.ok){const L=tcgParse(parseCSV(await r.text()).filter(r=>r.length>1));if(L.length)return L}}catch(_){}}
   return (TCGS.json&&TCGS.json.rows)||[]}
@@ -4917,7 +4950,7 @@ function tcgTrend(items){const H=(TCGS.json&&TCGS.json.hist)||{},T={};
   const D=Object.keys(T).sort(),pts=D.map(d=>[d,T[d].t]);let delta=null;
   if(D.length>1){const a=T[D[D.length-2]].ks,b=T[D[D.length-1]].ks;let sa=0,sb=0;Object.keys(b).forEach(k=>{if(a[k]){sa+=a[k];sb+=b[k]}});if(sa){const d=(sb-sa)/sa*100;if(Math.abs(d)>=.1)delta=d}}
   return {pts,delta}}
-function tcgCountUp(el,to,fmt){if(!to||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(to);return}const t0=performance.now(),D=900;
+function tcgCountUp(el,to,fmt){if(!to||noMotion()){el.textContent=fmt(to);return}const t0=performance.now(),D=900;
   const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 const TCG_VIEW_ICON={grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="7" height="10" rx="1.5"/><rect x="13" y="3" width="7" height="10" rx="1.5"/><rect x="4" y="15" width="7" height="6" rx="1.5"/><rect x="13" y="15" width="7" height="6" rx="1.5"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><rect x="3.5" y="4.5" width="3" height="3" rx=".8"/><rect x="3.5" y="10.5" width="3" height="3" rx=".8"/><rect x="3.5" y="16.5" width="3" height="3" rx=".8"/></svg>'};
@@ -4959,12 +4992,37 @@ function gsMove(d){const L=[...document.querySelectorAll("#gsRes .gs-r")];if(!L.
     if(g.hidden){if(((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey))||(e.key==="/"&&!typing&&document.body.style.overflow!=="hidden")){e.preventDefault();gsOpen()}return}
     if(e.key==="Escape"){e.preventDefault();e.stopPropagation();gsClose()}else if(e.key==="ArrowDown"){e.preventDefault();gsMove(1)}else if(e.key==="ArrowUp"){e.preventDefault();gsMove(-1)}
     else if(e.key==="Enter"){const L=document.querySelectorAll("#gsRes .gs-r"),el=L[GS.sel<0?0:GS.sel];if(el){e.preventDefault();el.click()}}},true)}}
+/* ===== ajustes: tema, sonido, idioma, movimiento, gestos y datos en un solo sitio ===== */
+function openSettings(){const ov=document.getElementById("setOv"),b=ov.querySelector(".x-body");fanSet(false);
+  const th=(()=>{try{return localStorage.getItem("mc-theme")||"gold"}catch(_){return "gold"}})(),sw=(id,on,t,d)=>`<button type="button" class="set-sw" id="${id}" role="switch" aria-checked="${on}"><span><b>${t}</b><small>${d}</small></span><i></i></button>`;
+  const inst=document.getElementById("navInstall"),canInst=inst&&!inst.hidden,t0=(()=>{try{return +localStorage.getItem("mc-sync-t")||0}catch(_){return 0}})();
+  b.innerHTML=`<div class="set-g"><h4>Tema</h4><div class="set-th">${THEMES.map(x=>`<button type="button" data-th="${x[0]}" class="${x[0]===th?"on":""}" style="--tc:${x[2]}"><i></i>${x[1]}</button>`).join("")}</div></div>
+    <div class="set-g"><h4>Idioma</h4><div class="seg" id="setLang" data-noi18n><button type="button" data-l="es"${LANG==="es"?' class="on"':""}>Español</button><button type="button" data-l="en"${LANG==="en"?' class="on"':""}>English</button></div></div>
+    <div class="set-g"><h4>Experiencia</h4>${sw("setSnd",SND,"Sonidos","Clics y efectos al navegar")}${sw("setCalm",!CALM,"Animaciones","Transiciones entre secciones, vuelos y brillos")}${sw("setSwipe",SWIPE_ON,"Gestos","Deslizar a los lados para cambiar de sección")}</div>
+    <div class="set-g"><h4>Datos</h4><p class="set-note">${t0?`Última sincronización: ${new Date(t0).toLocaleString(LOCALE,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}.`:"Aún sin sincronizar."} La app guarda una copia para funcionar sin conexión.</p>
+      <div class="set-row"><button type="button" class="x-btn" id="setSync">Actualizar ahora</button><button type="button" class="x-btn ghost" id="setWipe">Vaciar copia guardada</button>${canInst?`<button type="button" class="x-btn main" id="setInst">Instalar la app</button>`:""}<button type="button" class="x-btn ghost" id="setTour">Ver la bienvenida</button></div></div>`;
+  ov.hidden=false;document.body.style.overflow="hidden";
+  b.querySelectorAll("[data-th]").forEach(x=>x.onclick=()=>{setTheme(x.dataset.th);b.querySelectorAll("[data-th]").forEach(y=>y.classList.toggle("on",y===x));try{sfx("tick")}catch(_){}});
+  b.querySelectorAll("#setLang button").forEach(x=>x.onclick=()=>{if(x.dataset.l!==LANG)setLang(x.dataset.l)});
+  const tog=(id,fn)=>{const e=b.querySelector("#"+id);e.onclick=()=>{const on=e.getAttribute("aria-checked")!=="true";e.setAttribute("aria-checked",on);fn(on)}};
+  tog("setSnd",on=>{if(on!==SND)toggleSound()});
+  tog("setCalm",on=>{CALM=!on;document.body.classList.toggle("calm",CALM);try{localStorage.setItem("mc-calm",CALM?"1":"0")}catch(_){}});
+  tog("setSwipe",on=>{SWIPE_ON=on;try{localStorage.setItem("mc-swipe",on?"1":"0")}catch(_){}});
+  b.querySelector("#setSync").onclick=async e=>{e.target.disabled=true;await fullRefresh();e.target.disabled=false};
+  b.querySelector("#setWipe").onclick=async()=>{try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}Object.keys(localStorage).filter(k=>/^mc-opt3-/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(_){}toast("Copia vaciada ✓");setTimeout(()=>location.reload(),700)};
+  {const i=b.querySelector("#setInst");if(i)i.onclick=()=>{setClose();inst.click()}}
+  b.querySelector("#setTour").onclick=()=>{setClose();try{onbOpen(true)}catch(_){}}}
+function setClose(){const ov=document.getElementById("setOv");if(ov.hidden)return;ov.hidden=true;document.body.style.overflow=""}
+{const ov=document.getElementById("setOv");if(ov){document.getElementById("setX").onclick=setClose;ov.addEventListener("click",e=>{if(e.target===ov)setClose()});document.getElementById("navSet").onclick=openSettings}}
+/* actualizarlo todo: colección y cartas */
+async function fullRefresh(){const t0=performance.now();let ok=false;try{ok=await refreshData()}catch(_){}try{await tcgLoad(true);tcgHome();if(curView==="tcg")await renderTCG()}catch(_){}
+  await new Promise(r=>setTimeout(r,Math.max(0,650-(performance.now()-t0))));toast(ok?"Bóveda actualizada ✓":"Sin conexión: sigo con la copia guardada");return ok}
 /* ===== gestos: deslizar a los lados cambia de sección (solo táctil) ===== */
 (function swipeNav(){let x0=0,y0=0,t0=0,ok=false;
   const blocked=()=>document.body.style.overflow==="hidden"||document.getElementById("fan").classList.contains("open")||!!document.querySelector(".x-ov:not([hidden]),.gs:not([hidden])");
   const hscroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.dataset&&el.dataset.noswipe!=null)return true;if(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.id==="fMapBox"||el.classList.contains("az"))return true;
     if(el.scrollWidth>el.clientWidth+6){const o=getComputedStyle(el).overflowX;if(o==="auto"||o==="scroll")return true}}return false};
-  addEventListener("touchstart",e=>{ok=false;if(e.touches.length!==1||innerWidth>900||blocked())return;const t=e.touches[0];if(t.clientX<26||t.clientX>innerWidth-26)return;if(!e.target.closest("main")||hscroll(e.target))return;x0=t.clientX;y0=t.clientY;t0=performance.now();ok=true},{passive:true});
+  addEventListener("touchstart",e=>{ok=false;if(!SWIPE_ON||e.touches.length!==1||innerWidth>900||blocked())return;const t=e.touches[0];if(t.clientX<26||t.clientX>innerWidth-26)return;if(!e.target.closest("main")||hscroll(e.target))return;x0=t.clientX;y0=t.clientY;t0=performance.now();ok=true},{passive:true});
   addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(performance.now()-t0>650||Math.abs(dx)<84||Math.abs(dx)<Math.abs(dy)*2.3||blocked())return;
     const L=VIEWS.filter(v=>{const a=secLink(v);return a&&getComputedStyle(a).display!=="none"}),i=L.indexOf(curView);if(i<0)return;const n=L[i+(dx<0?1:-1)];if(!n)return;try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}showView(n)},{passive:true})})();
 /* accesos de la portada a cada sección, con su color y un dato vivo */
@@ -4994,7 +5052,7 @@ function tcgHome(){try{renderHomeNav()}catch(_){}const R=(TCGS.rows||[]).filter(
   document.getElementById("statTcgBox").innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${nC}</div><div class="k">Cartas</div></div><div class="kpi"><div class="v">${items.length}</div><div class="k">Distintas</div></div><div class="kpi gold"><div class="v">${val}</div><div class="k">Valor de la carpeta</div></div>${top&&top.c?`<div class="kpi"><div class="v" style="font-size:18px;line-height:1.25">${esc(tcgNm(top.c,top.x).n)}</div><div class="k">La más valiosa · ${tcgShow(tcgVal(top.x,top.c))}</div></div>`:""}</div>${bar}`;
   document.getElementById("statTcgGo").onclick=()=>go()}
 async function renderTCG(force){const box=document.getElementById("tcgBox");if(!box)return;
-  if(!TCGS.loaded||force){box.innerHTML=`<div class="tcg-load"><span class="tcg-spin"></span>Cargando tus cartas…</div>`;await tcgLoad(force)}
+  if(!TCGS.loaded||force){box.innerHTML=`<div class="skl-wrap" aria-busy="true" aria-label="Cargando tus cartas"><div class="skl skl-hero"></div><div class="skl skl-bar"></div><div class="skl-grid">${"<div class='skl skl-card'></div>".repeat(8)}</div></div>`;await tcgLoad(force)}
   const A=TCGS.rows,own=OWNER,F=TCGS.filter,nW=A.filter(x=>x.wish).length,nO=A.length-nW;
   if(!F.tab)F.tab=!nO&&nW?"deseos":"carpeta";if(F.tab==="deseos"&&!nW&&!own)F.tab="carpeta";
   const W=F.tab==="deseos",R=A.filter(x=>!!x.wish===W);
@@ -5091,7 +5149,7 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
   const O=TCGS.order||[],at=O.findIndex(o=>o.k===k&&o.row===x.row);TCGS.cur=at;const dl=tcgDelta(k);
   const ARW=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   box.innerHTML=`<div class="tcm-img">${O.length>1&&at>=0?`<button type="button" class="tcm-nav tcm-prev" id="tcmPrev" aria-label="Carta anterior">${ARW("M15 5l-7 7 7 7")}</button><button type="button" class="tcm-nav tcm-next" id="tcmNext" aria-label="Carta siguiente">${ARW("M9 5l7 7-7 7")}</button>`:""}
-      <div class="tcm-card${tcgFx(k,c)}" id="tcmCard" title="Ampliar">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}">`:""}<i class="tc-shine"></i></div>${O.length>1&&at>=0?`<div class="tcm-pos">${at+1} / ${O.length}</div>`:""}</div>
+      <div class="tcm-card${tcgFx(k,c)}" id="tcmCard" title="Ampliar">${c&&tcgImg(c)?`<img src="${esc(tcgImg(c))}" alt="${esc(nm.n)}" onerror="this.remove()">`:""}<i class="tc-shine"></i></div>${O.length>1&&at>=0?`<div class="tcm-pos">${at+1} / ${O.length}</div>`:""}</div>
     <div class="tcm-info"><div class="eyebrow" style="margin:0">${esc(x.codigo)}${c&&c.set_name?` · ${esc(c.set_name)}`:""}</div>
       <h3>${esc(nm.n)}</h3>${nm.sub&&nm.sub!==(c&&c.set_name)?`<div class="tcm-var">${esc(nm.sub)}</div>`:""}
       <div class="tcm-tags">${x.wish?`<span class="tcm-wish">♡ En mi lista de deseos</span>`:""}${r?`<span class="tcm-rar" style="--rc:${TCG_RAR[r]||"#9a9aa6"}">${esc(r)}</span>`:""}${tcgColors(c).map(cl=>`<span style="--dc:${TCG_COL[cl]||"#999"}" class="tcm-col">${esc(cl)}</span>`).join("")}${c&&c.type?`<span>${esc(c.type)}</span>`:""}</div>
@@ -5114,7 +5172,7 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
   {const sh=document.getElementById("tcmShare");if(sh)sh.onclick=()=>tcgShare(k,x)}const got=document.getElementById("tcmGot");if(got)got.onclick=()=>{got.disabled=true;tcgGot(x).finally(()=>got.disabled=false)};
   const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value);
   /* entrada de la carta: vuela desde su hueco de la carpeta, o entra de lado al pasar de una a otra (solo transform y opacity) */
-  if(card&&card.animate&&from!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const E="cubic-bezier(.2,.8,.2,1)";
+  if(card&&card.animate&&from!=null&&!noMotion()){const E="cubic-bezier(.2,.8,.2,1)";
     if(typeof from==="number"){card.style.animation="none";card.animate([{opacity:0,transform:`translateX(${from*70}px) rotateY(${from*32}deg) scale(.93)`},{opacity:1,transform:"none"}],{duration:340,easing:E});
       const inf=box.querySelector(".tcm-info");if(inf)inf.animate([{opacity:0,transform:`translateX(${from*18}px)`},{opacity:1,transform:"none"}],{duration:300,easing:E})}
     else if(from.getBoundingClientRect){const a=from.getBoundingClientRect(),b=card.getBoundingClientRect();
@@ -5259,6 +5317,7 @@ async function boot(){
   markSigned(DATA);buildSlugs();computeRarity();computeUniverses();DATA_VER++;
   {const h1=decodeURIComponent((location.hash||"").slice(1));if(h1.startsWith("u/")&&UNI_BY[h1.slice(2)])state.fr=h1.slice(2)}
   renderFooter();document.body.dataset.firstPaint="1";
+  try{const st=JSON.parse(sessionStorage.getItem("mc-st")||"null");if(st&&performance.getEntriesByType("navigation")[0]&&performance.getEntriesByType("navigation")[0].type==="reload"){["cat","refine","q","sort","signed"].forEach(k=>{if(st[k]!=null)state[k]=st[k]});document.body.dataset.cat=state.cat;const q=document.getElementById("search");if(q)q.value=state.q||"";if(st.tab)TCGS.filter.tab=st.tab}else VPOS={}}catch(_){}
   renderCanal();renderVideos();renderHero();try{renderHomeNav()}catch(e){console.error(e)}renderChips();buildRefine();render();renderUniShelf();renderUniHero();setTimeout(()=>{tcgLoad().then(()=>{try{tcgHome()}catch(e){console.error(e)}if(curView==="tcg")renderTCG()}).catch(()=>{})},1500);try{renderNext();renderWish()}catch(e){console.error(e)}
   renderNovedades();renderDay();renderTape();wireRail();applyVSel();delete document.body.dataset.firstPaint;
   observeReveal(document);
@@ -5266,6 +5325,7 @@ async function boot(){
   apPrefetch();
   initCircuit();splashEnd(_sp);setTimeout(()=>{document.body.dataset.ready="1"},50);
   const hs=decodeURIComponent((location.hash||"").slice(1));
+  if(hs==="buscar"||hs==="joya"){history.replaceState(null,"",hashFor("home"));applyView("home");setTimeout(()=>hs==="buscar"?gsOpen():randomPiece(),500);return}
   if(hs==="mantenedor"||hs==="acceso"){history.replaceState(null,"",hashFor("home"));setTimeout(gLogin,400)}
   if(hs.startsWith("p/")&&BY_SLUG[hs.slice(2)]){history.replaceState(null,"",hashFor("coleccion"));applyView("coleccion");openModal(BY_SLUG[hs.slice(2)],pageList)}
   else if(hs.startsWith("c/")){applyView("tcg");history.replaceState(null,"",hashFor("tcg"));tcgDeep(hs.slice(2))}
