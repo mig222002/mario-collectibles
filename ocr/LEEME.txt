@@ -1,3 +1,0 @@
-Lector de texto para el escáner de cartas (se carga solo al usar la cámara en «Añadir carta»).
-tesseract.js 7.0.0 y tesseract.js-core (Apache-2.0) · https://github.com/naptha/tesseract.js
-eng.traineddata: tessdata_best (entero) de Tesseract OCR (Apache-2.0) · https://github.com/tesseract-ocr/tessdata_best

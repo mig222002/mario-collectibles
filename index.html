@@ -1451,7 +1451,6 @@ body.gyro .tcm-card{--rx:calc((var(--gy,50) - 50)*-.22deg);--ry:calc((var(--gx,5
 .ta-row{display:flex;gap:8px}.ta-row input{flex:1;min-width:0;font:inherit;font-size:16px;font-family:var(--mono);letter-spacing:.04em;color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
 .ta-row input:focus{border-color:var(--gold)}
 .ta-msg{font-size:12.5px;color:var(--muted);min-height:18px;margin:10px 0}
-.ta-cam{flex:none;padding:0 12px!important;display:grid;place-items:center}
 .ta-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:14px}
 #tcgAddOv.prod .x-body>.ta-row,#tcgAddOv.prod #taMsg,#tcgAddOv.prod #taVars,#tcgAddOv.prod #taForm,#tcgAddOv:not(.prod) #taProd{display:none}
 #taProd .ta-row input{text-transform:none;letter-spacing:0;font-family:inherit}
@@ -2092,12 +2091,12 @@ body.public .foot .priv-only{display:none}
 
 <div class="x-ov tcg-ov" id="tcgOv" role="dialog" aria-modal="true" aria-label="Carta" hidden><div class="x-box"><button type="button" class="x-x tcg-x" id="tcgX" aria-label="Cerrar" style="position:absolute;top:12px;right:12px;z-index:3">×</button><div class="tcg-m"></div></div></div>
 <div class="x-ov" id="tcgAddOv" role="dialog" aria-modal="true" aria-labelledby="taTitle" hidden><div class="x-box">
-  <div class="x-head"><div><h3 id="taTitle">Añadir carta</h3><p>Hazle una foto, o escribe su código (p. ej. OP01-120) o el nombre del personaje</p></div><button type="button" class="x-x" id="taX" aria-label="Cerrar">×</button></div>
+  <div class="x-head"><div><h3 id="taTitle">Añadir carta</h3><p>Escribe su código (abajo a la derecha de la carta, p. ej. OP01-120) o el nombre del personaje</p></div><button type="button" class="x-x" id="taX" aria-label="Cerrar">×</button></div>
   <div class="x-body"><div class="ta-top"><div class="seg" id="taMode"><button type="button" data-m="one" class="on">Una carta</button><button type="button" data-m="prod">Mazo o caja</button></div><div class="seg" id="taWish"><button type="button" data-w="0" class="on">La tengo</button><button type="button" data-w="1">La quiero</button></div></div>
     <div id="taProd"><div class="ta-row"><input id="tpQ" placeholder="Baroque, ST-21, Gift Collection, Illustration Box…" autocomplete="off" spellcheck="false" aria-label="Buscar mazo o caja"></div>
       <p class="ta-msg" id="tpMsg" aria-live="polite"></p><div class="tp-list" id="tpList"></div><div class="tp-cards" id="tpCards"></div>
       <div class="tp-foot" id="tpFoot" hidden><label><span>Idioma</span><select id="tpLang"><option>Inglés</option><option>Japonés</option><option>Español</option><option>Francés</option><option>Chino</option><option>Coreano</option></select></label><button type="button" class="x-btn ghost" id="tpBack">← Otro producto</button><button type="button" class="x-btn main" id="tpSave">Añadir</button></div></div>
-    <div class="ta-row"><input id="taCode" placeholder="OP01-120 o Luffy, Nami…" autocomplete="off" spellcheck="false"><button type="button" class="x-btn main" id="taGo">Buscar</button><button type="button" class="x-btn ta-cam" id="taCam" title="Identificar la carta con una foto" aria-label="Identificar la carta con una foto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><input type="file" id="taFile" accept="image/*" capture="environment" hidden></div>
+    <div class="ta-row"><input id="taCode" placeholder="OP01-120 o Luffy, Nami…" autocomplete="off" spellcheck="false"><button type="button" class="x-btn main" id="taGo">Buscar</button></div>
     <p class="ta-msg" id="taMsg" aria-live="polite"></p><div class="ta-vars" id="taVars"></div>
     <div class="ta-form" id="taForm" hidden>
       <label><span>Cantidad</span><input id="taQty" type="number" min="1" value="1"></label>
@@ -5051,7 +5050,7 @@ function openTcgAdd(){if(!OWNER){toast("Entra con tu cuenta para añadir cartas"
 function taSync(){const ov=document.getElementById("tcgAddOv");ov.classList.toggle("prod",TADD.mode==="prod");
   ov.querySelectorAll("#taMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===TADD.mode));ov.querySelectorAll("#taWish button").forEach(b=>b.classList.toggle("on",(b.dataset.w==="1")===!!TADD.wish));
   document.getElementById("taTitle").textContent=TADD.mode==="prod"?"Añadir mazo o caja":TADD.wish?"Añadir deseo":"Añadir carta";
-  {const hp=ov.querySelector(".x-head p");if(hp)hp.textContent=TADD.mode==="prod"?"Busca el mazo, la caja de regalo o el set y añade todas sus cartas de una vez":"Hazle una foto, o escribe su código (p. ej. OP01-120) o el nombre del personaje"}
+  {const hp=ov.querySelector(".x-head p");if(hp)hp.textContent=TADD.mode==="prod"?"Busca el mazo, la caja de regalo o el set y añade todas sus cartas de una vez":"Escribe su código (abajo a la derecha de la carta, p. ej. OP01-120) o el nombre del personaje"}
   document.getElementById("taSave").textContent=TADD.wish?"Añadir a mi lista de deseos":"Añadir a mi carpeta";ov.querySelectorAll("#taForm label").forEach(l=>{if(l.querySelector("#taCond"))l.style.visibility=TADD.wish?"hidden":""});tpCount()}
 /* ---------- mazos y cajas: todas las cartas de un producto de una vez (catálogo oficial, agrupado por producto) ---------- */
 async function tcgProducts(){if(TCGS.prods)return TCGS.prods;const C=await tcgCat(),M=new Map();
@@ -5102,49 +5101,6 @@ async function taSearch(){const code=document.getElementById("taCode").value.tri
       X.forEach(u=>{const t=document.createElement("button");t.type="button";t.className="ta-v";t.dataset.img=u;t.innerHTML=`<img src="${esc(u)}" alt="" loading="lazy"><b>Versión alternativa</b><small>${esc(L[0].set||"")} · precio en la ficha</small>`;box.insertBefore(t,ownB);wire(t)});
       if(!document.querySelector("#taVars .ta-v.on"))msg.textContent=`${tcgNm(L[0]).n} · ${L.length+X.length} versiones: elige la tuya`}).catch(()=>{});}
   catch(e){msg.textContent=e&&e.net?"La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"No encuentro esa carta. Revisa el código (las promos y algunas cartas especiales pueden no estar)."}}
-/* identifica una carta a partir del texto leído en la foto: código, nombre y texto del efecto contra el catálogo */
-function tcgScanMatch(text,C){const an=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,""),cz=t=>an(t).replace(/o/g,"0").replace(/[il]/g,"1").replace(/s/g,"5").replace(/b/g,"8").replace(/z/g,"2");
-  const T=an(text),W=new Set(String(text).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=4));
-  /* códigos leídos tal cual (con su guion), tolerando O/0, I/1, S/5… */
-  const seen=new Set();String(text).replace(/([A-Za-z0-9]{1,5})\s?[-–—]\s?([0-9OoIlSsBZ]{3})(?![0-9])/g,(m,p,n)=>{for(let k=1;k<=Math.min(5,p.length);k++)seen.add(cz(p.slice(-k))+"-"+cz(n))});
-  const G=new Map();Object.keys(C).forEach(id=>{const code=id.split("_")[0];if(!G.has(code)||id===code)G.set(code,C[id])});
-  const out=[];G.forEach((a,code)=>{let s=0,why=[];const pre=code.split("-")[0],num=code.split("-")[1]||"";
-    const hasCode=seen.has(cz(pre)+"-"+cz(num));
-    const n=an(a[0]),hasName=n.length>=4&&T.includes(n);
-    const E=[...new Set(String(a[7]||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=4))],hits=E.filter(w=>W.has(w)).length,frac=E.length?hits/E.length:0;
-    if(hasCode){s+=pre.length>=3?30:(hasName||hits>=3?24:8);why.push("código")}
-    else if(pre.length>=3&&num&&[...seen].some(c=>c.endsWith("-"+cz(num))&&c.length>=num.length+3&&cz(pre).endsWith(c.split("-")[0].slice(-2)))){s+=9;why.push("código parcial")}
-    if(hasName){s+=5+Math.min(4,n.length/4);why.push("nombre")}
-    if(hits>=3&&frac>.25){s+=frac*Math.min(hits,12);why.push("texto "+hits+"/"+E.length)}
-    if(a[5]&&/^\d{4,5}$/.test(a[5])&&new RegExp("(^|[^0-9])"+a[5]+"([^0-9]|$)").test(text))s+=1;
-    if(s>=6)out.push({code,s,why,a})});
-  return out.sort((x,y)=>y.s-x.s).slice(0,8)}
-/* ---------- escáner: foto de la carta → texto (Tesseract, alojado en ocr/) → catálogo ---------- */
-let _ocr=null;
-function ocrWorker(log){if(_ocr)return _ocr;const base=new URL("ocr/",new URL(".",location.href)).href;
-  return _ocr=new Promise((ok,ko)=>{const go=()=>Tesseract.createWorker("eng",1,{workerPath:base+"worker.min.js",corePath:base,langPath:base,logger:m=>{try{_ocr.log&&_ocr.log(m)}catch(_){}}}).then(async w=>{await w.setParameters({tessedit_pageseg_mode:"11"});ok(w)},ko);
-    if(window.Tesseract)return go();const sc=document.createElement("script");sc.src=base+"tesseract.min.js";sc.onload=go;sc.onerror=()=>ko(new Error("no se pudo cargar el lector"));document.head.appendChild(sc)}).catch(e=>{_ocr=null;throw e})}
-/* dos recortes en gris y con contraste: la foto entera y su mitad de abajo (nombre y código) ampliada */
-async function scanCanvases(file){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(_){bmp=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error("no puedo abrir esa imagen"));i.src=URL.createObjectURL(file)})}
-  const W=bmp.width||bmp.naturalWidth,H=bmp.height||bmp.naturalHeight;
-  const cut=(sx,sy,sw,sh,side)=>{const k=Math.min(3,side/Math.max(sw,sh)),c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(bmp,sx,sy,sw,sh,0,0,c.width,c.height);
-    const d=x.getImageData(0,0,c.width,c.height),p=d.data,h=new Uint32Array(256);for(let i=0;i<p.length;i+=4){const g=(p[i]*77+p[i+1]*150+p[i+2]*29)>>8;p[i]=g;h[g]++}
-    const n=p.length/4;let lo=0,hi=255,a=0;for(;lo<255&&(a+=h[lo])<n*.01;lo++);a=0;for(;hi>0&&(a+=h[hi])<n*.01;hi--);const sc=255/Math.max(1,hi-lo);
-    for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(p[i]-lo)*sc));p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);return c};
-  return [cut(0,0,W,H,2400),cut(0,H*.5,W,H*.5,2400)]}
-async function taScan(file){const msg=document.getElementById("taMsg"),box=document.getElementById("taVars"),btn=document.getElementById("taCam");if(!file)return;
-  box.innerHTML="";document.getElementById("taForm").hidden=true;TADD.list=[];TADD.pick=null;btn.disabled=true;msg.textContent="Preparando el lector (la primera vez descarga unos 7 MB)…";
-  try{const [C,cv]=await Promise.all([tcgCat(),scanCanvases(file)]);if(!Object.keys(C).length)throw new Error("no he podido cargar el catálogo de cartas");
-    const p=ocrWorker();const w=await p;let step=0;_ocr.log=m=>{if(m.status==="recognizing text")msg.textContent=`Leyendo la carta… ${Math.round((step+m.progress)*50)} %`};
-    msg.textContent="Leyendo la carta…";let text="",R=[];
-    for(const c of cv){text+="\n"+(await w.recognize(c)).data.text;step++;R=tcgScanMatch(text,C);if(R[0]&&R[0].s>=30&&(!R[1]||R[0].s-R[1].s>=10))break}
-    TADD.scan=text;
-    if(R[0]&&R[0].s>=30&&(!R[1]||R[0].s-R[1].s>=10)){document.getElementById("taCode").value=R[0].code;try{sfx("fan")}catch(_){}await taSearch();return}
-    if(!R.length){msg.textContent="No he conseguido reconocer la carta. Prueba con más luz, sin reflejos y con la carta ocupando casi toda la foto, o escribe su nombre o su código.";return}
-    msg.textContent=R.length===1?"Creo que es esta. Púlsala para elegir tu versión:":"Creo que es una de estas (la primera es la más probable). Si no está, escribe su nombre o su código:";
-    box.innerHTML=R.slice(0,6).map(g=>{const id=C[g.code]?g.code:Object.keys(C).find(i=>i.split("_")[0]===g.code),c=tcgFromCat(id,C),u=tcgImg(c);return `<button type="button" class="ta-v" data-code="${esc(g.code)}">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ta-q>${esc(g.a[1]||"?")}</span>'">`:`<span class="ta-q">${esc(g.a[1]||"?")}</span>`}<b>${esc(g.a[0])}</b><small>${esc(g.code)} · ${esc(g.a[1]||"")}</small></button>`}).join("");
-    box.querySelectorAll(".ta-v").forEach(b=>b.onclick=()=>{document.getElementById("taCode").value=b.dataset.code;taSearch()})}
-  catch(e){msg.textContent="El escáner ha fallado ("+(e&&e.message||e)+"). Puedes escribir el nombre o el código de la carta."}finally{btn.disabled=false}}
 /* búsqueda por nombre del personaje (catálogo oficial, nombres en inglés): se elige la carta y luego su versión */
 async function taByName(raw){const msg=document.getElementById("taMsg"),box=document.getElementById("taVars");box.innerHTML="";document.getElementById("taForm").hidden=true;TADD.list=[];TADD.pick=null;
   const an=t=>norm(t).replace(/[^a-z0-9]/g,""),toks=norm(raw).split(/[\s.,]+/).map(an).filter(Boolean);
@@ -5191,7 +5147,6 @@ async function tcgSetCm(x,id){try{const rows=await sheetValues(TCG.sheet);const 
     ov.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)tcgStep(dx<0?1:-1)},{passive:true})}ov.addEventListener("click",e=>{if(e.target===ov)closeTcgCard()});
   document.getElementById("taX").onclick=closeTcgAdd;ad.addEventListener("click",e=>{if(e.target===ad)closeTcgAdd()});
   document.getElementById("taGo").onclick=taSearch;document.getElementById("taCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();taSearch()}});
-  {const f=document.getElementById("taFile");document.getElementById("taCam").onclick=()=>{f.value="";f.click()};f.onchange=()=>taScan(f.files&&f.files[0])}
   document.getElementById("taSave").onclick=taSave;document.getElementById("tpSave").onclick=tpSave;document.getElementById("tpBack").onclick=()=>{tpSearch();document.getElementById("tpQ").focus()};
   document.querySelectorAll("#taMode button").forEach(b=>b.onclick=()=>{TADD.mode=b.dataset.m;taSync();if(TADD.mode==="prod"){if(!TADD.prod)tpSearch();document.getElementById("tpQ").focus()}else document.getElementById("taCode").focus()});
   document.querySelectorAll("#taWish button").forEach(b=>b.onclick=()=>{TADD.wish=b.dataset.w==="1";taSync()});
