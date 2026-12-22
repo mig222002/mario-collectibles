@@ -5091,7 +5091,7 @@ async function wrappedShare(txt,S){const url=location.origin+location.pathname;t
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();toast("Imagen guardada ✓")}catch(_){try{await navigator.clipboard.writeText(txt+" "+url);toast("Texto copiado ✓")}catch(__){}}}
 {const b=document.getElementById("wrCta");if(b)b.onclick=openWrapped}
 /* ===== novedades desde tu última visita (se guarda una foto de la bóveda en este dispositivo) ===== */
-const SINCE_ON=false;   /* franja «Desde tu última visita»: apagada de momento (a Mario le resulta un incordio) */
+const SINCE_ON=true;
 function sinceVisit(){try{const box=document.getElementById("sinceBox");if(!box)return;if(!SINCE_ON){box.hidden=true;return}const R=TCGS.rows||[];
     const cur={t:Date.now(),n:DATA.length,p:DATA.map(d=>d.slug),c:{}};R.forEach(x=>{const k=x.variante||x.codigo;cur.c[k]=[x.wish?1:0,Math.round(tcgItemVal({x,c:TCGS.cards[k]})*100)/100]});
     let prev=null;try{prev=JSON.parse(localStorage.getItem("mc-visit")||"null")}catch(_){}
@@ -5435,7 +5435,7 @@ async function boot(){
   {const h1=decodeURIComponent((location.hash||"").slice(1));if(h1.startsWith("u/")&&UNI_BY[h1.slice(2)])state.fr=h1.slice(2)}
   renderFooter();document.body.dataset.firstPaint="1";
   try{const st=JSON.parse(sessionStorage.getItem("mc-st")||"null");if(st&&performance.getEntriesByType("navigation")[0]&&performance.getEntriesByType("navigation")[0].type==="reload"){["cat","refine","q","sort","signed"].forEach(k=>{if(st[k]!=null)state[k]=st[k]});document.body.dataset.cat=state.cat;const q=document.getElementById("search");if(q)q.value=state.q||"";if(st.tab)TCGS.filter.tab=st.tab}else VPOS={}}catch(_){}
-  renderCanal();renderVideos();renderHero();try{renderHomeNav()}catch(e){console.error(e)}renderChips();buildRefine();render();renderUniShelf();renderUniHero();setTimeout(()=>{tcgLoad().then(()=>{try{tcgHome()}catch(e){console.error(e)}if(curView==="tcg")renderTCG();sinceVisit();setTimeout(achCheck,1200)}).catch(()=>{})},1500);setTimeout(()=>{try{onbOpen()}catch(_){}},2600);try{renderNext();renderWish()}catch(e){console.error(e)}
+  renderCanal();renderVideos();renderHero();try{renderHomeNav()}catch(e){console.error(e)}renderChips();buildRefine();render();renderUniShelf();renderUniHero();setTimeout(()=>{tcgLoad().then(()=>{try{tcgHome()}catch(e){console.error(e)}if(curView==="tcg")renderTCG();sinceVisit();setTimeout(achCheck,1200)}).catch(()=>{})},1500);try{renderNext();renderWish()}catch(e){console.error(e)}
   renderNovedades();renderDay();renderTape();wireRail();applyVSel();delete document.body.dataset.firstPaint;
   observeReveal(document);
   if(spOn()&&!spIsMobile())setTimeout(()=>spSdk(),4000);
