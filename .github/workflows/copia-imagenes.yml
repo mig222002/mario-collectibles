@@ -38,4 +38,4 @@ jobs:
           if [ -d tcg ]; then git add tcg; fi
           if [ -f tcg.json ]; then git add tcg.json; fi
           if [ -f tcg-cat.json ]; then git add tcg-cat.json; fi
-          git diff --cached --quiet || (git commit -m "Copia de imágenes, fichas y cartas" && git push)
+          git diff --cached --quiet || (git commit -m "Copia de imágenes, fichas y cartas" && (git push || (git pull --rebase -X theirs origin main && git push)))

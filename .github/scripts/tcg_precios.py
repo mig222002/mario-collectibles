@@ -564,6 +564,37 @@ def main():
             h = [x for x in hist.get(clave, []) if x and x[0] != hoy]
             hist[clave] = (h + [punto])[-HIST_MAX:]
 
+    # Productos completos (mazos, cajas): todas sus cartas salen en la misma expansión de Cardmarket. Se deduce cuál es
+    # (la que aparece entre las candidatas de casi todas) y se toma esa versión, también para reimpresiones y paralelas.
+    manual = {(f["variante"] or f["codigo"]) for f in filas if f["idcm"]}
+    grupos = {}
+    for clave, carta in cartas.items():
+        if clave.endswith("~o") and carta.get("set_name") and carta.get("cand") and clave not in manual:
+            grupos.setdefault(carta["set_name"], []).append(clave)
+    for claves in grupos.values():
+        if len(claves) < 5:
+            continue
+        cuenta, con_precio = {}, {}
+        for clave in claves:
+            for e in {c.get("exp") for c in cartas[clave]["cand"] if c.get("exp")}:
+                cuenta[e] = cuenta.get(e, 0) + 1
+            for e in {c.get("exp") for c in cartas[clave]["cand"] if c.get("exp") and c.get("trend")}:
+                con_precio[e] = con_precio.get(e, 0) + 1
+        # a igualdad de apariciones, la expansión que sí tiene precios (suele haber dos por mazo)
+        exp, veces = max(cuenta.items(), key=lambda kv: (kv[1], con_precio.get(kv[0], 0))) if cuenta else (None, 0)
+        if not exp or veces < 0.6 * len(claves):
+            continue
+        for clave in claves:
+            suyas = sorted((c for c in cartas[clave]["cand"] if c.get("exp") == exp and c.get("trend")), key=lambda c: c["trend"])
+            eur = eur_de(precios.get(str(suyas[0]["id"]))) if suyas else None
+            if not eur:
+                continue
+            cartas[clave]["cm"] = {"id": suyas[0]["id"], "name": suyas[0]["name"], "auto": True, "aprox": len(suyas) > 1}
+            cartas[clave]["eur"] = eur
+            if eur.get("trend"):
+                h = [x for x in hist.get(clave, []) if x and x[0] != hoy]
+                hist[clave] = (h + [[hoy, eur["trend"], cartas[clave].get("usd")]])[-HIST_MAX:]
+
     hist = {k: v for k, v in hist.items() if k in cartas}
     usadas = {os.path.basename(c["img"]) for c in cartas.values() if c.get("img")}
     if os.path.isdir(IMG_DIR):
