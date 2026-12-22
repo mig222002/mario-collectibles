@@ -630,8 +630,9 @@ def main():
                 juego = {k: min(cands[k], key=lambda c: abs(c["id"] - piv["id"])) for k in faltan}
                 ids = [c["id"] for c in juego.values()]
                 ancho = max(ids) - min(ids)
-                if len(set(ids)) == len(ids) and (mejor is None or ancho < mejor[0]):
-                    mejor = (ancho, juego)
+                # a igual de apretados, el juego más reciente: el producto sale después que la colección original
+                if len(set(ids)) == len(ids) and (mejor is None or (ancho, -min(ids)) < (mejor[0], -mejor[2])):
+                    mejor = (ancho, juego, min(ids))
             if mejor and mejor[0] <= 4 * len(faltan):
                 for k, c in mejor[1].items():
                     poner(k, c)
