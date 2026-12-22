@@ -195,6 +195,156 @@ def copiar_imagen(clave, url, rehacer=False):
         return None
 
 
+# ---------------------------------------------------------------- fichas para compartir (tcg/c/<clave>/ + tcg/og/<clave>.jpg)
+PAG_DIR, OG_DIR = "tcg/c", "tcg/og"
+COLORES = {"Red": (229, 72, 77), "Green": (48, 164, 108), "Blue": (62, 142, 239), "Purple": (142, 78, 198),
+           "Black": (111, 110, 119), "Yellow": (245, 217, 10)}
+
+
+def slug_de(clave):
+    return re.sub(r"[^A-Za-z0-9_-]", "_", clave)
+
+
+def nombre_de(carta, fila):
+    """Nombre limpio y versión, igual que tcgNm() en la web."""
+    n, sub = (carta.get("name") or fila["codigo"]).strip(), carta.get("sub") or ""
+    for _ in range(4):
+        m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", n)
+        if m:
+            n = m.group(1).strip()
+            if not re.fullmatch(r"\d{1,3}", m.group(2)) and not sub:
+                sub = m.group(2).strip()
+        elif re.search(r"\s*-\s*[A-Z]{1,4}\d{0,2}-\d{1,3}\s*$", n):
+            n = re.sub(r"\s*-\s*[A-Z]{1,4}\d{0,2}-\d{1,3}\s*$", "", n).strip()
+        else:
+            break
+    if not sub and carta.get("own"):
+        sub = fila.get("notas") or "Versión alternativa"
+    return n or fila["codigo"], sub
+
+
+def linea_de(carta, fila, sub):
+    coleccion = carta.get("set_name") or ""
+    return " · ".join(x for x in (fila["codigo"], coleccion if coleccion != sub else "", carta.get("rarity") or "") if x)
+
+
+def crear_og(carta, fila, destino, cfg, ci):
+    from PIL import ImageDraw
+    W, H = 1200, 630
+    VOID, GOLD, TEXTO, GRIS = ci.VOID, ci.GOLD, ci.TEXTO, ci.GRIS
+    color = COLORES.get(re.split(r"[/\s]+", carta.get("color") or "")[0], GOLD)
+    lienzo = Image.new("RGB", (W, H), VOID)
+    d = ImageDraw.Draw(lienzo)
+    for i in range(0, 420, 4):                           # resplandor suave del color de la carta tras la imagen
+        a = (i / 420) ** 2 * 0.30
+        d.ellipse([930 - 520 + i, H // 2 - 520 + i, 930 + 520 - i, H // 2 + 520 - i],
+                  fill=tuple(int(VOID[k] + (color[k] - VOID[k]) * a) for k in range(3)))
+    foto = Image.open(carta["img"]).convert("RGBA")
+    foto.thumbnail((400, 550), Image.LANCZOS)
+    mascara = Image.new("L", foto.size, 0)
+    ImageDraw.Draw(mascara).rounded_rectangle([0, 0, foto.width - 1, foto.height - 1], radius=18, fill=255)
+    x0, y0 = 930 - foto.width // 2, H // 2 - foto.height // 2
+    d.rounded_rectangle([x0 - 6, y0 - 6, x0 + foto.width + 5, y0 + foto.height + 5], radius=23, outline=GOLD, width=2)
+    lienzo.paste(foto, (x0, y0), Image.composite(foto.getchannel("A"), mascara, mascara))
+    ancho = x0 - 70 - 50
+    d.rectangle([0, 0, 10, H], fill=GOLD)
+    f_marca = ci.fuente("space-mono", 700, 26)
+    d.text((70, 62), (cfg["name"] + " · TCG").upper(), font=f_marca, fill=GOLD)
+    nombre, sub = nombre_de(carta, fila)
+    for px in (78, 66, 56, 48):
+        f_tit = ci.fuente("bricolage-grotesque", 700, px)
+        lineas = ci.partir(d, nombre, f_tit, ancho, 3)
+        if len(ci.partir(d, nombre, f_tit, ancho, 99)) <= 3:
+            break
+    y = 160
+    for linea in lineas:
+        d.text((70, y), linea, font=f_tit, fill=TEXTO)
+        y += int(px * 1.12)
+    y += 20
+    d.rectangle([70, y, 150, y + 5], fill=color)
+    y += 30
+    f_sub = ci.fuente("instrument-sans", 500, 30)
+    for texto, tinta in ((sub, TEXTO), (linea_de(carta, fila, sub), GRIS)):
+        for linea in ci.partir(d, texto, f_sub, ancho, 2) if texto else []:
+            d.text((70, y), linea, font=f_sub, fill=tinta)
+            y += 40
+    if re.match(r"dese", fila.get("estado") or "", re.I):
+        d.text((70, H - 104), "EN MI LISTA DE DESEOS", font=f_marca, fill=ci.GOLD_HI)
+    d.text((70, H - 62), re.sub(r"^https?://|/$", "", cfg["url"]), font=ci.fuente("space-mono", 400, 22), fill=GRIS)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    lienzo.save(destino, "JPEG", quality=82, optimize=True, progressive=True)
+
+
+def pagina(carta, fila, og, cfg, slug):
+    import html
+    e = html.escape
+    nombre, sub = nombre_de(carta, fila)
+    destino, propia = f'{cfg["url"]}#c/{slug}', f'{cfg["url"]}{PAG_DIR}/{slug}/'
+    titulo = nombre + (f" ({sub})" if sub else "")
+    desc = linea_de(carta, fila, sub) + f'. Carta de One Piece TCG en {cfg["name"]}.'
+    return f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(titulo)} — {e(cfg["name"])}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(propia)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{e(cfg["name"])}">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(propia)}">
+<meta property="og:image" content="{e(cfg["url"] + og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(titulo)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(cfg["url"] + og)}">
+<meta http-equiv="refresh" content="0;url={e(destino)}">
+<script>location.replace({json.dumps(destino)})</script>
+<style>body{{background:#0B0B0D;color:#F0D48A;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}}a{{color:#D4AF37}}</style>
+</head><body><p><a href="{e(destino)}">{e(titulo)}</a></p></body></html>
+"""
+
+
+def fichas(cartas, filas, viejas):
+    """Una página con vista previa por carta. La imagen solo se rehace si cambian el nombre, la versión o la foto."""
+    import hashlib, shutil
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import copia_imagenes as ci
+    cfg = ci.leer_config()
+    if not cfg["url"]:
+        return
+    slugs, nuevas = set(), 0
+    for f in filas:
+        clave = f["variante"] or f["codigo"]
+        carta, slug = cartas.get(clave), slug_de(clave)
+        if not carta or slug in slugs:
+            continue
+        slugs.add(slug)
+        og = "og-image.jpg"
+        if carta.get("img") and os.path.exists(carta["img"]):
+            ruta = f"{OG_DIR}/{slug}.jpg"
+            firma = hashlib.md5(json.dumps([nombre_de(carta, f), linea_de(carta, f, ""), carta.get("color"), carta["img"], carta.get("img_of"),
+                                            os.path.getsize(carta["img"]), bool(re.match(r"dese", f.get("estado") or "", re.I))],
+                                           ensure_ascii=False).encode()).hexdigest()[:10]
+            try:
+                if not os.path.exists(ruta) or (viejas.get(clave) or {}).get("ogs") != firma:
+                    crear_og(carta, f, ruta, cfg, ci)
+                    nuevas += 1
+                carta["ogs"] = firma
+                og = f"{ruta}?{firma}"
+            except Exception as e:  # noqa: BLE001
+                print("  ✗ vista previa", clave, type(e).__name__, e)
+        os.makedirs(f"{PAG_DIR}/{slug}", exist_ok=True)
+        ci.escribir_si_cambia(f"{PAG_DIR}/{slug}/index.html", pagina(carta, f, og, cfg, slug))
+    for carpeta, vale, borra in ((PAG_DIR, lambda n: n in slugs, shutil.rmtree), (OG_DIR, lambda n: n[:-4] in slugs, os.remove)):
+        for n in (os.listdir(carpeta) if os.path.isdir(carpeta) else []):
+            if not vale(n):
+                borra(os.path.join(carpeta, n))
+    print(f"TCG: {len(slugs)} fichas para compartir · {nuevas} vistas previas nuevas")
+
+
 # ---------------------------------------------------------------- Cardmarket
 def lista_de(j, *claves):
     """La lista de elementos de un archivo de Cardmarket, se llame como se llame la clave."""
@@ -414,6 +564,11 @@ def main():
         for fichero in os.listdir(IMG_DIR):
             if fichero not in usadas and os.path.isfile(os.path.join(IMG_DIR, fichero)):
                 os.remove(os.path.join(IMG_DIR, fichero))
+
+    try:
+        fichas(cartas, filas, viejas)
+    except Exception as e:  # noqa: BLE001
+        print("TCG: las fichas para compartir han fallado:", type(e).__name__, e)
 
     DEBUG.update({"filas": len(filas), "cartas": len(cartas), "sin_datos": sin_datos,
                   "con_eur": sum(1 for c in cartas.values() if c.get("eur")),

@@ -2996,6 +2996,7 @@ window.addEventListener("popstate",()=>{const hs=decodeURIComponent((location.ha
   if(_backClose){_backClose=false;return}
   {const ov=document.getElementById("overlay"),tg=hs.startsWith("u/")||hs==="coleccion"?"coleccion":(hs||"home");
     if(ov.classList.contains("open")&&!hs.startsWith("p/")&&tg===curView&&!(hs.startsWith("u/")&&hs.slice(2)!==state.fr)){closeModal({fromPop:true});return}}
+  if(hs.startsWith("c/")){history.replaceState(null,"",hashFor("tcg"));applyView("tcg");tcgDeep(hs.slice(2));return}
   if(hs.startsWith("p/")){const d=BY_SLUG[hs.slice(2)];if(d){openModal(d,undefined,true);return}}
   if(document.getElementById("overlay").classList.contains("open"))closeModal({fromPop:true});
   if(hs.startsWith("u/")||hs==="coleccion"){const u=hs.startsWith("u/")?hs.slice(2):"";if(u!==state.fr){state.fr=UNI_BY[u]?u:"";uniSync(true)}applyView("coleccion");return}
@@ -5015,7 +5016,7 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
       ${st.length?`<div class="tcm-stats">${st.map(f=>`<div><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>`:""}
       ${txt?`<div class="tcm-text"><small>Efecto</small><p>${txt}</p></div>`:""}
       <div class="tcm-facts">${[["Cantidad",x.wish&&x.cantidad<2?"":x.cantidad],["Idioma",x.idioma],["Estado",x.wish?"":x.estado],["Notas",x.notas,1]].filter(f=>f[1]).map(f=>`<div${f[2]?' class="w"':""}><small>${f[0]}</small><b>${esc(String(f[1]))}</b></div>`).join("")}</div>
-      <div class="tcm-act"><a class="x-btn" target="_blank" rel="noopener" href="https://www.cardmarket.com/es/OnePiece/Products/Search?searchString=${encodeURIComponent(x.codigo)}">Ver en Cardmarket ↗</a>
+      <div class="tcm-act"><a class="x-btn" target="_blank" rel="noopener" href="https://www.cardmarket.com/es/OnePiece/Products/Search?searchString=${encodeURIComponent(x.codigo)}">Ver en Cardmarket ↗</a><button type="button" class="x-btn ghost" id="tcmShare">Compartir</button>
         ${OWNER&&x.wish?`<button type="button" class="x-btn main" id="tcmGot">¡Ya la tengo!</button>`:""}${OWNER?`<button type="button" class="x-btn ghost" id="tcmDel">${x.wish?"Quitar de la lista":"Quitar de mi carpeta"}</button>`:""}</div>
       ${OWNER&&cand.length&&(!cm||cm.auto)?`<div class="tcm-match"><small>${cm?"He elegido la versión de Cardmarket que más se parece en precio. Si no es la tuya, cámbiala:":"¿Cuál es tu carta en Cardmarket? Elige para tener su precio en €:"}</small><select id="tcmCm">${cm?"":`<option value="">— elegir —</option>`}${cand.map(o=>`<option value="${o.id}"${cm&&String(cm.id)===String(o.id)?" selected":""}>${esc(o.name)}${o.exp?` · exp ${o.exp}`:""}${o.trend?` · ${fmtE(o.trend)}`:""}</option>`).join("")}</select></div>`:""}
       ${OWNER&&cm&&!cm.auto?`<p class="tcm-cm">Cardmarket: <b>${esc(cm.name||("#"+cm.id))}</b></p>`:""}
@@ -5023,7 +5024,7 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
   ov.hidden=false;document.body.style.overflow="hidden";
   const card=document.getElementById("tcmCard");if(card){tcgTilt(card,16,18);card.onclick=()=>box.classList.toggle("zoom")}
   const pv=document.getElementById("tcmPrev"),nx=document.getElementById("tcmNext");if(pv)pv.onclick=()=>tcgStep(-1);if(nx)nx.onclick=()=>tcgStep(1);box.scrollTop=0;
-  const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);const got=document.getElementById("tcmGot");if(got)got.onclick=()=>{got.disabled=true;tcgGot(x).finally(()=>got.disabled=false)};
+  const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);{const sh=document.getElementById("tcmShare");if(sh)sh.onclick=()=>tcgShare(k,x)}const got=document.getElementById("tcmGot");if(got)got.onclick=()=>{got.disabled=true;tcgGot(x).finally(()=>got.disabled=false)};
   const sel=document.getElementById("tcmCm");if(sel)sel.onchange=()=>sel.value&&tcgSetCm(x,sel.value);
   /* entrada de la carta: vuela desde su hueco de la carpeta, o entra de lado al pasar de una a otra (solo transform y opacity) */
   if(card&&card.animate&&from!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const E="cubic-bezier(.2,.8,.2,1)";
@@ -5032,6 +5033,13 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
     else if(from.getBoundingClientRect){const a=from.getBoundingClientRect(),b=card.getBoundingClientRect();
       if(a.width&&b.width&&a.bottom>0&&a.top<innerHeight){card.style.animation="none";
         card.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width}) rotateY(0deg)`,offset:0},{transform:"translate(0,0) scale(1.03) rotateY(-12deg)",offset:.72},{transform:"none",offset:1}],{duration:460,easing:E})}}}}
+/* ficha compartible: tcg/c/<clave>/ (con vista previa para WhatsApp, X, Telegram…) y enlace directo #c/<clave> */
+const tcgSlug=k=>String(k).replace(/[^A-Za-z0-9_-]/g,"_");
+const tcgShareUrl=k=>location.protocol==="https:"?new URL("tcg/c/"+tcgSlug(k)+"/",new URL(".",location.href)).href:location.origin+location.pathname+"#c/"+tcgSlug(k);
+async function tcgShare(k,x){const c=TCGS.cards[k],nm=tcgNm(c,x),t=nm.n+(nm.sub?` (${nm.sub})`:""),url=tcgShareUrl(k);
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title:t,text:t+" · "+SITE.name,url});return}catch(_){}}
+  try{await navigator.clipboard.writeText(url);toast("Enlace copiado ✓")}catch(_){prompt("Copia el enlace:",url)}}
+async function tcgDeep(slug){try{await tcgLoad();const x=TCGS.rows.find(r=>tcgSlug(r.variante||r.codigo)===slug);if(!x)return;TCGS.filter.tab=x.wish?"deseos":"carpeta";await renderTCG();openTcgCard(x.variante||x.codigo,x.row)}catch(e){console.error(e)}}
 function tcgStep(d){const O=TCGS.order||[];if(O.length<2||TCGS.cur==null||TCGS.cur<0)return;const n=O[(TCGS.cur+d+O.length)%O.length];try{sfx&&sfx("tick")}catch(_){}openTcgCard(n.k,n.row,d)}
 function closeTcgCard(){document.getElementById("tcgOv").hidden=true;document.body.style.overflow=""}
 /* ---------- añadir carta (dueño) ---------- */
@@ -5138,7 +5146,7 @@ async function tcgSetCm(x,id){try{const rows=await sheetValues(TCG.sheet);const 
 async function boot(){
   try{await spCallback()}catch(_){}
   const _sp=splashStart();
-  {const h0=decodeURIComponent((location.hash||"").slice(1));if(!h0.startsWith("p/"))applyViewNow(h0.startsWith("u/")?"coleccion":VIEWS.includes(h0)?h0:"home")}
+  {const h0=decodeURIComponent((location.hash||"").slice(1));if(!h0.startsWith("p/"))applyViewNow(h0.startsWith("u/")?"coleccion":h0.startsWith("c/")?"tcg":VIEWS.includes(h0)?h0:"home")}
   const params=new URLSearchParams(location.search);
   setOwner(!!gToken()&&params.get("pub")!=="1");
   DATA_SRC=DATA_URL;
@@ -5160,6 +5168,7 @@ async function boot(){
   const hs=decodeURIComponent((location.hash||"").slice(1));
   if(hs==="mantenedor"||hs==="acceso"){history.replaceState(null,"",hashFor("home"));setTimeout(gLogin,400)}
   if(hs.startsWith("p/")&&BY_SLUG[hs.slice(2)]){history.replaceState(null,"",hashFor("coleccion"));applyView("coleccion");openModal(BY_SLUG[hs.slice(2)],pageList)}
+  else if(hs.startsWith("c/")){applyView("tcg");history.replaceState(null,"",hashFor("tcg"));tcgDeep(hs.slice(2))}
   else if(hs.startsWith("u/")){uniSync(true);applyView("coleccion");history.replaceState(null,"",hashFor("coleccion"))}
   else{applyView(hs||"home");history.replaceState(null,"",hashFor(curView))}
 }

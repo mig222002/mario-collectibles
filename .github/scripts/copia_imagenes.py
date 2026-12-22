@@ -272,8 +272,8 @@ def pagina_404(cfg):
 <meta name="robots" content="noindex">
 <title>{html.escape(cfg["name"])}</title>
 <script>
-(function(){{var base={json.dumps(cfg["url"])},m=location.pathname.match(/\\/p\\/([a-z0-9-]+)\\/?$/);
-location.replace(m?base+"#p/"+m[1]:base)}})();
+(function(){{var base={json.dumps(cfg["url"])},m=location.pathname.match(/\\/p\\/([a-z0-9-]+)\\/?$/),c=location.pathname.match(/\\/tcg\\/c\\/([A-Za-z0-9_-]+)\\/?$/);
+location.replace(m?base+"#p/"+m[1]:c?base+"#c/"+c[1]:base)}})();
 </script>
 <style>body{{background:#0B0B0D;color:#F0D48A;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}}a{{color:#D4AF37}}</style>
 </head><body><p><a href="{html.escape(cfg["url"])}">{html.escape(cfg["name"])}</a></p></body></html>
