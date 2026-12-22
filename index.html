@@ -101,7 +101,8 @@ body[data-cat="Figuras y Réplicas"] #ambient::before{opacity:.55;background:
 .emblem{position:relative;z-index:1;width:60%;filter:drop-shadow(0 4px 18px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(var(--gold-rgb),.3))}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
-.wm-orbe{width:auto!important;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:clamp(52px,15vw,92px);line-height:1;letter-spacing:-.04em;color:var(--text)}.wm-orbe span:first-child{margin-right:.22em}.wm-orbe img{height:.8em;width:auto;margin:.05em .02em 0 0;filter:var(--logo-filter)}
+.wm-orbe{width:auto!important;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:clamp(52px,15vw,92px);line-height:1;letter-spacing:-.04em;color:var(--text)}.wm-orbe span:first-child{margin-right:.22em}.wm-by{font-family:var(--mono);font-size:clamp(10px,2.8vw,13px);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center;margin:10px 0 2px;padding-left:.34em}
+.wm-orbe img{height:.8em;width:auto;margin:.05em .02em 0 0;filter:var(--logo-filter)}
 .wm-text{width:auto!important;font-family:var(--sten);font-size:clamp(40px,9vw,84px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;text-align:center;background:linear-gradient(180deg,var(--gold-lt),var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:min(760px,92vw)}
 .wordmark{width:min(360px,78vw);margin:14px auto 0;filter:drop-shadow(0 6px 26px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(var(--gold-rgb),.18));animation:rise .8s .12s both}
 .hero-tag{margin-top:6px;color:var(--muted);font-size:15px;max-width:54ch;margin-inline:auto;animation:rise .8s .1s both}
@@ -2700,7 +2701,7 @@ function applyOverrides(){DATA.forEach(d=>{const o=overrides[keyOf(d)];if(o)["im
 
 /* logos */
 if(typeof EMBLEM!=="undefined"){document.getElementById("navLogo").src=EMBLEM;{const tl=document.getElementById("tabLogoImg");if(tl)tl.src=EMBLEM}document.getElementById("emblem").src=EMBLEM;
-  {const w=document.getElementById("wordmark"),h=document.createElement("h1");h.className="wordmark wm-orbe";h.id="wordmark";h.setAttribute("aria-label",SITE.name);h.innerHTML='<span>El</span><img alt="" src="'+EMBLEM+'"><span>rbe</span>';w.replaceWith(h)}}
+  {const w=document.getElementById("wordmark"),h=document.createElement("h1");h.className="wordmark wm-orbe";h.id="wordmark";h.setAttribute("aria-label",SITE.name);h.innerHTML='<span>El</span><img alt="" src="'+EMBLEM+'"><span>rbe</span>';w.replaceWith(h);if(SITE.channel){const b=document.createElement("div");b.className="wm-by";b.textContent="by "+SITE.channel;h.after(b)}}}
 
 /* ===== CANAL ===== */
 function ytId(v){if(!v)return"";if(/^[\w-]{11}$/.test(v))return v;const m=v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:""}

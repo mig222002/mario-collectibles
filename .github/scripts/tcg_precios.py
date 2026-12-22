@@ -595,6 +595,47 @@ def main():
                 h = [x for x in hist.get(clave, []) if x and x[0] != hoy]
                 hist[clave] = (h + [[hoy, eur["trend"], cartas[clave].get("usd")]])[-HIST_MAX:]
 
+    # Lo que quede sin precio en un producto: Cardmarket da de alta las cartas de un mismo producto seguidas, con
+    # identificadores casi consecutivos. Se toma la candidata pegada a las ya casadas del producto o, si no hay ninguna
+    # (cajas de dos o tres cartas), el juego de candidatas más apretado. Va marcada como aproximada.
+    def poner(clave, c):
+        eur = eur_de(precios.get(str(c["id"])))
+        if not eur:
+            return
+        cartas[clave]["cm"] = {"id": c["id"], "name": c["name"], "auto": True, "aprox": True}
+        cartas[clave]["eur"] = eur
+        if eur.get("trend"):
+            h = [x for x in hist.get(clave, []) if x and x[0] != hoy]
+            hist[clave] = (h + [[hoy, eur["trend"], cartas[clave].get("usd")]])[-HIST_MAX:]
+    todos = {}
+    for clave, carta in cartas.items():
+        if clave.endswith("~o") and carta.get("set_name"):
+            todos.setdefault(carta["set_name"], []).append(clave)
+    for claves in todos.values():
+        faltan = [k for k in claves if not cartas[k].get("eur") and k not in manual
+                  and any(c.get("trend") for c in cartas[k].get("cand") or [])]
+        if not faltan:
+            continue
+        cands = {k: [c for c in cartas[k]["cand"] if c.get("trend")] for k in faltan}
+        anclas = [cartas[k]["cm"]["id"] for k in claves if cartas[k].get("eur") and (cartas[k].get("cm") or {}).get("id")]
+        if anclas:
+            lo, hi = min(anclas), max(anclas)
+            for k in faltan:
+                c = min(cands[k], key=lambda c: max(lo - c["id"], c["id"] - hi, 0))
+                if max(lo - c["id"], c["id"] - hi, 0) <= 40 and c["id"] not in anclas:
+                    poner(k, c)
+        elif len(faltan) >= 2 and len(faltan) == len(claves):
+            mejor = None
+            for piv in cands[faltan[0]]:
+                juego = {k: min(cands[k], key=lambda c: abs(c["id"] - piv["id"])) for k in faltan}
+                ids = [c["id"] for c in juego.values()]
+                ancho = max(ids) - min(ids)
+                if len(set(ids)) == len(ids) and (mejor is None or ancho < mejor[0]):
+                    mejor = (ancho, juego)
+            if mejor and mejor[0] <= 4 * len(faltan):
+                for k, c in mejor[1].items():
+                    poner(k, c)
+
     hist = {k: v for k, v in hist.items() if k in cartas}
     usadas = {os.path.basename(c["img"]) for c in cartas.values() if c.get("img")}
     if os.path.isdir(IMG_DIR):
