@@ -2279,6 +2279,7 @@ body.public .foot .priv-only{display:none}
    Para que otra persona tenga su propia copia, basta con cambiar estos valores (ver PLANTILLA.md). */
 const SITE = {
   name: "El Orbe",                                   // nombre de la colección (cabecera, pie, imágenes que se comparten)
+  channel: "Mario Collectibles",                                 // nombre del canal y de la colección (sección de YouTube, bienvenida)
   owner: "Mario",                                               // nombre del dueño (saludo al entrar)
   url: "https://mig222002.github.io/mario-collectibles/",       // dirección pública de la web (con / al final)
   contact: "https://www.instagram.com/mariocollectibles/",      // enlace para que te escriban (sección «Lo que busco»)
@@ -2707,7 +2708,7 @@ function applySite(){const N=SITE.name;
   [["navLang",LANG==="en"?"ES":"EN"],["footLang",LANG==="en"?"Ver en español":"View in English"]].forEach(([i,t])=>{const b=document.getElementById(i);if(b&&!b._w){b._w=1;b.textContent=t;b.onclick=()=>setLang(LANG==="en"?"es":"en")}});
   document.querySelectorAll(".nav-brand b,.f2-brand b,.vit-brand span").forEach(e=>{if(e.textContent!==N.toUpperCase())e.textContent=N.toUpperCase()});
   ["navLogo","emblem","wordmark"].forEach(i=>{const e=document.getElementById(i);if(e&&e.alt!==N)e.alt=N});
-  const t=document.querySelector("#view-canal .canal-head .sec-title");if(t&&t.textContent!==N+" en YouTube")t.textContent=N+" en YouTube";
+  const t=document.querySelector("#view-canal .canal-head .sec-title");{const C=(SITE.channel||N)+" en YouTube";if(t&&t.textContent!==C)t.textContent=C}
   const w=document.getElementById("wishIg");if(w&&SITE.contact)w.href=SITE.contact;else if(w)w.hidden=true;
   const noYT=!CHANNEL.url&&!(typeof ALL_VIDEOS!=="undefined"&&ALL_VIDEOS.length);document.body.classList.toggle("no-yt",noYT);
   if(!CHANNEL.url)document.body.classList.add("no-yt-link");
@@ -5081,7 +5082,7 @@ function storyClose(){const ov=document.getElementById("story");if(ov.hidden)ret
 function onbOpen(force){try{if(!force&&(localStorage.getItem("mc-onb")||OWNER))return;localStorage.setItem("mc-onb","1")}catch(_){if(!force)return}
   if(!force&&(document.body.style.overflow==="hidden"||curView!=="home"))return;const I=v=>{const a=secLink(v);return a?a.querySelector("svg").outerHTML:""};
   STORY.skip=true;storyOpen([
-    {k:"Bienvenido",t:"Este es El Orbe de "+SITE.name,p:"Aquí está toda la colección: figuras, réplicas, cómics, mangas, piezas firmadas y cartas, cada una con su ficha y sus fotos.",ic:`<img src="${EMBLEM}" alt="">`},
+    {k:"Bienvenido",t:"Este es El Orbe de "+(SITE.channel||SITE.owner),p:"Aquí está toda la colección: figuras, réplicas, cómics, mangas, piezas firmadas y cartas, cada una con su ficha y sus fotos.",ic:`<img src="${EMBLEM}" alt="">`},
     {k:"Explora",t:"Ocho secciones, cada una con su color",p:innerWidth<=640?"Abajo tienes las principales. Pulsa el emblema del centro para ver el resto, o desliza a los lados para pasar de una a otra.":"Arriba tienes todas las secciones: colección, personajes, firmas, cartas, estadísticas, vídeos y el canal.",ic:I("coleccion"),c:SEC_COL.coleccion},
     {k:"Hazla tuya",t:"Busca, cambia el tema e instálala",p:"La lupa busca en todo a la vez. En Ajustes eliges tema, sonidos e idioma, y puedes instalarla como app para tenerla siempre a mano, también sin conexión.",ic:I("stats"),c:SEC_COL.stats,end:"Empezar"}])}
 /* resumen del año */
