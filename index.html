@@ -1472,6 +1472,34 @@ html{overscroll-behavior-y:contain}
 .fw-empty::before,.tcg-none::before,.gs-none::before{content:"";display:block;width:52px;height:52px;margin:0 auto 12px;background:var(--sec,var(--gold));opacity:.5;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4z'/%3E%3Cpath d='M3 8v8l9 4 9-4V8M12 12v8'/%3E%3Cpath d='M17.500 2.500v3M16 4h3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4z'/%3E%3Cpath d='M3 8v8l9 4 9-4V8M12 12v8'/%3E%3Cpath d='M17.500 2.500v3M16 4h3'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(max-width:640px){#navTheme{display:none}}
+.stat-val{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:16px 18px;margin:-10px 0 22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.stat-val[hidden]{display:none}.stat-val small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.stat-val b{display:block;font-family:var(--disp);font-size:26px;margin:4px 0}
+.stat-val em{font-style:normal;font-family:var(--mono);font-size:12px}.stat-val em.up,.sn-c em.up{color:#58d6a0}.stat-val em.down,.sn-c em.down{color:#ff7d7d}.stat-val svg{width:100%;height:70px}
+.wr-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 26px;padding:18px 20px;border-radius:20px;border:1px solid rgba(var(--gold-rgb),.4);background:linear-gradient(120deg,rgba(var(--gold-rgb),.16),var(--panel) 60%);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.wr-cta small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}.wr-cta b{display:block;font-family:var(--disp);font-size:22px;margin:4px 0}.wr-cta em{font-style:normal;font-size:13px;color:var(--muted)}
+.wr-cta i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1400;font-style:normal;font-size:14px;padding-left:3px}
+.since{margin:22px 0 0;padding:14px 14px 12px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel))}.since[hidden]{display:none}
+.sn-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.sn-h small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}.sn-h b{display:block;font-size:14.5px;margin-top:3px}
+.sn-h button{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.sn-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.sn-row::-webkit-scrollbar{display:none}
+.sn-c{flex:none;display:flex;align-items:center;gap:10px;max-width:250px;padding:7px 12px 7px 7px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sn-t{flex:none;width:42px;height:42px;border-radius:9px;background:#141418 center/cover no-repeat;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.sn-t.card{height:56px;border-radius:5px}
+.sn-c small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}.sn-c b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}.sn-c em{font-style:normal;font-family:var(--mono);font-size:11px}
+.ach-pop{position:fixed;width:max-content;left:50%;top:calc(76px + env(safe-area-inset-top));z-index:420;transform:translate(-50%,-140%);opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s;max-width:calc(100vw - 28px);cursor:pointer;box-shadow:0 24px 60px rgba(0,0,0,.6);align-items:center}
+.ach-pop[hidden]{display:none}.ach-pop.on{transform:translate(-50%,0);opacity:1}.ach-pop small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}.ach-pop b{display:block;font-size:15px;margin:2px 0}.ach-pop span{font-size:12px;color:var(--muted)}
+.story{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(3,3,5,.94);animation:xfade .25s ease}.story[hidden]{display:none}
+.sy-in{position:relative;width:min(440px,100%);height:min(780px,100dvh);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 26px calc(22px + env(safe-area-inset-bottom));overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--sc) 26%,transparent),transparent 70%),linear-gradient(180deg,#141418,#0b0b0d)}
+@media(min-width:641px){.sy-in{border-radius:28px;border:1px solid var(--line)}}
+.sy-bars{display:flex;gap:5px}.sy-bars i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.18)}.sy-bars i.d,.sy-bars i.c{background:var(--sc)}
+.sy-x{position:absolute;top:calc(30px + env(safe-area-inset-top));right:18px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--text);font-size:20px;cursor:pointer}
+.sy-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:0;position:relative;z-index:1;pointer-events:none}
+.sy-body small{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sc)}.sy-body h3{font-family:var(--disp);font-size:clamp(28px,7vw,38px);line-height:1.08;margin:0}.sy-body p{font-size:16px;line-height:1.5;color:#c9c5ba;margin:0}
+.sy-big{font-family:var(--disp);font-weight:800;font-size:clamp(72px,24vw,120px);line-height:.95;letter-spacing:-.03em;color:var(--sc)}
+.sy-ic{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 16%,transparent);border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);color:var(--sc);margin-bottom:12px}.sy-ic svg,.sy-ic img{width:50px;height:50px}
+.sy-img{width:min(62%,230px);aspect-ratio:1;border-radius:22px;overflow:hidden;border:1px solid color-mix(in srgb,var(--sc) 50%,transparent);margin-bottom:12px;background:#141418}.sy-img.card{aspect-ratio:63/88;width:min(46%,170px);border-radius:12px}.sy-img img{width:100%;height:100%;object-fit:cover}
+.sy-body ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.sy-body li{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14px}.sy-body li span{color:#c9c5ba}.sy-body li b{text-align:right}
+.sy-nav{position:absolute;top:70px;bottom:96px;width:34%;border:0;background:none;cursor:pointer;z-index:0}.sy-prev{left:0}.sy-next{right:0;width:66%}
+.sy-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px}.sy-foot .main{flex:1}
 .toast.act{pointer-events:auto;padding-right:8px}.toast-b{margin-left:8px;font:inherit;font-weight:700;color:#1a1400;background:var(--gold);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .tcg-mov{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.tcg-mov small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .tm-c{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:12.5px;cursor:pointer}
@@ -1915,7 +1943,7 @@ body.public .foot .priv-only{display:none}
     </div>
   </div></header>
 
-  <div class="wrap"><div class="hnav" id="homeNav"></div></div>
+  <div class="wrap"><div class="since" id="sinceBox" hidden></div><div class="hnav" id="homeNav"></div></div>
 
   <div class="sigtape" id="sigTape" hidden><div class="st-track" id="stTrack"></div></div>
 
@@ -2007,6 +2035,8 @@ body.public .foot .priv-only{display:none}
     <div class="eyebrow">Estadísticas</div>
     <h2 class="sec-title" style="margin-bottom:18px">La bóveda en números</h2>
     <div class="kpis" id="statKpis"></div>
+    <div class="stat-val" id="statVal" hidden></div>
+    <button type="button" class="wr-cta" id="wrCta"><span><small>Resumen del año</small><b>Tu año en la bóveda</b><em>Piezas, firmas, cartas y logros, en formato historia y listo para compartir.</em></span><i>▶</i></button>
     <div class="stat-grid" id="statGrid"></div>
     <div id="statTcg" hidden><div class="block-head" style="margin-top:44px"><div><div class="eyebrow" style="margin:0">Cartas TCG</div><p class="stat-note">La carpeta de One Piece Card Game, con su precio de mercado.</p></div><button type="button" class="x-btn" id="statTcgGo">Abrir la carpeta</button></div><div id="statTcgBox"></div></div>
     <div class="block-head" style="margin-top:44px"><div><div class="eyebrow" style="margin:0">Logros</div><p class="stat-note" id="achNote"></p></div></div>
@@ -2154,6 +2184,8 @@ body.public .foot .priv-only{display:none}
       <label class="ta-w"><span>Notas</span><input id="taNotes" placeholder="opcional: de dónde la sacaste, PSA 10…"></label>
       <label class="ta-w" id="taImgL" hidden><span>Enlace de la imagen de tu versión</span><input id="taImg" type="url" inputmode="url" placeholder="https://… (clic derecho sobre la imagen → Copiar dirección de la imagen)"></label>
     </div></div></div></div>
+<div class="ach-pop" id="achPop" role="status" hidden></div>
+<div class="story" id="story" role="dialog" aria-modal="true" hidden><div class="sy-in"><div class="sy-bars" id="syBars"></div><button type="button" class="sy-x" id="syX" aria-label="Cerrar">×</button><div class="sy-body" id="syBody"></div><button type="button" class="sy-nav sy-prev" id="syPrev" aria-label="Anterior"></button><button type="button" class="sy-nav sy-next" id="syNext" aria-label="Siguiente"></button><div class="sy-foot" id="syFoot"></div></div></div>
 <div class="x-ov" id="setOv" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><div class="x-box set-box"><div class="x-head"><div><h3 id="setT">Ajustes</h3><p>Se guardan en este dispositivo</p></div><button type="button" class="x-x" id="setX" aria-label="Cerrar">×</button></div><div class="x-body"></div></div></div>
 <div class="x-ov" id="tsOv" role="dialog" aria-modal="true" aria-labelledby="tsTitle" hidden><div class="x-box"><div class="x-head"><div><h3 id="tsTitle"></h3><p id="tsSub"></p></div><button type="button" class="x-x" id="tsX" aria-label="Cerrar">×</button></div><div class="x-body" id="tsBody"></div></div></div>
 <div class="x-ov tq-ov" id="tqOv" role="dialog" aria-modal="true" aria-labelledby="tqT" hidden><div class="tq"><button type="button" class="x-x" id="tqX" aria-label="Cerrar">×</button><h3 id="tqT"></h3><p id="tqS"></p>
@@ -2317,7 +2349,7 @@ Object.assign(I18N,{"Descubre toda la colección en":"Discover the whole collect
 Object.assign(I18N,{"TCG · One Piece Card Game":"TCG · One Piece Card Game","Mi carpeta de cartas":"My card binder",
   "Las cartas de One Piece que más me gustan, con su precio de mercado actualizado cada día.":"My favourite One Piece cards, with their market price updated every day.",
   "Cartas":"Cards","Valor Cardmarket":"Cardmarket value","Valor TCGplayer":"TCGplayer value","La joya de la carpeta":"The binder's gem","Más valiosas":"Most valuable","Por código":"By code","Recientes":"Recent",
-  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Ajustes":"Settings","Tema":"Theme","Idioma":"Language","Experiencia":"Experience","Datos":"Data","Animaciones":"Animations","Gestos":"Gestures","Actualizar ahora":"Refresh now","Instalar la app":"Install the app","Progreso por colección":"Set progress","Últimos 30 días":"Last 30 days","Deshacer":"Undo","Me faltan":"Missing","Tengo":"Owned","Todas":"All","Cantidad":"Quantity","Lo que cuesta tu lista de deseos":"What your wishlist costs","El deseo más caro":"The priciest wish","¡Ya la tengo!":"Got it!","Quitar de la lista":"Remove from list","Una carta":"One card","Mazo o caja":"Deck or box","La tengo":"I own it","La quiero":"I want it","Tu lista de deseos está vacía":"Your wishlist is empty","Ir a":"Go to","Piezas, personajes, firmas, cartas, vídeos…":"Pieces, characters, signatures, cards, videos…","Buscar en toda la bóveda":"Search the whole vault","Una pieza de la selección":"A piece from the selection","La Colección":"The Collection","El salón de la fama":"The hall of fame","La bóveda en números":"The vault in numbers","Todos los vídeos":"All videos","{n} piezas firmadas":"{n} signed pieces","{n} cartas":"{n} cards","{n} vídeos":"{n} videos","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
+  "Cardmarket · tendencia":"Cardmarket · trend","TCGplayer · mercado":"TCGplayer · market","Evolución del precio":"Price history","Cantidad":"Quantity","Idioma":"Language","Estado":"Condition","Notas":"Notes","Valor de la carpeta":"Binder value","Tu año en la bóveda":"Your year in the vault","Resumen del año":"Year in review","Logro desbloqueado":"Achievement unlocked","Saltar":"Skip","Hecho":"Done","Empezar":"Start","Bienvenido":"Welcome","Ajustes":"Settings","Tema":"Theme","Idioma":"Language","Experiencia":"Experience","Datos":"Data","Animaciones":"Animations","Gestos":"Gestures","Actualizar ahora":"Refresh now","Instalar la app":"Install the app","Progreso por colección":"Set progress","Últimos 30 días":"Last 30 days","Deshacer":"Undo","Me faltan":"Missing","Tengo":"Owned","Todas":"All","Cantidad":"Quantity","Lo que cuesta tu lista de deseos":"What your wishlist costs","El deseo más caro":"The priciest wish","¡Ya la tengo!":"Got it!","Quitar de la lista":"Remove from list","Una carta":"One card","Mazo o caja":"Deck or box","La tengo":"I own it","La quiero":"I want it","Tu lista de deseos está vacía":"Your wishlist is empty","Ir a":"Go to","Piezas, personajes, firmas, cartas, vídeos…":"Pieces, characters, signatures, cards, videos…","Buscar en toda la bóveda":"Search the whole vault","Una pieza de la selección":"A piece from the selection","La Colección":"The Collection","El salón de la fama":"The hall of fame","La bóveda en números":"The vault in numbers","Todos los vídeos":"All videos","{n} piezas firmadas":"{n} signed pieces","{n} cartas":"{n} cards","{n} vídeos":"{n} videos","Coleccionando desde":"Collecting since","Canal desde":"Channel since","Seguir leyendo":"Keep reading","Filtros y orden":"Filters and sorting","Ordenar":"Sort","Ver resultados":"Show results","Variante":"Variant","Inglés":"English","Joya":"Gem","Buscar":"Search","Vitrina":"Showcase","Ya no la sigo":"I no longer follow it","Abrir la carpeta":"Open the binder","Carpeta de cartas · One Piece":"Card binder · One Piece","Cartas TCG":"TCG cards","La carpeta de One Piece Card Game, con su precio de mercado.":"The One Piece Card Game binder, with market prices.","Más":"More","Por colección":"By set","Buscar carta o código…":"Search card or code…","Ninguna carta coincide con lo que buscas.":"No card matches your search.","Promos y ediciones especiales":"Promos and special editions","Otras":"Other","Distintas":"Unique","Colecciones":"Sets","Efecto":"Effect","Coste":"Cost","Poder":"Power","Atributo":"Attribute","Versión alternativa":"Alternate version","Catálogo oficial":"Official list","La base de datos de cartas no responde ahora mismo. Espera unos segundos y pulsa Buscar otra vez.":"The card database isn't responding right now. Wait a few seconds and press Search again.","Según TCGplayer":"According to TCGplayer","Mi versión no está aquí":"My version isn't here","lata, promo, premio…":"tin, promo, prize…","Enlace de la imagen de tu versión":"Image link for your version",
   "Ver en Cardmarket ↗":"View on Cardmarket ↗","Cargando tus cartas…":"Loading cards…","Aún no hay cartas":"No cards yet",
   "Muy pronto aquí estarán las cartas de One Piece de la colección.":"The collection's One Piece cards will be here very soon.","+ Añadir pieza":"+ Add piece","Editar":"Edit"});
 /* textos con números ({n} = número) */
@@ -3141,6 +3173,7 @@ function fromCSV(text){
       precio:isNaN(precio)?null:precio,imagen:g("imagen"),link:g("link"),sinopsis:g("sinopsis"),descripcion:g("descripcion"),opinion:g("opinion"),
       fotoFirma:g("foto_firma")||g("foto firma")||g("imagen_firma")||g("foto_firmado"),
       lugarFirma:g("lugar_firma")||g("lugar firma")||g("evento_firma")||g("evento"),
+      alta:g("fecha_alta")||g("fecha")||g("alta"),
       destacada:/^(s[ií]|x|1|true|⭐|★)/i.test(g("destacada")||g("destacado")||g("seleccion")||g("selección"))}})}
 
 
@@ -3380,6 +3413,10 @@ function renderStats(){const kp=document.getElementById("statKpis");if(!kp)retur
   kp.innerHTML=[[DATA.length,"Piezas"],...(OWNER?[[eur(total).replace(/,\d\d €/," €"),"Valor total",1],[eur(avg),"Precio medio"]]:[[DATA.filter(d=>d.categoria==="Figuras y Réplicas").length,"Figuras"],[DATA.filter(d=>d.categoria!=="Figuras y Réplicas").length,"Cómics y mangas"]]),[firm,"Firmados",1],
     ...(OWNER?[[`${conImg}<small>/ ${DATA.length}</small>`,"Con imagen",0,conImg/DATA.length]]:[])]
     .map(k=>`<div class="kpi${k[2]?" gold":""}"><div class="v">${k[0]}</div><div class="k">${k[1]}</div>${k[3]!=null?`<div class="bar"><i style="width:${Math.round(k[3]*100)}%"></i></div>`:""}</div>`).join("");
+  {const sv=document.getElementById("statVal");if(sv){let H=[];try{H=JSON.parse(localStorage.getItem("mc-valhist")||"[]")}catch(_){}
+      if(OWNER&&total>0){const d=new Date().toISOString().slice(0,10);H=H.filter(h=>h[0]!==d).concat([[d,Math.round(total*100)/100,DATA.length]]).slice(-400);try{localStorage.setItem("mc-valhist",JSON.stringify(H))}catch(_){}}
+      sv.hidden=!(OWNER&&H.length>1);if(!sv.hidden){const a=H[0],b=H[H.length-1],df=b[1]-a[1];
+        sv.innerHTML=`<div><small>Evolución del valor · desde el ${esc(a[0])}</small><b>${eur(b[1])}</b><em class="${df>=0?"up":"down"}">${df>=0?"▲":"▼"} ${eur(Math.abs(df))} · ${b[2]-a[2]>=0?"+":""}${b[2]-a[2]} piezas</em></div>${sparkSVG(H.map(h=>[h[0],h[1],0]))}`}}}
   const CATS=[["Figuras y Réplicas","#37D0C4"],["Cómics","#F2A73B"],["Mangas","#FF6FA3"]];
   const catRows=CATS.map(([c,col])=>{const L=DATA.filter(d=>d.categoria===c);return{label:c,q:c,n:L.length,v:L.reduce((a,d)=>a+(d.precio||0),0),color:col}});
   const F=DATA.filter(d=>d.categoria==="Figuras y Réplicas"),C=DATA.filter(d=>d.categoria==="Cómics"),M=DATA.filter(d=>d.categoria==="Mangas");
@@ -4519,9 +4556,22 @@ function achDefs(){const S=seriesAll(),sig=DATA.filter(d=>d.firmado);const fset=
     {k:"ht",ic:"flame",t:"Coleccionista premium",d:"Figuras Hot Toys",v:DATA.filter(d=>/hot toys/i.test(d.marca||"")).length,th:[1,10,25,50]},
     {k:"fan",ic:"heart",t:topC?"Fan nº1 de "+topC.name:"Fan nº1",d:"Piezas de tu personaje favorito",v:topC?topC.n:0,th:[25,50,100,200]},
     {k:"var",ic:"star",t:"Cazador de variantes",d:"Portadas variantes",v:DATA.filter(d=>/variant|variante/i.test(d.nombre||"")).length,th:[5,25,50,100]},
+    ...((typeof TCGS!=="undefined"&&TCGS.rows.some(x=>!x.wish))?(()=>{const O=TCGS.rows.filter(x=>!x.wish),it=O.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null}));
+      return [{k:"tcg",ic:"manga",t:"Duelista",d:"Cartas en la carpeta",v:O.reduce((a,x)=>a+x.cantidad,0),th:[10,50,100,250]},
+        {k:"tcgv",ic:"star",t:"Tesoro pirata",d:"Valor de la carpeta en €",v:Math.round(it.reduce((a,i)=>a+tcgItemVal(i)*i.x.cantidad,0)),th:[50,200,500,1000]},
+        {k:"tcgs",ic:"flame",t:"Cazador de secretas",d:"Cartas secretas, especiales y alternativas",v:it.filter(i=>/^(SEC|SP|TR)$/.test(tcgRar(i.c))||/_p\d/.test(i.x.variante)).length,th:[1,3,10,25]}]})():[]),
     {k:"yt",ic:"video",t:"Creador",d:"Vídeos en el canal",v:(typeof ALL_VIDEOS!=="undefined"?ALL_VIDEOS.length:0),th:[10,50,100,250]}].filter(a=>a.k!=="yt"||a.v>0)}
 let _achKey="";
-function renderAch(){const g=document.getElementById("achGrid");if(!g)return;const key=String(DATA_VER);if(_achKey===key&&g.childElementCount)return;_achKey=key;
+/* medalla nueva desde la última visita: aviso con su medalla (la primera vez solo se toma nota) */
+function achCheck(){try{const A=achDefs(),cur={};A.forEach(a=>{let t=-1;a.th.forEach((x,i)=>{if(a.v>=x)t=i});cur[a.k]=t});
+    let old=null;try{old=JSON.parse(localStorage.getItem("mc-ach")||"null")}catch(_){}
+    try{localStorage.setItem("mc-ach",JSON.stringify(Object.assign({},old||{},cur)))}catch(_){}
+    if(!old)return;const up=A.filter(a=>old[a.k]!=null&&cur[a.k]>old[a.k]).sort((a,b)=>cur[b.k]-cur[a.k])[0];if(!up)return;
+    const el=document.getElementById("achPop"),t=cur[up.k];el.className="ach-pop ach t"+t;
+    el.innerHTML=`<div class="ach-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ACH_IC[up.ic]}</svg><i>${"★".repeat(t+1)}</i></div><div><small>Logro desbloqueado</small><b>${esc(up.t)} · ${TIERS[t]}</b><span>${esc(up.d)}: ${up.v.toLocaleString(LOCALE)}</span></div>`;
+    el.hidden=false;requestAnimationFrame(()=>el.classList.add("on"));try{sfx("fan")}catch(_){}el.onclick=()=>{el.classList.remove("on");showView("stats")};
+    setTimeout(()=>{el.classList.remove("on");setTimeout(()=>el.hidden=true,400)},5200)}catch(e){console.error(e)}}
+function renderAch(){const g=document.getElementById("achGrid");if(!g)return;const key=DATA_VER+"|"+(typeof TCGS!=="undefined"?TCGS.rows.length:0);if(_achKey===key&&g.childElementCount)return;_achKey=key;
   const A=achDefs().map(a=>{let tier=-1;a.th.forEach((t,i)=>{if(a.v>=t)tier=i});const next=a.th[tier+1];const prev=tier>=0?a.th[tier]:0;
     return Object.assign(a,{tier,next,pct:next?Math.round(100*(a.v-prev)/(next-prev)):100})});
   const got=A.reduce((s,a)=>s+(a.tier+1),0),max=A.length*4;
@@ -4967,6 +5017,7 @@ function gsRun(){const box=document.getElementById("gsRes"),raw=document.getElem
     :`<button type="button" class="gs-r${o.more?" gs-more":""}" data-i="${GS.items.length-1}" style="--c:${o.c||"var(--gold-hi)"}">${o.more?esc(o.t):`${o.th}<span><b>${esc(o.t)}</b>${o.s?`<small>${esc(o.s)}</small>`:""}</span>${o.r?`<em>${esc(o.r)}</em>`:""}`}</button>`};
   const th=(u,cls)=>`<span class="gs-t${cls?" "+cls:""}"${u?` style="background-image:url('${esc(u)}')"`:""}></span>`,ti=v=>`<span class="gs-t">${icon(v)}</span>`;
   if(!q){html+=head("Ir a");avail.forEach(v=>{html+=row({t:secName(v),th:ti(v),c:SEC_COL[v],go:()=>showView(v)})});
+    html+=row({t:"Tu año en la bóveda",s:"Resumen en formato historia",th:ti("stats"),c:SEC_COL.stats,go:()=>openWrapped()});html+=row({t:"Ajustes",s:"Tema, sonidos, idioma y más",th:ti("canal"),go:()=>openSettings()});
     html+=row({t:"Una joya al azar",s:"Una pieza de la selección",th:`<span class="gs-t">${DICE_SVG.replace(/style="[^"]*"/,"")}</span>`,go:()=>randomPiece()})}
   else{const toks=q.split(/\s+/).filter(Boolean),rx=toks.map(t=>new RegExp("(^|[^a-z0-9])"+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))),hit=s=>rx.every(r=>r.test(s));
     const S=avail.filter(v=>hit(norm(secName(v)+" "+v)));
@@ -4992,6 +5043,71 @@ function gsMove(d){const L=[...document.querySelectorAll("#gsRes .gs-r")];if(!L.
     if(g.hidden){if(((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey))||(e.key==="/"&&!typing&&document.body.style.overflow!=="hidden")){e.preventDefault();gsOpen()}return}
     if(e.key==="Escape"){e.preventDefault();e.stopPropagation();gsClose()}else if(e.key==="ArrowDown"){e.preventDefault();gsMove(1)}else if(e.key==="ArrowUp"){e.preventDefault();gsMove(-1)}
     else if(e.key==="Enter"){const L=document.querySelectorAll("#gsRes .gs-r"),el=L[GS.sel<0?0:GS.sel];if(el){e.preventDefault();el.click()}}},true)}}
+/* ===== historias a pantalla completa: sirven para la bienvenida y para el resumen del año ===== */
+const STORY={S:[],i:0,done:null};
+function storyOpen(slides,done){STORY.S=slides;STORY.i=0;STORY.done=done||null;const ov=document.getElementById("story");fanSet(false);ov.hidden=false;document.body.style.overflow="hidden";storyShow()}
+function storyShow(){const s=STORY.S[STORY.i],n=STORY.S.length,ov=document.getElementById("story");if(!s)return;
+  document.getElementById("syBars").innerHTML=STORY.S.map((_,j)=>`<i class="${j<STORY.i?"d":j===STORY.i?"c":""}"></i>`).join("");
+  ov.style.setProperty("--sc",s.c||"var(--gold)");const b=document.getElementById("syBody");
+  b.innerHTML=`${s.img?`<div class="sy-img${s.card?" card":""}"><img src="${esc(s.img)}" alt="" onerror="this.parentNode.remove()"></div>`:s.ic?`<div class="sy-ic">${s.ic}</div>`:""}<small>${esc(s.k||"")}</small>${s.big!=null?`<div class="sy-big">${esc(String(s.big))}</div>`:""}<h3>${esc(s.t||"")}</h3>${s.p?`<p>${esc(s.p)}</p>`:""}${s.rows?`<ul>${s.rows.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(String(r[1]))}</b></li>`).join("")}</ul>`:""}`;
+  if(b.animate&&!noMotion())b.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:320,easing:"cubic-bezier(.2,.8,.2,1)"});
+  const last=STORY.i===n-1,f=document.getElementById("syFoot");
+  f.innerHTML=(s.btn?`<button type="button" class="x-btn" id="syAct">${esc(s.btn[0])}</button>`:"")+`<button type="button" class="x-btn main" id="syGo">${last?(s.end||"Hecho"):"Siguiente"}</button>`+(last||!STORY.skip?"":`<button type="button" class="x-btn ghost" id="sySkip">Saltar</button>`);
+  document.getElementById("syGo").onclick=()=>storyStep(1);{const a=document.getElementById("syAct");if(a)a.onclick=s.btn[1];const k=document.getElementById("sySkip");if(k)k.onclick=storyClose}}
+function storyStep(d){const j=STORY.i+d;if(j<0)return;if(j>=STORY.S.length){storyClose();return}STORY.i=j;try{sfx("tick")}catch(_){}storyShow()}
+function storyClose(){const ov=document.getElementById("story");if(ov.hidden)return;ov.hidden=true;document.body.style.overflow="";const d=STORY.done;STORY.done=null;if(d)d()}
+{const ov=document.getElementById("story");if(ov){document.getElementById("syX").onclick=storyClose;document.getElementById("syPrev").onclick=()=>storyStep(-1);document.getElementById("syNext").onclick=()=>storyStep(1);
+  document.addEventListener("keydown",e=>{if(ov.hidden)return;if(e.key==="Escape")storyClose();else if(e.key==="ArrowRight")storyStep(1);else if(e.key==="ArrowLeft")storyStep(-1)})}}
+/* bienvenida de tres pantallas, solo la primera vez */
+function onbOpen(force){try{if(!force&&(localStorage.getItem("mc-onb")||OWNER))return;localStorage.setItem("mc-onb","1")}catch(_){if(!force)return}
+  if(!force&&(document.body.style.overflow==="hidden"||curView!=="home"))return;const I=v=>{const a=secLink(v);return a?a.querySelector("svg").outerHTML:""};
+  STORY.skip=true;storyOpen([
+    {k:"Bienvenido",t:"Esta es la bóveda de "+SITE.name,p:"Aquí está toda la colección: figuras, réplicas, cómics, mangas, piezas firmadas y cartas, cada una con su ficha y sus fotos.",ic:`<img src="${EMBLEM}" alt="">`},
+    {k:"Explora",t:"Ocho secciones, cada una con su color",p:innerWidth<=640?"Abajo tienes las principales. Pulsa el emblema del centro para ver el resto, o desliza a los lados para pasar de una a otra.":"Arriba tienes todas las secciones: colección, personajes, firmas, cartas, estadísticas, vídeos y el canal.",ic:I("coleccion"),c:SEC_COL.coleccion},
+    {k:"Hazla tuya",t:"Busca, cambia el tema e instálala",p:"La lupa busca en todo a la vez. En Ajustes eliges tema, sonidos e idioma, y puedes instalarla como app para tenerla siempre a mano, también sin conexión.",ic:I("stats"),c:SEC_COL.stats,end:"Empezar"}])}
+/* resumen del año */
+function wrappedSlides(){const Y=new Date().getFullYear(),inY=t=>String(t||"").includes(String(Y)),figs=DATA.filter(d=>d.categoria==="Figuras y Réplicas").length,com=DATA.filter(d=>d.categoria==="Cómics").length,man=DATA.filter(d=>d.categoria==="Mangas").length;
+  const newP=DATA.filter(d=>inY(d.alta)).length,sig=DATA.filter(d=>d.firmado),F=new Map();sig.forEach(d=>splitPeople(d.firmante||"").forEach(n=>F.set(n,(F.get(n)||0)+1)));const topF=[...F.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const c0=CHAR_LIST[0],cImg=c0&&c0.cover?(c0.cover.imagen||(c0.cover.fotos||[])[0]||""):"";
+  const O=(typeof TCGS!=="undefined"?TCGS.rows:[]).filter(x=>!x.wish),it=O.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo})),top=it.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a))[0];
+  const val=it.reduce((a,i)=>a+tcgItemVal(i)*i.x.cantidad,0),newC=O.filter(x=>inY(x.fecha)).reduce((a,x)=>a+x.cantidad,0),up=it.map(i=>({i,d:tcgMove(i.k,365)})).filter(m=>m.d>0).sort((a,b)=>b.d-a.d)[0];
+  let got=0,max=0;try{achDefs().forEach(a=>{max+=4;a.th.forEach(t=>{if(a.v>=t)got++})})}catch(_){}
+  const S=[{k:String(Y),t:"Tu año en la bóveda",p:"Un repaso rápido a la colección, tal y como está hoy.",ic:`<img src="${EMBLEM}" alt="">`},
+    {k:"La colección",big:DATA.length.toLocaleString(LOCALE),t:"piezas en la bóveda",rows:[["Figuras y réplicas",figs],["Cómics",com],["Mangas",man],...(newP?[["Nuevas en "+Y,"+"+newP]]:[])],c:SEC_COL.coleccion}];
+  if(c0)S.push({k:"Personaje del año",t:c0.name,p:`Con ${c0.n} piezas, es quien más sitio ocupa en la bóveda.`,img:cImg,c:SEC_COL.personajes});
+  if(sig.length)S.push({k:"Firmas",big:sig.length,t:"piezas firmadas",rows:[["Artistas distintos",F.size],...(topF?[["Quien más te ha firmado",`${topF[0]} (${topF[1]})`]]:[])],c:SEC_COL.firmas});
+  if(O.length)S.push({k:"Cartas",big:O.reduce((a,x)=>a+x.cantidad,0),t:"cartas en la carpeta",img:top&&top.c?tcgImg(top.c):"",card:true,rows:[...(val?[["Valor de la carpeta",fmtE(val)]]:[]),...(newC?[["Añadidas en "+Y,"+"+newC]]:[]),...(top&&top.c?[["La joya",tcgNm(top.c,top.x).n]]:[]),...(up?[["La que más ha subido",`${tcgNm(up.i.c,up.i.x).n} ▲ ${Math.round(up.d)} %`]]:[])],c:SEC_COL.tcg});
+  const txt=`Mi ${Y} en ${SITE.name}: ${DATA.length} piezas`+(sig.length?`, ${sig.length} firmadas`:"")+(O.length?`, ${O.reduce((a,x)=>a+x.cantidad,0)} cartas`:"")+(c0?`. Personaje del año: ${c0.name}`:"")+".";
+  S.push({k:"Logros",big:`${got}/${max}`,t:"medallas desbloqueadas",p:"Y el año que viene, más.",c:SEC_COL.stats,end:"Cerrar",btn:["Compartir",()=>wrappedShare(txt,S)]});return S}
+function openWrapped(){STORY.skip=false;storyOpen(wrappedSlides())}
+/* imagen vertical con las cifras del año, para compartir o guardar */
+async function wrappedShare(txt,S){const url=location.origin+location.pathname;try{const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#17130a");g.addColorStop(1,"#0b0b0d");x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle="#d4af37";x.fillRect(0,0,14,H);
+    x.textBaseline="top";x.font="700 34px monospace";x.fillText((SITE.name+" · "+S[0].k).toUpperCase(),90,96);x.fillStyle="#f4f0e6";x.font="800 92px system-ui,sans-serif";x.fillText("Mi año en la bóveda",90,160,W-180);
+    let y=330;S.slice(1).forEach(s=>{x.fillStyle="#d4af37";x.font="700 26px monospace";x.fillText(String(s.k).toUpperCase(),90,y);y+=40;x.fillStyle="#f4f0e6";x.font="800 64px system-ui,sans-serif";x.fillText(s.big!=null?`${s.big} ${s.t}`:s.t,90,y,W-180);y+=120});
+    x.fillStyle="#a09a8c";x.font="400 28px monospace";x.fillText(url.replace(/^https?:\/\//,"").replace(/\/$/,""),90,H-110);
+    const blob=await new Promise(r=>c.toBlob(r,"image/png")),file=new File([blob],"mi-ano-en-la-boveda.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt+" "+url});return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();toast("Imagen guardada ✓")}catch(_){try{await navigator.clipboard.writeText(txt+" "+url);toast("Texto copiado ✓")}catch(__){}}}
+{const b=document.getElementById("wrCta");if(b)b.onclick=openWrapped}
+/* ===== novedades desde tu última visita (se guarda una foto de la bóveda en este dispositivo) ===== */
+function sinceVisit(){try{const box=document.getElementById("sinceBox");if(!box)return;const R=TCGS.rows||[];
+    const cur={t:Date.now(),n:DATA.length,p:DATA.map(d=>d.slug),c:{}};R.forEach(x=>{const k=x.variante||x.codigo;cur.c[k]=[x.wish?1:0,Math.round(tcgItemVal({x,c:TCGS.cards[k]})*100)/100]});
+    let prev=null;try{prev=JSON.parse(localStorage.getItem("mc-visit")||"null")}catch(_){}
+    if(!prev||Date.now()-prev.t>6*36e5){try{localStorage.setItem("mc-visit",JSON.stringify(cur))}catch(_){}}
+    if(!prev||sessionStorage.getItem("mc-since-x")==="1"){box.hidden=true;return}
+    const had=new Set(prev.p||[]),nP=Math.abs(cur.n-prev.n)>80?[]:DATA.filter(d=>!had.has(d.slug)),pc=prev.c||{};
+    const nC=R.filter(x=>!x.wish&&!((x.variante||x.codigo) in pc)),mv=R.map(x=>{const k=x.variante||x.codigo,a=pc[k]&&pc[k][1],b=cur.c[k][1];return a&&b&&Math.abs(b-a)>=.5&&Math.abs(b-a)/a>=.05?{x,k,d:(b-a)/a*100}:null}).filter(Boolean).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+    const deals=R.filter(x=>tcgDeal(x,TCGS.cards[x.variante||x.codigo]));
+    if(!nP.length&&!nC.length&&!mv.length&&!deals.length){box.hidden=true;return}
+    const m=Math.round((Date.now()-prev.t)/6e4),ago=m<90?`${Math.max(1,m)} min`:m<2880?`${Math.round(m/60)} h`:`${Math.round(m/1440)} días`,L=[];
+    nP.slice(0,5).forEach(d=>L.push({t:d.titulo||d.nombre,s:"Pieza nueva",u:d.thumb||d.imagen||"",c:SEC_COL.coleccion,go:()=>openModal(d,nP)}));
+    if(nP.length>5)L.push({t:`+${nP.length-5} piezas más`,s:"Ver la colección",c:SEC_COL.coleccion,go:()=>showView("coleccion")});
+    const card=(x,s,extra)=>{const k=x.variante||x.codigo,c=TCGS.cards[k];L.push({t:tcgNm(c,x).n,s,x:extra||"",u:tcgImg(c),card:1,c:SEC_COL.tcg,go:()=>{TCGS.filter.tab=x.wish?"deseos":"carpeta";showView("tcg");setTimeout(()=>openTcgCard(k,x.row),90)}})};
+    deals.forEach(x=>card(x,"🎯 Ya está en tu precio"));nC.slice(0,4).forEach(x=>card(x,"Carta nueva"));mv.forEach(o=>card(o.x,o.d>0?"Ha subido":"Ha bajado",`<em class="${o.d>0?"up":"down"}">${o.d>0?"▲":"▼"} ${Math.abs(o.d).toLocaleString(LOCALE,{maximumFractionDigits:0})} %</em>`));
+    box.innerHTML=`<div class="sn-h"><div><small>Desde tu última visita · hace ${ago}</small><b>${[nP.length?`${nP.length} ${nP.length===1?"pieza nueva":"piezas nuevas"}`:"",nC.length?`${nC.length} ${nC.length===1?"carta nueva":"cartas nuevas"}`:"",mv.length?"precios que se mueven":"",deals.length?"deseos en precio":""].filter(Boolean).join(" · ")}</b></div><button type="button" id="snX" aria-label="Ocultar">×</button></div>
+      <div class="sn-row" data-noswipe>${L.map((o,i)=>`<button type="button" class="sn-c" data-i="${i}" style="--c:${o.c}"><span class="sn-t${o.card?" card":""}"${o.u?` style="background-image:url('${esc(o.u)}')"`:""}></span><span><small>${o.s}</small><b>${esc(o.t)}</b>${o.x||""}</span></button>`).join("")}</div>`;
+    box.hidden=false;box.querySelectorAll(".sn-c").forEach(b=>b.onclick=()=>L[+b.dataset.i].go());box.querySelector("#snX").onclick=()=>{box.hidden=true;try{sessionStorage.setItem("mc-since-x","1")}catch(_){}}}catch(e){console.error(e)}}
 /* ===== ajustes: tema, sonido, idioma, movimiento, gestos y datos en un solo sitio ===== */
 function openSettings(){const ov=document.getElementById("setOv"),b=ov.querySelector(".x-body");fanSet(false);
   const th=(()=>{try{return localStorage.getItem("mc-theme")||"gold"}catch(_){return "gold"}})(),sw=(id,on,t,d)=>`<button type="button" class="set-sw" id="${id}" role="switch" aria-checked="${on}"><span><b>${t}</b><small>${d}</small></span><i></i></button>`;
@@ -5318,7 +5434,7 @@ async function boot(){
   {const h1=decodeURIComponent((location.hash||"").slice(1));if(h1.startsWith("u/")&&UNI_BY[h1.slice(2)])state.fr=h1.slice(2)}
   renderFooter();document.body.dataset.firstPaint="1";
   try{const st=JSON.parse(sessionStorage.getItem("mc-st")||"null");if(st&&performance.getEntriesByType("navigation")[0]&&performance.getEntriesByType("navigation")[0].type==="reload"){["cat","refine","q","sort","signed"].forEach(k=>{if(st[k]!=null)state[k]=st[k]});document.body.dataset.cat=state.cat;const q=document.getElementById("search");if(q)q.value=state.q||"";if(st.tab)TCGS.filter.tab=st.tab}else VPOS={}}catch(_){}
-  renderCanal();renderVideos();renderHero();try{renderHomeNav()}catch(e){console.error(e)}renderChips();buildRefine();render();renderUniShelf();renderUniHero();setTimeout(()=>{tcgLoad().then(()=>{try{tcgHome()}catch(e){console.error(e)}if(curView==="tcg")renderTCG()}).catch(()=>{})},1500);try{renderNext();renderWish()}catch(e){console.error(e)}
+  renderCanal();renderVideos();renderHero();try{renderHomeNav()}catch(e){console.error(e)}renderChips();buildRefine();render();renderUniShelf();renderUniHero();setTimeout(()=>{tcgLoad().then(()=>{try{tcgHome()}catch(e){console.error(e)}if(curView==="tcg")renderTCG();sinceVisit();setTimeout(achCheck,1200)}).catch(()=>{})},1500);setTimeout(()=>{try{onbOpen()}catch(_){}},2600);try{renderNext();renderWish()}catch(e){console.error(e)}
   renderNovedades();renderDay();renderTape();wireRail();applyVSel();delete document.body.dataset.firstPaint;
   observeReveal(document);
   if(spOn()&&!spIsMobile())setTimeout(()=>spSdk(),4000);
