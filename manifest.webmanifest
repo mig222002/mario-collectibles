@@ -1,7 +1,7 @@
 {
- "name": "Mario Collectibles",
- "short_name": "Mario Coll.",
- "description": "Mi colección: figuras, réplicas, cómics y manga.",
+ "name": "El Orbe",
+ "short_name": "El Orbe",
+ "description": "La colección de Mario Collectibles: figuras, réplicas, cómics, manga y cartas.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

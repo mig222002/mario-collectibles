@@ -1,10 +1,10 @@
-/* Mario Collectibles — service worker (v4)
+/* El Orbe — service worker (v5)
    - La web (index.html, iconos, fotos propias) : red primero, copia guardada si no hay conexión.
    - El CSV de Google Sheets : red primero, última copia buena si no hay conexión.
    - Copias de las imágenes (img/s, img/l), vistas previas (og/) y cartas (tcg/) : caché primero (nunca cambian: su nombre es su huella).
    - Fuentes de Google : caché primero.
    - Imágenes de otras webs : no se guardan (el navegador no deja medirlas y ocuparían muchísimo). */
-const CACHE="mc-v4", IMG="mc-img-v1", FONTS="mc-fonts-v1";
+const CACHE="mc-v5", IMG="mc-img-v1", FONTS="mc-fonts-v1";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","./manifest.webmanifest","./icon-192.png"])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,IMG,FONTS].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const cacheFirst=(r,name)=>caches.open(name).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res&&(res.ok||res.type==="opaque"))c.put(r,res.clone());return res})));
