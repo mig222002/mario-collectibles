@@ -2240,7 +2240,7 @@ body.public .foot .priv-only{display:none}
 <div class="shelf-ov" id="shelfOv" hidden>
   <div class="shelf-box" role="dialog" aria-modal="true" aria-labelledby="shelfTitle">
     <div class="shelf-head"><div><div class="eyebrow" style="margin:0">Estantería</div><h3 id="shelfTitle"></h3><div class="shelf-sub" id="shelfSub"></div></div>
-      <div class="row-r"><button class="hcta sm" id="shelfSearch">Ver en la colección</button><button class="sh-x" id="shelfClose" aria-label="Cerrar">×</button></div></div>
+      <div class="row-r"><button class="hcta sm" id="shelfDrop" hidden></button><button class="hcta sm" id="shelfSearch">Ver en la colección</button><button class="sh-x" id="shelfClose" aria-label="Cerrar">×</button></div></div>
     <div class="shelf-scroll"><div class="shelf" id="shelfRow"></div><div class="plank"></div></div>
   </div>
 </div>
@@ -3356,6 +3356,9 @@ function renderFirmas(){
 }
 
 /* ===================== SERIES ===================== */
+const SERIES_DEJADAS=[];   /* series que ya no sigo, por su nombre tal como sale en la estantería (lo ve todo el mundo) */
+function dejadasLocal(){try{return JSON.parse(localStorage.getItem("mc-dejadas")||"{}")||{}}catch(_){return {}}}
+function serieDejada(label){const k=norm(label),L=dejadasLocal();return k in L?!!L[k]:SERIES_DEJADAS.some(x=>norm(x)===k)}
 function detectSeries(){
   const map=new Map();
   DATA.forEach(d=>{if(d.categoria==="Figuras y Réplicas")return;const n0=d.nombre||"";if(/\(ingl[eé]s\)/i.test(n0))return;
@@ -3382,9 +3385,8 @@ function detectSeries(){
     const from=I&&I.desde||1;
     let upto=I?(I.st==="fin"?(I.total||s.tot||max):Math.max(I.ult||0,max)):(s.tot||max);
     let missing=[];for(let i=from;i<=upto;i++)if(!s.nums.has(i))missing.push(i);
-    /* serie que dejé: si me faltan más de 5 números seguidos por el final, ya no la sigo; solo cuentan los huecos sueltos de en medio */
-    let dropped=false;if(missing.filter(n=>n>max).length>5){dropped=true;upto=max;missing=missing.filter(n=>n<max)}
-    if(missing.length>5){dropped=true;missing=[]}
+    /* serie que dejé: lo decido yo a mano (lista SERIES_DEJADAS o el botón de la estantería); entonces solo cuentan los huecos de en medio */
+    const dropped=serieDejada(s.label);if(dropped){upto=max;missing=missing.filter(n=>n<max)}
     const span=upto-from+1;
     out.push({...s,nums,max,upto,from,span,info:I,dropped,status:dropped?"dejada":I?I.st:"",have:nums.filter(n=>n>=from&&n<=upto).length,missing,ok:!dropped&&missing.length===0,known:!!(s.tot||I)})});
   out.sort((a,b)=>(b.ok-a.ok)||(b.have-a.have)||a.label.localeCompare(b.label,"es"));return out}
@@ -3523,12 +3525,13 @@ let shelfSeries=null;
 function openShelf(s){shelfSeries=s;const ov=document.getElementById("shelfOv");
   document.getElementById("shelfTitle").textContent=s.label;
   document.getElementById("shelfSub").textContent=s.dropped?`${s.have} números · serie que dejé en el #${s.max}${s.missing.length?` · faltan ${s.missing.length} sueltos`:""}`:`${s.have} de ${s.span||s.upto}${s.status==="curso"?(s.ok?" · al día ✓":` · faltan ${s.missing.length}`)+` · en publicación (último a la venta: #${s.upto}, ${SERIES_ASOF})`:(s.ok?" · completa ✓":` · faltan ${s.missing.length}`)+(s.status==="fin"?` · serie cerrada en el #${s.upto}`:"")}${s.info&&s.info.nota?" · "+s.info.nota:""}`;
+  {const b=document.getElementById("shelfDrop");b.hidden=!OWNER;b.textContent=s.dropped?"Vuelvo a seguirla":"Ya no la sigo";b.onclick=()=>{const L=dejadasLocal();L[norm(s.label)]=!s.dropped;try{localStorage.setItem("mc-dejadas",JSON.stringify(L))}catch(_){}try{_serCache={v:-1,S:[]}}catch(_){}
+    try{renderSeries()}catch(_){}const n=detectSeries().find(x=>norm(x.label)===norm(s.label));if(n)openShelf(n);toast(n&&n.dropped?"Marcada como serie que dejé":"Vuelves a seguirla: se cuentan los números que faltan")}}
   const top=Math.max(s.upto,s.max),pick=L=>L.slice().sort((a,b)=>(b.fotos.length-a.fotos.length)||(b.firmado-a.firmado)||(!!b.imagen-!!a.imagen))[0];
   const list=[];let html="";
   for(let n=s.from||1;n<=top;n++){const L=s.byNum[n];
     if(L&&L.length){const d=pick(L);list.push(d);const u=(d.fotos&&d.fotos[0])?IMGW(d.fotos[0],320):(d.thumb||d.imagen);
       html+=`<button class="spine${d.firmado?" signed":""}" data-id="${d.id}" title="${esc(d.titulo||d.nombre)}">${u?`<span class="sp-img" style="background-image:url('${esc(u)}')"></span>`:""}<span class="sp-n">#${n}</span><span class="sp-t">${esc(s.label)}</span></button>`}
-    else if(s.dropped&&!s.missing.length)continue;
     else html+=`<div class="spine miss" aria-label="Falta el número ${n}"><span class="sp-n">#${n}</span><span class="sp-t">FALTA</span></div>`}
   const row=document.getElementById("shelfRow");row.innerHTML=html;
   row.querySelectorAll(".spine[data-id]").forEach(b=>b.onclick=()=>openModal(DATA.find(x=>x.id==b.dataset.id),list));
@@ -5277,15 +5280,20 @@ function tcgDraw(){const bd=document.getElementById("tcgBinder");if(!bd)return;c
           <i class="td-ch" aria-hidden="true"></i></button>${fx?`<button type="button" class="td-fix" data-fix="${esc(n)}">${fx.exact?"Contar las 51 cartas que trae el mazo":"Poner las copias de cada carta (el mazo trae 51)"}</button>`:""}</div>`;
       if(open){h+=cardsHTML(G);ord.push(...G)}});
     bd.innerHTML=h;TCGS.order=ord.map(i=>({k:i.k,row:i.x.row}));
-    bd.querySelectorAll(".td-head").forEach(b=>b.onclick=()=>{const n=b.dataset.d;OP.has(n)?OP.delete(n):OP.add(n);try{sfx("tick")}catch(_){}tcgDraw()});
+    bd.querySelectorAll(".tcg-deck.open").forEach(t=>{const n=t.querySelector(".td-head").dataset.d,k=L.filter(i=>gOf(i)===n).length;let e=t.nextElementSibling;for(let j=0;j<k&&e;j++,e=e.nextElementSibling)e.dataset.g=n});
+    bd.querySelectorAll(".td-head").forEach(b=>b.onclick=()=>{const n=b.dataset.d,tile=b.parentElement;try{sfx("tick")}catch(_){}
+      if(OP.has(n)){OP.delete(n);tile.classList.remove("open");b.setAttribute("aria-expanded","false");bd.querySelectorAll(".tcg-card").forEach(c=>{if(c.dataset.g===n)c.remove()})}
+      else{OP.add(n);tile.classList.add("open");b.setAttribute("aria-expanded","true");const G=L.filter(i=>gOf(i)===n).sort((a,b)=>ro(a)-ro(b)||byCode(a,b));tile.insertAdjacentHTML("afterend",cardsHTML(G));
+        let e=tile.nextElementSibling;for(let j=0;j<G.length&&e;j++,e=e.nextElementSibling){e.dataset.g=n;wire(e)}}
+      TCGS.order=[...bd.querySelectorAll(".tcg-card")].map(c=>({k:c.dataset.k,row:+c.dataset.row}))});
     bd.querySelectorAll(".td-fix").forEach(b=>b.onclick=()=>tcgDeckEdit(b.dataset.fix));
     const mo=document.getElementById("tcgMore");if(mo)mo.onclick=()=>{TCGS.allLoose=true;tcgDraw()}}
   else bd.innerHTML=cardsHTML(L,grp);
-  bd.querySelectorAll(".tcg-card").forEach(b=>{let lp=0,held=false;const row=()=>TCGS.rows.find(r=>r.row===+b.dataset.row&&(r.variante||r.codigo)===b.dataset.k);
+  const wire=b=>{let lp=0,held=false;const row=()=>TCGS.rows.find(r=>r.row===+b.dataset.row&&(r.variante||r.codigo)===b.dataset.k);
     if(OWNER){b.addEventListener("pointerdown",e=>{held=false;const x0=e.clientX,y0=e.clientY;clearTimeout(lp);lp=setTimeout(()=>{held=true;const x=row();if(x)tcgQuick(x)},520);
         const mv=ev=>{if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>12)clearTimeout(lp)};b.addEventListener("pointermove",mv);const end=()=>{clearTimeout(lp);b.removeEventListener("pointermove",mv)};["pointerup","pointercancel","pointerleave"].forEach(t=>b.addEventListener(t,end,{once:true}))});
       b.addEventListener("contextmenu",e=>e.preventDefault())}
-    b.onclick=()=>{if(held){held=false;return}openTcgCard(b.dataset.k,+b.dataset.row,b.querySelector(".tc-img"))};if(F.view!=="list")tcgTilt(b,12,14)});
+    b.onclick=()=>{if(held){held=false;return}openTcgCard(b.dataset.k,+b.dataset.row,b.querySelector(".tc-img"))};if(F.view!=="list")tcgTilt(b,12,14)};bd.querySelectorAll(".tcg-card").forEach(wire);
   /* destello único de las cartas brillantes al asomar en pantalla */
   if("IntersectionObserver" in window&&F.view!=="list"){if(TCGS.io)TCGS.io.disconnect();const io=TCGS.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("glint");io.unobserve(e.target)}}),{threshold:.6});
     bd.querySelectorAll(".tcg-card.foil,.tcg-card.holo").forEach(b=>io.observe(b))}}
