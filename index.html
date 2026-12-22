@@ -5091,7 +5091,8 @@ async function wrappedShare(txt,S){const url=location.origin+location.pathname;t
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();toast("Imagen guardada ✓")}catch(_){try{await navigator.clipboard.writeText(txt+" "+url);toast("Texto copiado ✓")}catch(__){}}}
 {const b=document.getElementById("wrCta");if(b)b.onclick=openWrapped}
 /* ===== novedades desde tu última visita (se guarda una foto de la bóveda en este dispositivo) ===== */
-function sinceVisit(){try{const box=document.getElementById("sinceBox");if(!box)return;const R=TCGS.rows||[];
+const SINCE_ON=false;   /* franja «Desde tu última visita»: apagada de momento (a Mario le resulta un incordio) */
+function sinceVisit(){try{const box=document.getElementById("sinceBox");if(!box)return;if(!SINCE_ON){box.hidden=true;return}const R=TCGS.rows||[];
     const cur={t:Date.now(),n:DATA.length,p:DATA.map(d=>d.slug),c:{}};R.forEach(x=>{const k=x.variante||x.codigo;cur.c[k]=[x.wish?1:0,Math.round(tcgItemVal({x,c:TCGS.cards[k]})*100)/100]});
     let prev=null;try{prev=JSON.parse(localStorage.getItem("mc-visit")||"null")}catch(_){}
     if(!prev||Date.now()-prev.t>6*36e5){try{localStorage.setItem("mc-visit",JSON.stringify(cur))}catch(_){}}
