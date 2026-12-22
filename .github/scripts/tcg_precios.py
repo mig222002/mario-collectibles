@@ -467,6 +467,12 @@ def casar(fila, carta, idx, precios):
         # varias versiones con el mismo código: se propone la de precio más parecido (el dueño puede cambiarla en la ficha)
         c0 = cand[0]
         return {"id": c0["id"], "name": c0["name"], "auto": True, "aprox": True}, eur_de(precios.get(str(c0["id"]))), cand
+    clave = fila["variante"] or fila["codigo"]
+    if cand and not ref and not re.search(r"_[prm]\d+|~\d+$", clave) and cand[0]["trend"]:
+        # sin precio de referencia (cartas del catálogo oficial, p. ej. las de un mazo): la versión normal es la más barata.
+        # Va marcada como aproximada y el dueño puede cambiarla en la ficha. Las paralelas y promos se eligen a mano.
+        c0 = cand[0]
+        return {"id": c0["id"], "name": c0["name"], "auto": True, "aprox": True}, eur_de(precios.get(str(c0["id"]))), cand
     return None, None, cand
 
 
