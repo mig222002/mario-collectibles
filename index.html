@@ -1277,7 +1277,7 @@ body.no-yt-link .canal{display:none!important}
 .ed-f input:focus,.ed-f select:focus{border-color:var(--gold)}
 .ed-img{display:flex;gap:12px;align-items:flex-start}
 .ed-prev{flex:none;width:92px;height:122px;border-radius:10px;overflow:hidden;background:#17171c;border:1px solid var(--line);display:grid;place-items:center;text-align:center}
-.ed-prev img{width:100%;height:100%;object-fit:cover}.ed-prev em{font-style:normal;font-size:10.5px;color:var(--muted);padding:6px}
+.ed-imgh{display:block;margin-top:8px;font-size:12px;line-height:1.4;color:#f0b35a}.ed-imgh[hidden]{display:none}.ed-prev img{width:100%;height:100%;object-fit:cover}.ed-prev em{font-style:normal;font-size:10.5px;color:var(--muted);padding:6px}
 .ed-imgc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .ed-btns{display:flex;gap:8px;flex-wrap:wrap}
 .ed-sign{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0}
@@ -4896,8 +4896,8 @@ function openEditor(d){if(!OWNER){toast("Entra con tu cuenta para editar");retur
     <label class="ed-f"><span>Personajes</span><input name="personajes" value="${esc(v("personajes"))}" placeholder="separados por comas"></label>
     <label class="ed-f"><span>Autores</span><input name="autores" value="${esc(v("autores"))}"></label>
     <label class="ed-f"><span>Precio de compra (€)</span><input name="precio" inputmode="decimal" value="${esc(v("precio"))}" placeholder="solo lo ves tú"></label>
-    <div class="ed-f ed-w"><span>Imagen</span><div class="ed-img"><div class="ed-prev" id="edPrev"></div><div class="ed-imgc"><input name="imagen" value="${esc(v("imagen"))}" placeholder="pega el enlace de la foto (clic derecho en la imagen → Copiar dirección de la imagen)">
-      <div class="ed-btns"><button type="button" class="x-btn ghost" id="edSearch">Buscar imagen en Google ↗</button><button type="button" class="x-btn ghost" id="edPaste">Pegar enlace</button></div></div></div></div>
+    <div class="ed-f ed-w"><span>Imagen</span><div class="ed-img"><div class="ed-prev" id="edPrev"></div><div class="ed-imgc"><input name="imagen" value="${esc(v("imagen"))}" placeholder="pega el enlace de la foto (en el móvil: mantén pulsada la imagen → Abrir en pestaña nueva → copia la dirección)">
+      <div class="ed-btns"><button type="button" class="x-btn ghost" id="edSearch">Buscar imagen en Google ↗</button><button type="button" class="x-btn ghost" id="edPaste">Pegar enlace</button></div><small id="edImgHint" class="ed-imgh" hidden></small></div></div></div>
     ${d?"":`<div class="ed-f ed-w ed-pos"><span>Dónde la coloco en tu hoja</span><select name="pos" id="edPos"></select>
       <input name="posCustom" id="edPosC" list="dl-pos" placeholder="Escribe el nombre de la pieza que irá justo antes" hidden><datalist id="dl-pos"></datalist><small id="edPosHint"></small></div>`}
     <fieldset class="ed-sign ed-w"><legend><label><input type="checkbox" name="firmado"${m||(d&&(d.fotos||[]).length)||(d&&d.lugarFirma)?" checked":""}> Pieza firmada</label></legend>
@@ -4906,9 +4906,29 @@ function openEditor(d){if(!OWNER){toast("Entra con tu cuenta para editar");retur
       <label class="ed-f ed-w"><span>Foto propia (ruta o enlace)</span><input name="foto_firma" value="${esc(v("foto_firma"))}" placeholder="firmados/mi-foto.jpg"></label></div></fieldset>
   </div>`;
   const img=f.querySelector('[name="imagen"]'),prev=document.getElementById("edPrev");
-  const up=()=>{const u=img.value.trim();prev.innerHTML=u?`<img src="${esc(u)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('em'),{textContent:'No se puede ver esta imagen'}))">`:`<em>Sin imagen</em>`};up();img.addEventListener("input",up);
+  /* Desde el móvil lo que se copia casi nunca es la dirección de la foto: suele ser el enlace de Google con la foto dentro, un texto con el enlace en medio,
+     o una web que no deja enseñar sus fotos fuera. Se limpia el enlace y, si aun así no carga, se prueba a través de la copia intermedia. */
+  const fix=t=>{t=String(t||"").trim();const m=t.match(/https?:\/\/[^\s"'<>]+/);if(m)t=m[0];
+    try{const U=new URL(t);for(const k of ["imgurl","mediaurl","imgrefurl_img","img_url","image_url"]){const p=U.searchParams.get(k);if(p&&/^https?:\/\//.test(p))return p}
+      if(U.protocol==="http:")t="https://"+t.slice(7)}catch(_){}
+    return t};
+  const hint=document.getElementById("edImgHint"),say=(h,short)=>{prev.innerHTML=`<em>${short||h}</em>`;hint.textContent=short?h:"";hint.hidden=!short};
+  let upN=0;
+  const up=()=>{const n=++upN;const raw=img.value.trim(),u=fix(raw);if(u!==raw&&/^https?:\/\//.test(u)){img.value=u}
+    hint.hidden=true;if(!u){say("Sin imagen");return}
+    if(/^data:/.test(u)){say("Eso es la foto entera, no su enlace. Mantén pulsada la imagen → «Abrir imagen en pestaña nueva» y copia la dirección de arriba","No vale");return}
+    if(/images\.app\.goo\.gl|share\.google|g\.co\//.test(u)){say("Ese es un enlace de compartir de Google, no la foto. Mantén pulsada la imagen → «Abrir imagen en pestaña nueva» y copia esa dirección","No vale");return}
+    const show=src=>{prev.innerHTML="";const im=new Image();im.alt="";im.src=src;prev.appendChild(im)};
+    const t=new Image();
+    t.onload=()=>{if(n===upN)show(u)};
+    t.onerror=()=>{if(n!==upN)return;const via="https://images.weserv.nl/?url="+encodeURIComponent(u)+"&w=1200&we";const t2=new Image();
+      t2.onload=()=>{if(n!==upN)return;img.value=via;show(via);toast("Esa web no deja enseñar sus fotos fuera: la he pasado por una copia para que se vea ✓")};
+      t2.onerror=()=>{if(n===upN)say(/\.(html?|php|aspx?)(\?|$)|\/(dp|itm|p|product|producto)s?\//i.test(u)?"Ese enlace es de una página, no de la foto. Mantén pulsada la imagen → «Abrir imagen en pestaña nueva» y copia esa dirección":"No se puede ver esta imagen. Prueba a abrirla sola en una pestaña y copiar esa dirección","No se ve")};
+      t2.src=via};
+    t.src=u};
+  up();img.addEventListener("input",up);
   document.getElementById("edSearch").onclick=()=>{const q=[f.nombre.value,f.marca.value,f.linea.value].filter(Boolean).join(" ");window.open("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q),"_blank","noopener")};
-  document.getElementById("edPaste").onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(/^https?:\/\//.test(t)){img.value=t;up()}else toast("En el portapapeles no hay un enlace")}catch(_){toast("No puedo leer el portapapeles: pégalo a mano")}};
+  document.getElementById("edPaste").onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(/https?:\/\//.test(t)){img.value=t;up()}else toast("En el portapapeles no hay un enlace")}catch(_){toast("No puedo leer el portapapeles: pégalo a mano")}};
   if(!d){const upd=()=>edPosUpdate();clearTimeout(edPosUpdate._t);["categoria","nombre","franquicia","marca","linea","personajes"].forEach(k=>{const el=f[k];if(el){el.addEventListener("input",()=>{clearTimeout(edPosUpdate._t);edPosUpdate._t=setTimeout(upd,250)});el.addEventListener("change",upd)}});
     f.categoria.addEventListener("change",()=>{f.categoria.dataset.user="1"});["franquicia","tipo","marca","linea","personajes","autores"].forEach(k=>f[k]&&f[k].addEventListener("input",()=>{f[k].classList.remove("ed-auto");f[k].dataset.user="1"}));
     f.pos.addEventListener("change",()=>{const c=f.pos.value==="custom";document.getElementById("edPosC").hidden=!c;if(c)document.getElementById("edPosC").focus()});upd()}
