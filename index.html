@@ -1543,6 +1543,7 @@ html{overscroll-behavior-y:contain}
 .td-t b{font-family:var(--disp);font-size:18px;line-height:1.15;overflow-wrap:anywhere}.td-t span{font-family:var(--mono);font-size:11px;color:var(--muted)}.td-t em{font-style:normal;color:var(--gold-hi)}
 .td-ch{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s;margin-right:6px}.tcg-deck.open .td-ch{transform:rotate(225deg)}
 .td-lang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}.td-lang select{font:inherit;font-size:12.5px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text)}.tcg-deck:not(.open) .td-lang{display:none}
+.ed-f input.ed-auto{border-color:var(--gold);box-shadow:0 0 0 1px rgba(var(--gold-rgb),.35) inset}
 .td-fix,.tcg-more{display:block;width:calc(100% - 24px);margin:0 12px 12px;padding:10px;border-radius:10px;border:1px dashed var(--gold);background:none;color:var(--gold-hi);font:inherit;font-size:12.5px;cursor:pointer}
 .tcg-more{grid-column:1/-1;width:100%;margin:0}
 @media (prefers-reduced-motion:reduce){.td-leads img,.td-ch{transition:none}}
@@ -4815,6 +4816,7 @@ function openEditor(d){if(!OWNER){toast("Entra con tu cuenta para editar");retur
   document.getElementById("edSearch").onclick=()=>{const q=[f.nombre.value,f.marca.value,f.linea.value].filter(Boolean).join(" ");window.open("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q),"_blank","noopener")};
   document.getElementById("edPaste").onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(/^https?:\/\//.test(t)){img.value=t;up()}else toast("En el portapapeles no hay un enlace")}catch(_){toast("No puedo leer el portapapeles: pégalo a mano")}};
   if(!d){const upd=()=>edPosUpdate();clearTimeout(edPosUpdate._t);["categoria","nombre","franquicia","marca","linea","personajes"].forEach(k=>{const el=f[k];if(el){el.addEventListener("input",()=>{clearTimeout(edPosUpdate._t);edPosUpdate._t=setTimeout(upd,250)});el.addEventListener("change",upd)}});
+    f.categoria.addEventListener("change",()=>{f.categoria.dataset.user="1"});["franquicia","tipo","marca","linea","personajes","autores"].forEach(k=>f[k]&&f[k].addEventListener("input",()=>{f[k].classList.remove("ed-auto");f[k].dataset.user="1"}));
     f.pos.addEventListener("change",()=>{const c=f.pos.value==="custom";document.getElementById("edPosC").hidden=!c;if(c)document.getElementById("edPosC").focus()});upd()}
   document.getElementById("edMsg").textContent="";ov.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>f.nombre.focus(),60)}
 /* ---------- dónde colocar una pieza nueva (como lo harías a mano) ----------
@@ -4844,12 +4846,23 @@ function suggestPos(x){const cat=normCat(x.categoria);const vx=isVar(x.nombre);
     if(s>bs||(s===bs&&s>0&&DATA.indexOf(d)>DATA.indexOf(best)))bs=s,best=d});
   if(best&&bs>=3)return {after:best,why:`junto a «${best.nombre}» (la más parecida)`};
   return {after:null,why:"al final de "+cat}}
-function edPosUpdate(){const f=document.getElementById("edForm"),sel=document.getElementById("edPos");if(!sel)return;const x=edCollect();
+/* número nuevo de una serie que ya tengo: categoría, editorial, formato, personajes y autores salen del número anterior.
+   Solo rellena lo que está vacío (o lo que rellenó ella misma), y lo marca para que se revise. */
+function edSerieFill(){const f=document.getElementById("edForm");if(ED.d||!f||!f.nombre)return null;const sx=serieOf(f.nombre.value),vx=isVar(f.nombre.value);let prev=null;
+  if(sx){const S=DATA.map(d=>({d,s:serieOf(d.nombre)})).filter(o=>o.s&&o.s.base===sx.base&&o.d.categoria!=="Figuras y Réplicas");
+    const rank=o=>(o.s.num<=sx.num?1e6:0)-Math.abs(o.s.num-sx.num)*10+(isVar(o.d.nombre)===vx?5:0)+(o.d.autores?2:0);
+    if(S.length)prev=S.sort((a,b)=>rank(b)-rank(a))[0].d}
+  if(prev&&!f.categoria.dataset.user&&f.categoria.value!==prev.categoria)f.categoria.value=prev.categoria;
+  let n=0;["franquicia","tipo","marca","linea","personajes","autores"].forEach(k=>{const el=f[k];if(!el)return;
+    if(el.dataset.auto!=null&&el.value===el.dataset.auto){el.value="";el.classList.remove("ed-auto")}delete el.dataset.auto;
+    const v=prev?String(prev[k]||"").trim():"";if(v&&!el.value.trim()&&!el.dataset.user){el.value=v;el.dataset.auto=v;el.classList.add("ed-auto");n++}else if(el.dataset.auto==null)el.classList.remove("ed-auto")});
+  return prev&&n?prev:null}
+function edPosUpdate(){const f=document.getElementById("edForm"),sel=document.getElementById("edPos");if(!sel)return;const filled=edSerieFill();const x=edCollect();
   const sg=suggestPos(x),cat=normCat(x.categoria),keep=sel.value;ED.sug=sg;
   sel.innerHTML=`<option value="auto">Sugerida: ${esc(sg.why)}</option><option value="end">Al final de ${esc(cat)}</option><option value="custom">Justo después de otra pieza…</option>`;
   if(keep==="end"||keep==="custom")sel.value=keep;
   document.getElementById("dl-pos").innerHTML=DATA.filter(d=>d.categoria===cat).map(d=>`<option value="${esc(d.nombre)}">`).join("");
-  document.getElementById("edPosHint").textContent=""}
+  document.getElementById("edPosHint").textContent=filled?`Es un número nuevo de una serie que ya tienes: he copiado editorial, formato, personajes y autores de «${filled.nombre}» (marcados en dorado). Cambia lo que no coincida.`:""}
 function closeEditor(){document.getElementById("edOv").hidden=true;document.body.style.overflow=""}
 function edCollect(){const f=document.getElementById("edForm"),g=k=>(f[k]?String(f[k].value||"").trim():"");
   let nombre=g("nombre");const firm=f.firmado.checked,who=g("firmante");if(firm&&who)nombre+=` (Firmado por ${who})`;else if(firm&&!g("lugar_firma")&&!g("foto_firma"))nombre+=" (Firmado)";
@@ -4959,6 +4972,10 @@ const fmtE=n=>n==null?"—":n.toLocaleString(LOCALE,{minimumFractionDigits:2,max
 const fmtD=n=>n==null?"—":"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const RAR_ORDER=["SEC","SR","SP","TR","L","R","UC","C","P"];
 const TCG_RAR={SEC:"#f0d48a",SP:"#ff8ad1",TR:"#ff8ad1",SR:"#cdbbff",L:"#ff7a6b",R:"#6fb1ff",UC:"#6fd3a0",C:"#9a9aa6",PR:"#ffb057",P:"#ffb057"};
+/* lo «chula» que es una carta: pesa la rareza y que sea ilustración alternativa, y el precio solo desempata y empuja */
+const TCG_COOL={SEC:60,SP:70,TR:70,SR:35,L:30,P:25,PR:25,R:10,UC:3,C:0};
+function tcgCool(i){const c=i.c||{},k=String(i.x.variante||""),v=tcgItemVal(i)||0;
+  return (TCG_COOL[tcgRar(c)]||0)+(/_p\d+/.test(k)||/alternativ|manga|special|treasure|\bSP\b/i.test((c.sub||"")+" "+(c.name||""))?40:0)+Math.min(45,12*Math.log2(1+v))}
 const tcgRar=c=>String(c&&c.rarity||"").trim().toUpperCase().split(/\s+/)[0];
 /* nombre limpio + versión: «Monkey.D.Luffy (024)» → Monkey.D.Luffy · «Shanks (Parallel)» → Shanks + Parallel */
 function tcgNm(c,x){let n=String(c&&c.name||x&&x.codigo||"").trim(),sub=String(c&&c.sub||""),m;const CODE=/\s*-\s*[A-Z]{1,4}\d{0,2}-\d{1,3}\s*$/;
@@ -5274,7 +5291,7 @@ function tcgDraw(){const bd=document.getElementById("tcgBinder");if(!bd)return;c
   const inP={};if(F.sort==="resumen"&&F.tab!=="deseos"&&!q&&!F.rar&&!F.color)items.forEach(i=>{if(i.x.notas&&i.c&&i.c.cat&&i.c.set_name===i.x.notas)inP[i.x.notas]=1});
   const gOf=i=>inP[i.x.notas]?i.x.notas:"",names=[...new Set(L.map(gOf).filter(Boolean))];
   if(names.length){const RO=["L","SEC","SP","TR","SR","P","R","UC","C"],ro=i=>{const n=RO.indexOf(tcgRar(i.c));return n<0?9:n},OP=TCGS.open||(TCGS.open=new Set());
-    const loose=L.filter(i=>!gOf(i)),shown=TCGS.allLoose?loose:loose.slice(0,18),ord=[...shown];
+    const loose=L.filter(i=>!gOf(i)).map((i,n)=>[tcgCool(i),n,i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(a=>a[2]),shown=TCGS.allLoose?loose:loose.slice(0,18),ord=[...shown];
     let h=loose.length?`<div class="tcg-g">Destacadas<small>${loose.length} ${loose.length===1?"carta suelta":"cartas sueltas"}</small></div>`+cardsHTML(shown)+(loose.length>shown.length?`<button type="button" class="tcg-more" id="tcgMore">Ver las ${loose.length} cartas sueltas</button>`:""):"";
     h+=`<div class="tcg-g">Mazos y cajas<small>${names.length}</small></div>`;
     names.forEach(n=>{const G=L.filter(i=>gOf(i)===n).sort((a,b)=>ro(a)-ro(b)||byCode(a,b)),ld=G.filter(i=>tcgRar(i.c)==="L"),hd=(ld.length?ld:G.slice(0,1)).slice(0,3),open=OP.has(n),fx=OWNER&&TCGS.fix&&TCGS.fix[n];
