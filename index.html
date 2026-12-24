@@ -4577,7 +4577,7 @@ function achDefs(){const S=seriesAll(),sig=DATA.filter(d=>d.firmado);const fset=
     {k:"ht",ic:"flame",t:"Coleccionista premium",d:"Figuras Hot Toys",v:DATA.filter(d=>/hot toys/i.test(d.marca||"")).length,th:[1,10,25,50]},
     {k:"fan",ic:"heart",t:topC?"Fan nº1 de "+topC.name:"Fan nº1",d:"Piezas de tu personaje favorito",v:topC?topC.n:0,th:[25,50,100,200]},
     {k:"var",ic:"star",t:"Cazador de variantes",d:"Portadas variantes",v:DATA.filter(d=>/variant|variante/i.test(d.nombre||"")).length,th:[5,25,50,100]},
-    ...((typeof TCGS!=="undefined"&&TCGS.rows.some(x=>!x.wish))?(()=>{const O=TCGS.rows.filter(x=>!x.wish),it=O.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null}));
+    ...((typeof TCGS!=="undefined"&&TCGS.rows.some(x=>!x.wish))?(()=>{const O=TCGS.rows.filter(x=>!x.wish),it=O.map(x=>({x,c:tcgCard(x)||null}));
       return [{k:"tcg",ic:"manga",t:"Duelista",d:"Cartas en la carpeta",v:O.reduce((a,x)=>a+x.cantidad,0),th:[10,50,100,250]},
         {k:"tcgv",ic:"star",t:"Tesoro pirata",d:"Valor de la carpeta en €",v:Math.round(it.reduce((a,i)=>a+tcgItemVal(i)*i.x.cantidad,0)),th:[50,200,500,1000]},
         {k:"tcgs",ic:"flame",t:"Cazador de secretas",d:"Cartas secretas, especiales y alternativas",v:it.filter(i=>/^(SEC|SP|TR)$/.test(tcgRar(i.c))||/_p\d/.test(i.x.variante)).length,th:[1,3,10,25]}]})():[]),
@@ -4897,6 +4897,8 @@ const TCG_HEAD=["codigo","variante","cantidad","idioma","estado","id_cardmarket"
 const TCGS={rows:[],cards:{},json:null,loaded:false,filter:{set:"",color:"",sort:"resumen"},live:{}};
 if(TCG.url)document.body.classList.add("has-tcg");   /* con la pestaña publicada, TCG se ve siempre (también sin iniciar sesión) */
 const OPT_API="https://optcgapi.com/api/sets/card/";
+/* carta en japonés: misma ficha y precio, pero con la imagen de la edición japonesa si la tarea la ha guardado */
+function tcgCard(x){const c=TCGS.cards[x.variante||x.codigo];if(!c||!c.img_jp||!/^jap/i.test(x.idioma||""))return c;return c._jp||(c._jp=Object.assign({},c,{img:c.img_jp}))}
 const tcgImg=c=>c&&(c.img?mirBase()+c.img:c.img_src)||"";
 function tcgParse(rows){if(!rows||!rows.length)return[];const H=rows[0].map(h=>norm(h).trim());const ix=k=>H.indexOf(k);
   return rows.slice(1).map((r,i)=>({row:i+2,codigo:String(r[ix("codigo")]||"").trim().toUpperCase(),variante:String(r[ix("variante")]||"").trim(),cantidad:+(r[ix("cantidad")]||1)||1,
@@ -4949,7 +4951,7 @@ async function tcgLoad(force){if(TCGS.loaded&&!force)return;
     if(c&&x.img&&/^https?:/i.test(x.img)&&!c.img)c=Object.assign({},c,{img_src:x.img});
     if(c)TCGS.cards[k]=c});
   TCGS.loaded=true;document.body.classList.toggle("has-tcg",!!TCGS.rows.length||OWNER||!!TCG.url)}
-const tcgVal=(x,c)=>{c=c||TCGS.cards[x.variante||x.codigo]||{};const e=c.eur&&(c.eur.trend||c.eur.avg30||c.eur.avg)||null;return {eur:e,usd:c.usd||null}};
+const tcgVal=(x,c)=>{c=c||tcgCard(x)||{};const e=c.eur&&(c.eur.trend||c.eur.avg30||c.eur.avg)||null;return {eur:e,usd:c.usd||null}};
 const TCG_COL={Red:"#e5484d",Green:"#30a46c",Blue:"#3e8eef",Purple:"#8e4ec6",Black:"#6f6e77",Yellow:"#f5d90a"};
 const tcgColors=c=>String(c&&c.color||"").split(/[\/\s]+/).filter(Boolean);
 const fmtE=n=>n==null?"—":n.toLocaleString(LOCALE,{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
@@ -5005,7 +5007,7 @@ async function tcgSetOpen(p,flt){const ov=document.getElementById("tsOv"),C=awai
       b.classList.replace("miss","wish");b.querySelector("span").insertAdjacentHTML("beforeend","<i>♡</i>");toast(`${C[id][0]} · apuntada en tu lista de deseos ✓`);TCGS.dirty=true}catch(e){toast("No se pudo guardar: "+e.message);b.disabled=false}})}
 function tcgSetClose(){const ov=document.getElementById("tsOv");if(!ov||ov.hidden)return;ov.hidden=true;document.body.style.overflow="";if(TCGS.dirty){TCGS.dirty=false;renderTCG(true)}}
 /* ---------- edición rápida (dueño): mantener pulsada una carta ---------- */
-function tcgQuick(x){const ov=document.getElementById("tqOv"),c=TCGS.cards[x.variante||x.codigo],nm=tcgNm(c,x);let q=x.cantidad;
+function tcgQuick(x){const ov=document.getElementById("tqOv"),c=tcgCard(x),nm=tcgNm(c,x);let q=x.cantidad;
   ov.querySelector("#tqT").textContent=nm.n;ov.querySelector("#tqS").textContent=[x.codigo,nm.sub].filter(Boolean).join(" · ");
   const qe=ov.querySelector("#tqQ"),sy=()=>qe.textContent=q;sy();ov.querySelector("#tqM").onclick=()=>{q=Math.max(1,q-1);sy()};ov.querySelector("#tqP").onclick=()=>{q++;sy()};
   const se=ov.querySelector("#tqE");se.value=x.wish?"Near Mint":(x.estado||"Near Mint");se.closest("label").hidden=!!x.wish;
@@ -5045,7 +5047,7 @@ function gsRun(){const box=document.getElementById("gsRes"),raw=document.getElem
     const C=(typeof CHAR_LIST!=="undefined"?CHAR_LIST:[]).filter(c=>hit(norm(c.name))).slice(0,4);
     const P=DATA.filter(d=>hit(d._s||norm(d.nombre)));P.sort((a,b)=>(coolScore(b)-coolScore(a)));
     const F=new Map();DATA.forEach(d=>{if(d.firmado)splitPeople(d.firmante||"").forEach(n=>{if(hit(norm(n)))F.set(n,(F.get(n)||0)+1)})});
-    const T=(typeof TCGS!=="undefined"&&TCGS.rows||[]).map(x=>({x,k:x.variante||x.codigo,c:TCGS.cards[x.variante||x.codigo]})).filter(i=>hit(norm([i.x.codigo,i.c&&i.c.name,i.c&&i.c.set_name,i.x.notas].join(" "))));
+    const T=(typeof TCGS!=="undefined"&&TCGS.rows||[]).map(x=>({x,k:x.variante||x.codigo,c:tcgCard(x)})).filter(i=>hit(norm([i.x.codigo,i.c&&i.c.name,i.c&&i.c.set_name,i.x.notas].join(" "))));
     const V=(typeof ALL_VIDEOS!=="undefined"&&avail.includes("videos")?ALL_VIDEOS:[]).filter(v=>hit(norm(v.t)));
     if(S.length){html+=head("Secciones");S.forEach(v=>{html+=row({t:secName(v),th:ti(v),c:SEC_COL[v],go:()=>showView(v)})})}
     if(C.length){html+=head("Personajes",SEC_COL.personajes);C.forEach(c=>{const u=c.cover?(c.cover.thumb||c.cover.imagen||(c.cover.fotos||[])[0]):"";html+=row({t:c.name,s:`${c.n} piezas`,th:u?th(u):ti("personajes"),c:SEC_COL.personajes,go:()=>enterUni(c.id)})})}
@@ -5090,7 +5092,7 @@ function onbOpen(force){try{if(!force&&(localStorage.getItem("mc-onb")||OWNER))r
 function wrappedSlides(){const Y=new Date().getFullYear(),inY=t=>String(t||"").includes(String(Y)),figs=DATA.filter(d=>d.categoria==="Figuras y Réplicas").length,com=DATA.filter(d=>d.categoria==="Cómics").length,man=DATA.filter(d=>d.categoria==="Mangas").length;
   const newP=DATA.filter(d=>inY(d.alta)).length,sig=DATA.filter(d=>d.firmado),F=new Map();sig.forEach(d=>splitPeople(d.firmante||"").forEach(n=>F.set(n,(F.get(n)||0)+1)));const topF=[...F.entries()].sort((a,b)=>b[1]-a[1])[0];
   const c0=CHAR_LIST[0],cImg=c0&&c0.cover?(c0.cover.imagen||(c0.cover.fotos||[])[0]||""):"";
-  const O=(typeof TCGS!=="undefined"?TCGS.rows:[]).filter(x=>!x.wish),it=O.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo})),top=it.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a))[0];
+  const O=(typeof TCGS!=="undefined"?TCGS.rows:[]).filter(x=>!x.wish),it=O.map(x=>({x,c:tcgCard(x)||null,k:x.variante||x.codigo})),top=it.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a))[0];
   const val=it.reduce((a,i)=>a+tcgItemVal(i)*i.x.cantidad,0),newC=O.filter(x=>inY(x.fecha)).reduce((a,x)=>a+x.cantidad,0),up=it.map(i=>({i,d:tcgMove(i.k,365)})).filter(m=>m.d>0).sort((a,b)=>b.d-a.d)[0];
   let got=0,max=0;try{achDefs().forEach(a=>{max+=4;a.th.forEach(t=>{if(a.v>=t)got++})})}catch(_){}
   const S=[{k:String(Y),t:"Tu año en El Orbe",p:"Un repaso rápido a la colección, tal y como está hoy.",ic:`<img src="${EMBLEM}" alt="">`},
@@ -5120,12 +5122,12 @@ function sinceVisit(){try{const box=document.getElementById("sinceBox");if(!box)
     if(!prev||sessionStorage.getItem("mc-since-x")==="1"){box.hidden=true;return}
     const had=new Set(prev.p||[]),nP=Math.abs(cur.n-prev.n)>80?[]:DATA.filter(d=>!had.has(d.slug)),pc=prev.c||{};
     const nC=R.filter(x=>!x.wish&&!((x.variante||x.codigo) in pc)),mv=R.map(x=>{const k=x.variante||x.codigo,a=pc[k]&&pc[k][1],b=cur.c[k][1];return a&&b&&Math.abs(b-a)>=.5&&Math.abs(b-a)/a>=.05?{x,k,d:(b-a)/a*100}:null}).filter(Boolean).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
-    const deals=R.filter(x=>tcgDeal(x,TCGS.cards[x.variante||x.codigo]));
+    const deals=R.filter(x=>tcgDeal(x,tcgCard(x)));
     if(!nP.length&&!nC.length&&!mv.length&&!deals.length){box.hidden=true;return}
     const m=Math.round((Date.now()-prev.t)/6e4),ago=m<90?`${Math.max(1,m)} min`:m<2880?`${Math.round(m/60)} h`:`${Math.round(m/1440)} días`,L=[];
     nP.slice(0,5).forEach(d=>L.push({t:d.titulo||d.nombre,s:"Pieza nueva",u:d.thumb||d.imagen||"",c:SEC_COL.coleccion,go:()=>openModal(d,nP)}));
     if(nP.length>5)L.push({t:`+${nP.length-5} piezas más`,s:"Ver la colección",c:SEC_COL.coleccion,go:()=>showView("coleccion")});
-    const card=(x,s,extra)=>{const k=x.variante||x.codigo,c=TCGS.cards[k];L.push({t:tcgNm(c,x).n,s,x:extra||"",u:tcgImg(c),card:1,c:SEC_COL.tcg,go:()=>{TCGS.filter.tab=x.wish?"deseos":"carpeta";showView("tcg");setTimeout(()=>openTcgCard(k,x.row),90)}})};
+    const card=(x,s,extra)=>{const k=x.variante||x.codigo,c=tcgCard(x);L.push({t:tcgNm(c,x).n,s,x:extra||"",u:tcgImg(c),card:1,c:SEC_COL.tcg,go:()=>{TCGS.filter.tab=x.wish?"deseos":"carpeta";showView("tcg");setTimeout(()=>openTcgCard(k,x.row),90)}})};
     deals.forEach(x=>card(x,"🎯 Ya está en tu precio"));nC.slice(0,4).forEach(x=>card(x,"Carta nueva"));mv.forEach(o=>card(o.x,o.d>0?"Ha subido":"Ha bajado",`<em class="${o.d>0?"up":"down"}">${o.d>0?"▲":"▼"} ${Math.abs(o.d).toLocaleString(LOCALE,{maximumFractionDigits:0})} %</em>`));
     box.innerHTML=`<div class="sn-h"><div><small>Desde tu última visita · hace ${ago}</small><b>${[nP.length?`${nP.length} ${nP.length===1?"pieza nueva":"piezas nuevas"}`:"",nC.length?`${nC.length} ${nC.length===1?"carta nueva":"cartas nuevas"}`:"",mv.length?"precios que se mueven":"",deals.length?"deseos en precio":""].filter(Boolean).join(" · ")}</b></div><button type="button" id="snX" aria-label="Ocultar">×</button></div>
       <div class="sn-row" data-noswipe>${L.map((o,i)=>`<button type="button" class="sn-c" data-i="${i}" style="--c:${o.c}"><span class="sn-t${o.card?" card":""}"${o.u?` style="background-image:url('${esc(o.u)}')"`:""}></span><span><small>${o.s}</small><b>${esc(o.t)}</b>${o.x||""}</span></button>`).join("")}</div>`;
@@ -5171,7 +5173,7 @@ function renderHomeNav(){const box=document.getElementById("homeNav");if(!box||t
   box.querySelectorAll(".hn").forEach(b=>b.onclick=()=>showView(b.dataset.view))}
 /* resumen de la carpeta en la portada y en Stats */
 function tcgHome(){try{renderHomeNav()}catch(_){}const R=(TCGS.rows||[]).filter(x=>!x.wish),h=document.getElementById("tcgHome"),st=document.getElementById("statTcg");if(h)h.hidden=!R.length;if(st)st.hidden=!R.length;if(!R.length||!h||!st)return;
-  const items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo}));let tE=0,tD=0,nC=0,nE=0;
+  const items=R.map(x=>({x,c:tcgCard(x)||null,k:x.variante||x.codigo}));let tE=0,tD=0,nC=0,nE=0;
   items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur){tE+=v.eur*x.cantidad;nE++}if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
   const ranked=items.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a)),top=ranked[0],fan=ranked.filter(i=>i.c&&tcgImg(i.c)).slice(0,3);
   const allE=nE===items.length&&tE>0,val=allE?fmtE(tE):tD?fmtD(tD):tE?fmtE(tE):"—";
@@ -5201,7 +5203,7 @@ async function renderTCG(force){const box=document.getElementById("tcgBox");if(!
     box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);wireTabs();try{tcgHome()}catch(_){}return}
   if(!R.length){box.innerHTML=`<div class="tcg-empty"><div class="tcg-empty-c"></div><h3>${own?"Tu carpeta de cartas está vacía":"Aún no hay cartas"}</h3><p>${own?"Añade tu primera carta con su código (por ejemplo OP01-120). Yo me encargo de la imagen y del precio.":"Muy pronto aquí estarán las cartas de One Piece de la colección."}</p>${own?`<button type="button" class="x-btn main" data-tcg-add>+ Añadir carta</button>`:""}</div>`;
     box.querySelectorAll("[data-tcg-add]").forEach(b=>b.onclick=openTcgAdd);return}
-  const items=TCGS.items=R.map(x=>({x,c:TCGS.cards[x.variante||x.codigo]||null,k:x.variante||x.codigo}));try{tcgHome()}catch(_){}
+  const items=TCGS.items=R.map(x=>({x,c:tcgCard(x)||null,k:x.variante||x.codigo}));try{tcgHome()}catch(_){}
   let tE=0,tD=0,nC=0,nE=0;items.forEach(({x,c})=>{const v=tcgVal(x,c);if(v.eur){tE+=v.eur*x.cantidad;nE++}if(v.usd)tD+=v.usd*x.cantidad;nC+=x.cantidad});
   const ranked=items.slice().sort((a,b)=>tcgItemVal(b)-tcgItemVal(a)),top=ranked[0];
   const sets=[...new Set(items.map(i=>i.c&&i.c.set).filter(Boolean))].sort();const cols=[...new Set(items.flatMap(i=>tcgColors(i.c)))].sort();
@@ -5303,7 +5305,7 @@ function sparkSVG(H){if(!H||H.length<2)return "";const P=H.map(h=>h[1]||h[2]||0)
   const mn=Math.min(...P),mx=Math.max(...P),W=300,Hh=70,sx=W/(P.length-1),sy=v=>Hh-6-(mx===mn?.5:(v-mn)/(mx-mn))*(Hh-12);
   const d=P.map((v,i)=>`${i?"L":"M"}${(i*sx).toFixed(1)},${sy(v).toFixed(1)}`).join("");
   return `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="tcg-spark"><path d="${d} L${W},${Hh} L0,${Hh}Z" fill="rgba(var(--gold-rgb),.14)"/><path d="${d}" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg>`}
-function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&(!row||r.row===row))||TCGS.rows.find(r=>(r.variante||r.codigo)===k);const c=TCGS.cards[k];if(!x)return;
+function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&(!row||r.row===row))||TCGS.rows.find(r=>(r.variante||r.codigo)===k);const c=x?tcgCard(x):TCGS.cards[k];if(!x)return;
   const v=tcgVal(x,c),H=(TCGS.json&&TCGS.json.hist&&TCGS.json.hist[k])||[];const ov=document.getElementById("tcgOv");
   const cm=c&&c.cm,cand=(c&&c.cand)||[],nm=tcgNm(c,x),r=tcgRar(c),ap=cm&&cm.aprox?"≈ ":"";
   const txt=c&&c.text?esc(String(c.text)).replace(/\[([^\]]{1,40})\]/g,"<mark>$1</mark>"):"";
@@ -5376,7 +5378,7 @@ async function tcgFixScan(){const names=[...new Set(TCGS.rows.filter(x=>!x.wish&
   const ch=JSON.stringify(Object.keys(fix))!==JSON.stringify(Object.keys(TCGS.fix||{}));TCGS.fix=fix;return ch}
 function tcgDeckEdit(n){const f=TCGS.fix&&TCGS.fix[n];if(!f)return;let ov=document.getElementById("tdOv");
   if(!ov){ov=document.createElement("div");ov.className="x-ov tq-ov";ov.id="tdOv";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");document.body.appendChild(ov)}
-  const RO=["L","SR","P","R","UC","C"],R=TCGS.rows.filter(x=>!x.wish&&x.notas===n).map(x=>({x,c:TCGS.cards[x.variante||x.codigo]})).sort((a,b)=>RO.indexOf(tcgRar(a.c))-RO.indexOf(tcgRar(b.c))||a.x.codigo.localeCompare(b.x.codigo));
+  const RO=["L","SR","P","R","UC","C"],R=TCGS.rows.filter(x=>!x.wish&&x.notas===n).map(x=>({x,c:tcgCard(x)})).sort((a,b)=>RO.indexOf(tcgRar(a.c))-RO.indexOf(tcgRar(b.c))||a.x.codigo.localeCompare(b.x.codigo));
   const q=R.map(i=>Math.max(i.x.cantidad,f.Q[i.x.variante.replace(/~o$/,"")]||i.x.cantidad));
   ov.innerHTML=`<div class="tq tdq"><button type="button" class="x-x" aria-label="Cerrar">×</button><h3>Copias del mazo</h3><p>${esc(n)}. El mazo trae 51 cartas: ${f.exact?"te propongo el reparto habitual (1 líder, 2 de cada SR y de la promo, 4 del resto). Revísalo y guarda.":"parto del reparto habitual, pero en este mazo no cuadra solo. Ajusta las que no coincidan con tus cartas."}</p>
     <div class="tdq-l">${R.map((i,j)=>{const u=i.c?tcgImg(i.c):"";return `<div class="tdq-r">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:"<span></span>"}<div><b>${esc(tcgNm(i.c,i.x).n)}</b><small>${esc(i.x.codigo)} · ${esc(tcgRar(i.c)||"")}</small></div><div class="tq-st"><button type="button" data-j="${j}" data-d="-1" aria-label="Una menos">−</button><b id="tdq${j}">${q[j]}</b><button type="button" data-j="${j}" data-d="1" aria-label="Una más">+</button></div></div>`}).join("")}</div>

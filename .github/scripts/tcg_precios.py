@@ -18,6 +18,7 @@ IMG_DIR = "tcg"
 OPT = "https://optcgapi.com/api/{}/card/{}/"
 OPT_RUTAS = ("sets", "decks", "promos")          # la web usa «sets»; las otras dos son de respaldo (mazos y promos)
 OFICIAL = "https://en.onepiece-cardgame.com/images/cardlist/card/{}.png"   # respaldo de imagen si optcgapi no responde
+OFICIAL_JP = "https://www.onepiece-cardgame.com/images/cardlist/card/{}.png"   # misma lista, edición japonesa
 CM = "https://downloads.s3.cardmarket.com/productCatalog/"
 CM_PRODUCTOS = CM + "productList/products_singles_{}.json"
 CM_PRECIOS = CM + "priceGuide/price_guide_{}.json"
@@ -637,8 +638,22 @@ def main():
                 for k, c in mejor[1].items():
                     poner(k, c)
 
+    # Cartas apuntadas en japonés: además de la imagen normal se guarda la de la edición japonesa (tcg/<clave>_jp.webp).
+    # Solo si la lista japonesa tiene esa misma versión; si no, la web sigue enseñando la inglesa.
+    for clave in {(f["variante"] or f["codigo"]) for f in filas if norm(f["idioma"]).startswith("jap")}:
+        carta = cartas.get(clave)
+        if not carta or carta.get("own") or any(f["img"].lower().startswith("https://") for f in filas
+                                                if (f["variante"] or f["codigo"]) == clave):   # foto propia: manda esa
+            continue
+        ident = carta.get("img_of") or (clave[:-2] if clave.endswith("~o") else clave.split("~")[0])
+        if not re.fullmatch(r"[A-Z0-9]+-\d+(_[pr]\d+)?", ident):
+            continue
+        ruta = copiar_imagen(clave + "_jp", OFICIAL_JP.format(ident))
+        if ruta:
+            carta["img_jp"] = ruta
+
     hist = {k: v for k, v in hist.items() if k in cartas}
-    usadas = {os.path.basename(c["img"]) for c in cartas.values() if c.get("img")}
+    usadas = {os.path.basename(c[k]) for c in cartas.values() for k in ("img", "img_jp") if c.get(k)}
     if os.path.isdir(IMG_DIR):
         for fichero in os.listdir(IMG_DIR):
             if fichero not in usadas and os.path.isfile(os.path.join(IMG_DIR, fichero)):
