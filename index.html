@@ -2835,7 +2835,7 @@ const mirHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i
 const mirBase=()=>new URL(".",location.href).href;
 function applyMirror(list){if(!MIR.map)return;list.forEach(d=>{const o=d._img0||d.imagen;if(!o)return;d._img0=o;
   const h=mirHash(o),f=MIR.map[h];
-  if(f){const dir=mirBase()+(MIR.dir||"img")+"/",L=dir+"l/"+h+".webp",S=dir+"s/"+h+".webp";d.imagen=L;d.thumb=S;MIR.orig.set(L,o);MIR.orig.set(S,o)}
+  d.bgw=f===2;if(f){const dir=mirBase()+(MIR.dir||"img")+"/",L=dir+"l/"+h+".webp",S=dir+"s/"+h+".webp";d.imagen=L;d.thumb=S;MIR.orig.set(L,o);MIR.orig.set(S,o)}
   else{d.imagen=o;d.thumb=""}})}
 fetch("imagenes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;MIR.map=j.items;MIR.dir=j.dir||"img";MIR.made=j.made||"";MIR.pages=!!j.pages;MIR.fails=j.fails||[];
   if(typeof DATA!=="undefined"&&DATA.length&&typeof afterData==="function"){applyMirror(DATA);afterData()}
@@ -3917,6 +3917,15 @@ function showAskOk(){document.getElementById("askBody").hidden=true;document.get
 let UNI_LIST=[],UNI_BY={};
 const uniTxt=d=>norm([d.nombre,d.linea,d.personajes].join(" | "));
 const titleCase=s=>s===s.toUpperCase()&&s.length>3?s.toLowerCase().replace(/(^|\s|-)\S/g,m=>m.toUpperCase()):s;
+/* qué fotos lucen en las portadas de universos y personajes: mandan las figuras de gama alta; los Funko y similares
+   y las fotos de catálogo con fondo blanco (marcadas por la tarea de copias) se quedan para el final */
+const PIC_PREM=d=>/hot toys|tamashii|mezco|figma/i.test(d.marca||"")||/masterpiece|master series|1\/6|1\/4|grandista|maximatic|masterlise|king of artist|artscale|figurizma|one 12|glitter|s\.h\.figuarts/i.test(d.linea||"");
+const PIC_MEH=d=>/funko|lego|playmobil|jada|jakks/i.test(d.marca||"")||/\bpop\b|peluche|llavero|nendoroid|chibi|model kit|q posket/i.test((d.linea||"")+" "+(d.tipo||""));
+const picScore=d=>{const fig=d.categoria==="Figuras y Réplicas",meh=PIC_MEH(d);return (PIC_PREM(d)?40:0)+(fig&&!meh?15:0)+(meh?-60:0)+(d.bgw?-45:0)+(d.firmado?8:0)+(d.categoria==="Cómics"?3:0)};
+const picTop=(pics,n)=>{if(!pics.length)return [];const b=picScore(pics[0]);return pics.filter((d,i)=>!i||picScore(d)>=b-12).slice(0,n)};
+/* la pieza estrella: la firmada, la limitada o la de gama alta; con tu sesión, además pesa lo que te costó */
+const starScore=d=>{const t=(d.nombre||"")+" "+(d.linea||"");return (d.firmado?60+((d.fotos||[]).length?10:0):0)+(/limited|limitad|exclusiv|numerad|sketch|remarque|blind bag|virgin|foil|1:\d+|convention|sdcc/i.test(t)?25:0)+(PIC_PREM(d)?35:0)+(PIC_MEH(d)?-20:0)
+  +(d.categoria==="Figuras y Réplicas"?5:0)+((d.imagen||(d.fotos||[])[0])?5:0)+(typeof d.precio==="number"&&d.precio>0?Math.min(d.precio,3000)/4:0)};
 function computeUniverses(){
   const byName={};UNIVERSES.forEach(u=>{byName[norm(u.name)]=u.id;byName[norm(u.name).replace(/\s+/g,"")]=u.id;byName[u.id]=u.id;(u.al||[]).forEach(a=>{byName[norm(a)]=u.id;byName[norm(a).replace(/\s+/g,"")]=u.id})});
   const extra={};
@@ -3931,10 +3940,10 @@ function computeUniverses(){
   cnt={};DATA.forEach(d=>{if(d.uni)cnt[d.uni]=(cnt[d.uni]||0)+1});
   UNI_BY={};UNI_LIST=[...UNIVERSES,...Object.values(extra)].filter(u=>(cnt[u.id]||0)>=UNI_MIN).map(u=>{
     const L=DATA.filter(d=>d.uni===u.id);
-    const sc=d=>(/hot toys|tamashii|mezco/i.test(d.marca||"")||/masterpiece|master series|1\/6|grandista|maximatic/i.test(d.linea||"")?5:0)+(d.firmado?3:0)+(d.categoria==="Figuras y Réplicas"?2:0)+(d.categoria==="Cómics"?1:0);
+    const sc=picScore;
     const pics=L.filter(d=>d.imagen).map(d=>({d,s:sc(d)})).sort((a,b)=>b.s-a.s||a.d.ref.localeCompare(b.d.ref)).map(x=>x.d);
-    const day=Math.floor(Date.now()/864e5),top=pics.slice(0,6);
-    const pick=String(u.cover||"").split(",").map(s=>s.trim().toUpperCase()).filter(Boolean).map(r=>L.find(d=>String(d.ref).toUpperCase()===r&&(d.imagen||(d.fotos||[])[0]))).filter(Boolean);
+    const day=Math.floor(Date.now()/864e5),top=picTop(pics,6);
+    const pick=String(u.cover||"").split(",").map(s=>s.trim().toUpperCase()).filter(Boolean).map(r=>L.find(d=>String(d.ref).toUpperCase()===r&&(d.imagen||(d.fotos||[])[0]))).filter(Boolean).filter((d,_,A)=>!(PIC_MEH(d)||d.bgw)||A.every(x=>PIC_MEH(x)||x.bgw));
     const cover=pick.length?pick[day%pick.length]:(top.length?top[day%top.length]:null);
     if(cover){const i=pics.indexOf(cover);if(i>0)pics.splice(i,1);if(i!==0)pics.unshift(cover)}
     const o=Object.assign({},u,{n:L.length,fig:L.filter(d=>d.categoria==="Figuras y Réplicas").length,com:L.filter(d=>d.categoria==="Cómics").length,
@@ -4323,11 +4332,11 @@ const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function computeChars(){
   DATA.forEach(d=>d.chars=[]);
   const txt=d=>norm(d.nombre)+" | "+norm(d.personajes||"");
-  const sc=d=>(d.categoria==="Figuras y Réplicas"?6:0)+(/hot toys|tamashii|mezco/i.test(d.marca||"")||/masterpiece|master series|1\/6|grandista|maximatic/i.test(d.linea||"")?5:0)+(d.firmado?2:0);
+  const sc=picScore;
   const build=(c,L)=>{const id=c.id;L.forEach(d=>d.chars.push(id));
     const pics=L.filter(d=>d.imagen).map(d=>({d,s:sc(d)})).sort((a,b)=>b.s-a.s||a.d.ref.localeCompare(b.d.ref)).map(x=>x.d);
-    const pick=String(c.cover||"").split(",").map(s=>s.trim().toUpperCase()).filter(Boolean).map(r=>L.find(d=>String(d.ref).toUpperCase()===r&&(d.imagen||(d.fotos||[])[0]))).filter(Boolean);
-    const day=Math.floor(Date.now()/864e5),top=pics.slice(0,4);
+    const pick=String(c.cover||"").split(",").map(s=>s.trim().toUpperCase()).filter(Boolean).map(r=>L.find(d=>String(d.ref).toUpperCase()===r&&(d.imagen||(d.fotos||[])[0]))).filter(Boolean).filter((d,_,A)=>!(PIC_MEH(d)||d.bgw)||A.every(x=>PIC_MEH(x)||x.bgw));
+    const day=Math.floor(Date.now()/864e5),top=picTop(pics,4);
     const cover=pick.length?pick[day%pick.length]:(top.length?top[day%top.length]:null);
     if(cover){const i=pics.indexOf(cover);if(i>0)pics.splice(i,1);if(i!==0)pics.unshift(cover)}
     return Object.assign({},c,{id,kind:"char",logo:"",n:L.length,fig:L.filter(d=>d.categoria==="Figuras y Réplicas").length,com:L.filter(d=>d.categoria==="Cómics").length,
@@ -4417,7 +4426,7 @@ function udVol(p){if(!p||p.querySelector(".ud-volrow"))return;const r=document.c
 
 /* ---------- 4. CABECERA RICA (universos y personajes) ---------- */
 function uniHeroExtras(hero,u){const pool=uniPool();if(!pool.length)return;const set=new Set(pool);
-  const star=(u.pics&&u.pics[0])||pool.find(d=>d.imagen);
+  const star=pool.map((d,i)=>[starScore(d),i,d]).sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0][2];
   const last=pool.reduce((a,d)=>!a||d.id>a.id?d:a,null);
   const S=seriesAll().filter(s=>s.items.some(d=>set.has(d))&&s.have>=2&&!s.dropped).sort((a,b)=>(b.have/(b.span||b.upto))-(a.have/(a.span||a.upto))||b.have-a.have);
   const best=S[0];const img=d=>d?(d.thumb||d.imagen||(d.fotos||[])[0]||""):"";

@@ -156,6 +156,19 @@ def copiar(url: str):
 
 
 # ---------------------------------------------------------------- imágenes de vista previa (og)
+def fondo_blanco(h):
+    """True si el borde de la miniatura es casi todo blanco (foto de catálogo)."""
+    try:
+        im = Image.open(f"{OUT_DIR}/s/{h}.webp").convert("RGB")
+        im.thumbnail((64, 64))
+        w, a = im.size
+        px = im.load()
+        borde = [px[x, y] for x in range(w) for y in (0, 1, a - 2, a - 1)] + [px[x, y] for y in range(a) for x in (0, 1, w - 2, w - 1)]
+        return sum(1 for c in borde if min(c) >= 235) / len(borde) >= 0.6
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def fuente(paquete, peso, px):
     base = f".fonts/node_modules/@fontsource/{paquete}/files/{paquete}-latin-{peso}-normal"
     for ruta in (base + ".woff2", base + ".woff", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
@@ -314,7 +327,7 @@ def main():
     items, fallos = {}, []
     for url, h, err in res:
         if h:
-            items[h] = 1
+            items[h] = 2 if fondo_blanco(h) else 1     # 2 = foto de catálogo sobre blanco: la web no la usa de portada
         else:
             fallos.append({"nombre": urls[url], "url": url, "error": err})
     usados = {f"{h}.webp" for h in items}
