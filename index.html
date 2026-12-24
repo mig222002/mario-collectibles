@@ -3040,6 +3040,9 @@ function closeModal(opt){opt=opt||{};mList=null;const ov=document.getElementById
   if(modalPushed){modalPushed=false;_backClose=true;setTimeout(()=>{_backClose=false},700);history.back()}else{history.replaceState(null,"",hashFor(curView))}}
 document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal()});
 document.addEventListener("keydown",e=>{if(askIsOpen()){if(e.key==="Escape"){e.preventDefault();closeAsk()}return}
+  /* escribiendo en un campo (editor de piezas, buscadores…): las flechas son del texto, no de la ficha de detrás */
+  {const t=e.target,ed=document.getElementById("edOv"),edOpen=ed&&!ed.hidden;
+    if(edOpen||(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName||"")||t.isContentEditable))){if(e.key==="Escape"&&edOpen){e.preventDefault();closeEditor()}return}}
   if(!document.getElementById("vit").hidden){vitKey(e);return}
   if(lbOpen()){if(e.key==="Escape")closeLB();else if(e.key==="ArrowRight")lbStep(1);else if(e.key==="ArrowLeft")lbStep(-1);return}
   if(!document.getElementById("overlay").classList.contains("open")){if(e.key==="Escape"&&!document.getElementById("shelfOv").hidden)closeShelf();
