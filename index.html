@@ -1544,6 +1544,76 @@ html{overscroll-behavior-y:contain}
 .td-ch{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s;margin-right:6px}.tcg-deck.open .td-ch{transform:rotate(225deg)}
 .td-lang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}.td-lang select{font:inherit;font-size:12.5px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text)}.tcg-deck:not(.open) .td-lang{display:none}
 .ed-f input.ed-auto{border-color:var(--gold);box-shadow:0 0 0 1px rgba(var(--gold-rgb),.35) inset}
+/* ===================== ESCRITORIO (dic 2026): panel lateral, ancho, vista previa, atajos, edición rápida y panel de stats ===================== */
+.desk-only,.stat-dash{display:none}
+@media(min-width:1200px) and (hover:hover) and (pointer:fine){
+  .desk-only{display:inline-flex}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(var(--cardw,250px),1fr))}
+  .tcg-binder{grid-template-columns:repeat(auto-fill,minmax(calc(var(--cardw,250px)*.78),1fr))}
+  body.m-dock{--dockw:clamp(420px,31vw,560px)}
+  body.m-dock .overlay{inset:var(--navh,64px) 0 0 auto;width:var(--dockw);padding:0;background:none!important;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start}
+  body.m-dock .modal,body.m-dock .overlay.has-nav .modal{width:100%;flex:1;min-height:0;max-height:none;border-radius:0;border:0;border-left:1px solid var(--gold-deep);border-top:2px solid rgba(var(--ft),.75);box-shadow:-30px 0 60px -30px #000;transform:translateX(40px)}
+  body.m-dock .overlay.open .modal{transform:none}
+  body.m-dock .m-side{display:none!important}
+  body.m-dock .m-pager{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5}
+  body.m-dock .m-grid{grid-template-columns:1fr}
+  body.m-dock .m-visual{min-height:300px;border-right:0;border-bottom:1px solid var(--line);padding-top:48px}
+  body.m-dock .m-visual img.main{max-height:min(46vh,460px)}
+  body.m-dock .m-info{justify-content:flex-start;padding-bottom:84px}
+  body.m-dock #view-coleccion{padding-right:var(--dockw)}
+  body.m-dock #view-coleccion .wrap{max-width:none}
+  #grid .card.sel{outline:2px solid var(--gold);outline-offset:2px}
+}
+@media(min-width:1500px){#view-coleccion .wrap,#view-tcg .wrap,#view-stats .wrap,#view-firmas .wrap,#view-personajes .wrap{max-width:min(94vw,2100px)}
+  .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dsz{align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2)}
+.dsz button{width:28px;height:26px;border-radius:999px;border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:11px;cursor:pointer}
+.dsz button.on{background:var(--gold);color:#1a1400;font-weight:700}
+.m-dockbtn{position:absolute;top:14px;right:60px;height:38px;padding:0 13px;border-radius:999px;background:rgba(6,6,7,.7);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.04em;z-index:3;cursor:pointer;display:none}
+.m-dockbtn:hover{color:var(--gold-hi);border-color:var(--gold-deep)}
+@media(min-width:1200px) and (hover:hover) and (pointer:fine){.m-dockbtn{display:block}}
+/* vista previa al pasar el ratón */
+#hvBox{position:fixed;z-index:90;width:340px;padding:12px;border-radius:18px;background:rgba(14,14,17,.98);border:1px solid var(--gold-deep);box-shadow:0 30px 80px -20px #000;pointer-events:none;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .16s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
+#hvBox.on{opacity:1;transform:none}
+#hvBox img{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:11px;background:#08080a}
+#hvBox b{display:block;margin-top:10px;font-family:var(--disp);font-weight:700;font-size:15.5px;line-height:1.2;color:var(--text)}
+#hvBox span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.35}
+#hvBox em{display:block;margin-top:6px;font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--gold-hi)}
+/* atajos */
+.kb{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--gold-deep);border-radius:18px;padding:22px 24px;position:relative}
+.kb .x-x{position:absolute;top:14px;right:14px}.kb h3{font-family:var(--disp);font-weight:800;font-size:20px;margin:0 0 4px}.kb p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.kb dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;align-items:center}.kb dt{display:flex;gap:4px}.kb dd{margin:0;font-size:13.5px;color:var(--text)}
+.kb kbd{display:inline-block;min-width:26px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);border-bottom-width:2px;background:var(--panel-2);font-family:var(--mono);font-size:11.5px;text-align:center;color:var(--gold-hi)}
+.kb h4{grid-column:1/-1;margin:10px 0 0;font-family:var(--sten);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.f2-kb{display:none;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1200px) and (hover:hover) and (pointer:fine){.f2-kb{display:inline}}
+/* edición rápida */
+#qeOv{position:fixed;inset:0;z-index:230;background:var(--void,#0b0b0d);display:flex;flex-direction:column}
+.qe-h{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.qe-h h3{margin:0;font-family:var(--disp);font-weight:800;font-size:19px}.qe-h p{margin:0;flex:1;color:var(--muted);font-size:12.5px}.qe-h b{color:var(--gold-hi);font-family:var(--mono);font-size:12px;font-weight:400}
+.qe-b{flex:1;overflow:auto}
+.qe-t{border-collapse:separate;border-spacing:0;width:100%;min-width:1500px;font-size:13px}
+.qe-t th{position:sticky;top:0;z-index:2;background:var(--panel-2);text-align:left;padding:9px 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+.qe-t td{padding:0;border-bottom:1px solid var(--line);border-right:1px solid rgba(255,255,255,.04)}
+.qe-t td.qe-ref{padding:4px 10px;white-space:nowrap;font-family:var(--mono);font-size:11px;color:var(--muted);position:sticky;left:0;background:var(--panel);z-index:1}
+.qe-t td.qe-ref img{display:inline-block;width:30px;height:38px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px;background:#08080a}
+.qe-t input{width:100%;min-width:90px;padding:10px;border:0;background:none;color:var(--text);font:inherit;outline:none;border-radius:0}
+.qe-t input:focus{background:rgba(var(--gold-rgb),.10);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.qe-t input.sv{background:rgba(94,184,255,.12)}.qe-t input.ok{background:rgba(48,164,108,.2)}.qe-t input.ko{background:rgba(229,72,77,.22)}
+.qe-t tr:hover td{background:rgba(255,255,255,.02)}.qe-t .c-nombre{min-width:330px}.qe-t .c-imagen{min-width:230px}.qe-t .c-precio{min-width:90px;max-width:110px}.qe-t .c-personajes,.qe-t .c-autores{min-width:190px}
+.qe-more{display:block;margin:16px auto 40px}
+.qe-msg{padding:60px 20px;text-align:center;color:var(--muted)}
+/* panel de estadísticas en pantalla grande */
+@media(min-width:1100px){.stat-dash{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-bottom:14px}}
+.sd-u{display:grid;grid-template-columns:minmax(0,170px) 1fr 44px;gap:12px;align-items:center;padding:5px 6px;border-radius:8px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;width:100%;text-align:left}
+.sd-u:hover{background:rgba(255,255,255,.04)}.sd-u>b{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-u>span{display:flex;height:16px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.05)}.sd-u>span i{display:block;height:100%}
+.sd-u>em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.sd-leg{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}.sd-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sd-c{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:5px 6px;border-radius:10px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;width:100%;text-align:left}
+.sd-c:hover{background:rgba(255,255,255,.04)}.sd-c img,.sd-c .noimg{width:46px;height:46px;border-radius:10px;object-fit:cover;object-position:50% 18%;background:#08080a}
+.sd-c div b{display:block;font-size:13.5px;font-weight:600}.sd-c div span{display:block;height:5px;border-radius:3px;margin-top:6px;background:rgba(255,255,255,.06);overflow:hidden}.sd-c div span i{display:block;height:100%;background:rgb(var(--uc,212,175,55))}
+.sd-c em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .td-fix,.tcg-more{display:block;width:calc(100% - 24px);margin:0 12px 12px;padding:10px;border-radius:10px;border:1px dashed var(--gold);background:none;color:var(--gold-hi);font:inherit;font-size:12.5px;cursor:pointer}
 .tcg-more{grid-column:1/-1;width:100%;margin:0}
 @media (prefers-reduced-motion:reduce){.td-leads img,.td-ch{transition:none}}
@@ -2026,7 +2096,7 @@ body.public .foot .priv-only{display:none}
   <div class="wrap">
     <div class="fchips" id="fChips"></div>
     <div class="countbar"><span><b id="shownCount">0</b> piezas<span id="shownValW"> · <span id="shownVal">0 €</span></span></span>
-      <span class="cb-r"><button type="button" class="x-btn main owner-only add-piece" data-add-piece>+ Añadir pieza</button><span class="rhs" id="ctxNote"></span><span class="vsel" id="vSel" role="group" aria-label="Vista"><button data-v="grid" title="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button data-v="compact" title="Compacta"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg></button><button data-v="list" title="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 6.5h10M11 17.5h10"/></svg></button></span></span></div>
+      <span class="cb-r"><button type="button" class="x-btn main owner-only add-piece" data-add-piece>+ Añadir pieza</button><button type="button" class="x-btn owner-only desk-only" id="qeOpen" title="Editar muchas piezas seguidas, como en una tabla ( T )">Edición rápida</button><span class="dsz desk-only" id="dSz" role="group" aria-label="Tamaño de las tarjetas"><button data-w="190" title="Tarjetas pequeñas">S</button><button data-w="250" title="Tarjetas medianas">M</button><button data-w="330" title="Tarjetas grandes">L</button></span><span class="rhs" id="ctxNote"></span><span class="vsel" id="vSel" role="group" aria-label="Vista"><button data-v="grid" title="Cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button data-v="compact" title="Compacta"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg></button><button data-v="list" title="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 6.5h10M11 17.5h10"/></svg></button></span></span></div>
     <nav class="az" id="azBar" aria-label="Saltar por letra" hidden></nav>
     <div class="grid" id="grid"><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div><div class="card sk-card"><div class="thumb sk"></div><div class="card-body"><i class="skl w80"></i><i class="skl w50"></i><i class="skl w30"></i></div></div></div>
   </div>
@@ -2057,6 +2127,7 @@ body.public .foot .priv-only{display:none}
     <div class="kpis" id="statKpis"></div>
     <div class="stat-val" id="statVal" hidden></div>
     <button type="button" class="wr-cta" id="wrCta"><span><small>Resumen del año</small><b>Tu año en El Orbe</b><em>Piezas, firmas, cartas y logros, en formato historia y listo para compartir.</em></span><i>▶</i></button>
+    <div class="stat-dash" id="statDash"></div>
     <div class="stat-grid" id="statGrid"></div>
     <div id="statTcg" hidden><div class="block-head" style="margin-top:44px"><div><div class="eyebrow" style="margin:0">Cartas TCG</div><p class="stat-note">La carpeta de One Piece Card Game, con su precio de mercado.</p></div><button type="button" class="x-btn" id="statTcgGo">Abrir la carpeta</button></div><div id="statTcgBox"></div></div>
     <div class="block-head" style="margin-top:44px"><div><div class="eyebrow" style="margin:0">Logros</div><p class="stat-note" id="achNote"></p></div></div>
@@ -2337,7 +2408,7 @@ const I18N={
 "Piezas de tu personaje favorito":"Pieces of your favourite character","Portadas variantes":"Variant covers","Vídeos en el canal":"Videos on the channel",
 "Series":"Series","Completas":"Complete","Con huecos":"With gaps","En curso":"Ongoing","● En curso":"● Ongoing","Cerrada":"Finished","Cerradas":"Finished","Sin datos":"No data","Sin datos de la serie":"No series data",
 "✓ Completa":"✓ Complete","✓ Al día":"✓ Up to date","Completa":"Complete","Al día":"Up to date","La tienes entera":"You have it all","Faltan:":"Missing:","Me faltan:":"I'm missing:","Me falta:":"I'm missing:",
-"Estantería":"Shelf","Lista de la compra":"Shopping list","Copiar":"Copy","Compartir":"Share","Limpiar":"Clear","Quitar todas las marcas":"Remove all marks","Cerrar":"Close",
+"Estantería":"Shelf","Lista de la compra":"Shopping list","Edición rápida":"Quick edit","Atajos de teclado":"Keyboard shortcuts","Atajos de teclado ( ? )":"Keyboard shortcuts ( ? )","Funcionan cuando no estás escribiendo en un campo.":"They work when you are not typing in a field.","Universos, por tipo de pieza":"Universes, by type of piece","Personajes con más piezas":"Characters with the most pieces","Moverse":"Navigate","Con una pieza abierta":"With a piece open","Copiar":"Copy","Compartir":"Share","Limpiar":"Clear","Quitar todas las marcas":"Remove all marks","Cerrar":"Close",
 "Toca un número cuando lo compres para tacharlo (se guarda en este dispositivo). Solo tú ves esta lista.":"Tap a number when you buy it to cross it off (saved on this device). Only you see this list.",
 "Lista copiada ✓":"List copied ✓","Marcas borradas":"Marks cleared","¡No te falta nada en este filtro! 🎉":"Nothing missing in this filter! 🎉",
 "Copia de seguridad de imágenes":"Image backup","Inventario para el seguro":"Insurance inventory","Crear inventario":"Create inventory",
@@ -2957,7 +3028,7 @@ let mCur=null;
 function openModal(d,list,fromRoute){_fromRoute=!!fromRoute;mCur=d;
   if(!d)return;
   const ovEl=document.getElementById("overlay"),already=ovEl.classList.contains("open");
-  if(!already)lastFocus=document.activeElement;
+  if(!already){lastFocus=document.activeElement;try{deskDockSet(fromRoute)}catch(_){}}
   if(list!==undefined){mList=list&&list.length>1?list:null}
   mIdx=mList?mList.indexOf(d):-1;if(mIdx<0)mList=null;
   const m=document.getElementById("modal");
@@ -3003,7 +3074,8 @@ function openModal(d,list,fromRoute){_fromRoute=!!fromRoute;mCur=d;
     </div></div>`;
   m.scrollTop=0;updateNav();wireStack(m);if(!already){flyIn(m);sfx("open")}else flyFrom=null;wireModalExtras(m,d);routeModal(d,already);
 
-  if(!already){ovEl.classList.add("open");document.body.style.overflow="hidden";m.querySelector(".m-close").focus()}
+  if(!already){ovEl.classList.add("open");document.body.style.overflow=document.body.classList.contains("m-dock")?"":"hidden";m.querySelector(".m-close").focus()}
+  try{deskAfterModal(d)}catch(_){}
   if(mList){[mIdx-1,mIdx+1].forEach(j=>{const n=mList[(j+mList.length)%mList.length];if(n){[n.imagen,...(n.fotos||[]).map(f=>IMGW(f,1800))].forEach(u=>{if(u){const im=new Image();im.src=u}})}})}
 }
 function wireStack(m){const st=m.querySelector(".stack");if(!st)return;const bg=m.querySelector(".m-visual .bg"),tabs=m.querySelector(".sk-tabs");
@@ -3023,7 +3095,7 @@ let _navBusy=false;
 function navModal(step){if(!mList)return;sfx("tick");mIdx=(mIdx+step+mList.length)%mList.length;const d=mList[mIdx];
   const m=document.getElementById("modal"),g=m.querySelector(".m-grid");
   if(_navBusy)return;
-  if(!g||noMotion()){openModal(d);return}
+  if(!g||noMotion()||document.body.classList.contains("m-dock")){openModal(d);return}
   _navBusy=true;const h0=m.offsetHeight;m.style.height=h0+"px";
   m.dataset.dir=step>0?"next":"prev";g.classList.add("m-out");
   setTimeout(()=>{openModal(mList?mList[mIdx]:d);const g2=m.querySelector(".m-grid");g2.classList.add("m-in");
@@ -3034,7 +3106,7 @@ function navModal(step){if(!mList)return;sfx("tick");mIdx=(mIdx+step+mList.lengt
 function updateNav(){const on=!!mList;document.getElementById("overlay").classList.toggle("has-nav",on);
   const c=document.getElementById("mCount");if(c)c.textContent=on?`${mIdx+1} / ${mList.length}`:""}
 function closeModal(opt){opt=opt||{};mList=null;const ov=document.getElementById("overlay");if(!ov.classList.contains("open"))return;flyOut();
-  ov.classList.remove("open","has-nav");document.body.style.overflow="";if(lastFocus&&!opt.noFocus)lastFocus.focus();
+  ov.classList.remove("open","has-nav");document.body.style.overflow="";document.body.classList.remove("m-dock");document.querySelectorAll("#grid .card.sel").forEach(c=>c.classList.remove("sel"));if(lastFocus&&!opt.noFocus)lastFocus.focus();
   if(opt.fromPop)return;
   if(opt.goto){modalPushed=false;history.replaceState(null,"",hashFor(opt.goto));return}
   if(modalPushed){modalPushed=false;_backClose=true;setTimeout(()=>{_backClose=false},700);history.back()}else{history.replaceState(null,"",hashFor(curView))}}
@@ -3463,6 +3535,7 @@ function renderStats(){const kp=document.getElementById("statKpis");if(!kp)retur
   grid.querySelectorAll(".hb").forEach(b=>{b.onmouseenter=e=>tipShow(e,b.dataset.tip);b.onmousemove=tipMove;b.onmouseleave=tipHide;
     b.onclick=()=>{tipHide();const q=b.dataset.q;if(["Figuras y Réplicas","Cómics","Mangas"].includes(q)){state.cat=q;state.refine="";state.q="";state.signed=false;document.getElementById("search").value="";document.body.dataset.cat=q;buildRefine();renderChips();render();goColeccion()}else if(q)goSearch(q)}});
   grid.querySelectorAll(".tp").forEach(t=>t.onclick=()=>openModal(DATA.find(x=>x.id==t.dataset.id),top));
+  try{deskStats()}catch(e){console.error(e)}
   renderSeries();observeReveal(document.getElementById("view-stats"))}
 
 /* ===================== WIRING EXTRA ===================== */
@@ -5573,6 +5646,110 @@ async function boot(){
   else{applyView(hs||"home");history.replaceState(null,"",hashFor(curView))}
 }
 boot();
+
+/* ===================== ESCRITORIO (dic 2026) =====================
+   Todo esto solo se activa con pantalla ancha y ratón; en móvil y tableta la app sigue igual. */
+const DESK=()=>innerWidth>=1200&&matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* --- 1 · la ficha, en un panel lateral junto a la colección --- */
+let DOCK_PREF=(()=>{try{return localStorage.getItem("mc-dock")!=="0"}catch(_){return true}})();
+function deskDockSet(fromRoute){const on=DESK()&&DOCK_PREF&&curView==="coleccion"&&!fromRoute;document.body.classList.toggle("m-dock",on);
+  if(on){const n=document.querySelector(".nav");const b=n?Math.max(0,Math.round(n.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty("--navh",b+"px");flyFrom=null}}
+function deskAfterModal(d){const m=document.getElementById("modal");if(!m)return;const dock=document.body.classList.contains("m-dock");
+  if(DESK()&&curView==="coleccion"&&!m.querySelector(".m-dockbtn")){const b=document.createElement("button");b.type="button";b.className="m-dockbtn";b.textContent=dock?"⤢ Ventana":"⇥ Panel";b.title="Cambiar entre panel lateral y ventana ( P )";b.onclick=e=>{e.stopPropagation();deskDockToggle()};m.appendChild(b)}
+  document.querySelectorAll("#grid .card.sel").forEach(c=>c.classList.remove("sel"));
+  if(dock&&d){const c=document.querySelector(`#grid .card[data-id="${d.id}"]`);if(c){c.classList.add("sel");const r=c.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-20)c.scrollIntoView({block:"center",behavior:noMotion()?"auto":"smooth"})}}}
+function deskDockToggle(){const ov=document.getElementById("overlay");if(!ov.classList.contains("open")||!DESK()||curView!=="coleccion")return;
+  DOCK_PREF=!document.body.classList.contains("m-dock");try{localStorage.setItem("mc-dock",DOCK_PREF?"1":"0")}catch(_){}
+  deskDockSet(false);document.body.style.overflow=DOCK_PREF?"":"hidden";const b=document.querySelector(".m-dockbtn");if(b)b.textContent=DOCK_PREF?"⤢ Ventana":"⇥ Panel";deskAfterModal(mCur)}
+addEventListener("resize",()=>{if(document.body.classList.contains("m-dock")&&!DESK()){document.body.classList.remove("m-dock");document.body.style.overflow="hidden"}});
+/* --- 2 · tamaño de las tarjetas --- */
+(function(){const g=document.getElementById("dSz");if(!g)return;let w="250";try{w=localStorage.getItem("mc-cardw")||"250"}catch(_){}
+  const set=v=>{w=v;document.documentElement.style.setProperty("--cardw",v+"px");g.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.w===v));try{localStorage.setItem("mc-cardw",v)}catch(_){}};
+  g.querySelectorAll("button").forEach(b=>b.onclick=()=>set(b.dataset.w));set(["190","250","330"].includes(w)?w:"250")})();
+/* --- 3 · vista previa al dejar el ratón encima --- */
+const HV={t:0,el:null,box:null};
+function hvHide(){clearTimeout(HV.t);HV.el=null;if(HV.box)HV.box.classList.remove("on")}
+function hvShow(c){if(HV.el!==c||!document.body.contains(c))return;let u="",t="",l1="",l2="";
+  if(c.dataset.id){const d=DATA.find(x=>x.id==c.dataset.id);if(!d)return;u=d.imagen||(d.fotos||[])[0]||"";t=d.titulo||d.nombre;
+    l1=[d.marca,d.linea||d.tipo].filter(Boolean).join(" · ");l2=[d.autores,d.firmado?("✍ "+(d.firmante?"Firmado por "+d.firmante:"Firmado")):"",d.uni&&UNI_BY[d.uni]?UNI_BY[d.uni].name:""].filter(Boolean).join(" · ")}
+  else{const k=c.dataset.k,x=TCGS.rows.find(r=>(r.variante||r.codigo)===k&&String(r.row)===c.dataset.row)||TCGS.rows.find(r=>(r.variante||r.codigo)===k);if(!x)return;const cd=tcgCard(x);if(!cd)return;
+    u=tcgImg(cd);const nm=tcgNm(cd,x);t=nm.n;l1=[x.codigo,tcgRar(cd),nm.sub||cd.set_name].filter(Boolean).join(" · ");const v=tcgVal(x,cd);l2=v.eur?fmtE(v.eur):""}
+  if(!u)return;
+  if(!HV.box){HV.box=document.createElement("div");HV.box.id="hvBox";HV.box.setAttribute("aria-hidden","true");document.body.appendChild(HV.box)}
+  HV.box.innerHTML=`<img src="${esc(u)}" alt=""><b>${esc(t)}</b>${l1?`<span>${esc(l1)}</span>`:""}${l2?`<em>${esc(l2)}</em>`:""}`;
+  const r=c.getBoundingClientRect(),W=340,H=Math.min(innerHeight-24,560);let x=r.right+14;if(x+W>innerWidth-12)x=r.left-W-14;if(x<12)x=Math.max(12,innerWidth-W-12);
+  HV.box.style.left=x+"px";HV.box.style.top=Math.max(12,Math.min(r.top+r.height/2-H/2,innerHeight-H-12))+"px";HV.box.classList.add("on")}
+document.addEventListener("mouseover",e=>{if(!DESK()||document.body.classList.contains("m-dock"))return;const c=e.target&&e.target.closest?e.target.closest("#grid .card[data-id],.tcg-binder .tcg-card[data-k]"):null;
+  if(c===HV.el)return;hvHide();if(!c||c.closest(".v-list,.list"))return;HV.el=c;HV.t=setTimeout(()=>hvShow(c),600)});
+["scroll","mousedown","keydown","wheel"].forEach(ev=>addEventListener(ev,hvHide,{passive:true,capture:true}));
+/* --- 4 · atajos de teclado --- */
+function kbHelp(){let ov=document.getElementById("kbOv");if(!ov){ov=document.createElement("div");ov.className="x-ov";ov.id="kbOv";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.hidden=true}}
+  const k=a=>a.map(x=>`<kbd>${x}</kbd>`).join(""),row=(a,t)=>`<dt>${k(a)}</dt><dd>${t}</dd>`;
+  ov.innerHTML=`<div class="kb"><button type="button" class="x-x" aria-label="Cerrar">×</button><h3>Atajos de teclado</h3><p>Funcionan cuando no estás escribiendo en un campo.</p><dl>
+    <h4>Moverse</h4>${row(["1","…","8"],"Ir a cada sección, en el orden de la barra de arriba")}${row(["/"],"Buscar en todo El Orbe")}${row(["R"],"Una pieza al azar")}
+    <h4>Con una pieza abierta</h4>${row(["←","→"],"Pieza anterior y siguiente")}${row(["P"],"Panel lateral o ventana")}${row(["Esc"],"Cerrar")}
+    ${OWNER?`<h4>Solo para ti</h4>${row(["N"],"Añadir una pieza (o una carta, en la carpeta)")}${row(["E"],"Editar la pieza abierta")}${row(["T"],"Edición rápida de lo que estás viendo")}`:""}
+    <h4>Ayuda</h4>${row(["?"],"Abrir o cerrar esta lista")}</dl></div>`;
+  ov.querySelector(".x-x").onclick=()=>{ov.hidden=true};ov.hidden=false}
+document.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;const t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName||"")||t.isContentEditable))return;
+  const help=document.getElementById("kbOv");if(help&&!help.hidden){if(e.key==="Escape"||e.key==="?"){help.hidden=true;e.preventDefault()}return}
+  const qe=document.getElementById("qeOv");if(qe&&!qe.hidden)return;
+  const K=e.key.length===1?e.key.toLowerCase():e.key,mOpen=document.getElementById("overlay").classList.contains("open");
+  if(document.body.style.overflow==="hidden"&&!mOpen)return;   /* hay otro diálogo abierto */
+  if(K==="?"){e.preventDefault();kbHelp();return}
+  if(mOpen){if(K==="e"&&OWNER&&mCur){e.preventDefault();openEditor(mCur)}else if(K==="p"){e.preventDefault();deskDockToggle()}return}
+  if(/^[1-8]$/.test(K)){e.preventDefault();const v=VIEWS[+K-1];if(v!==curView){history.pushState(null,"",hashFor(v));showView(v)}}
+  else if(K==="r"){e.preventDefault();randomPiece()}
+  else if(K==="n"&&OWNER){e.preventDefault();curView==="tcg"?openTcgAdd():openEditor(null)}
+  else if(K==="t"&&OWNER&&curView==="coleccion"){e.preventDefault();qeOpen()}});
+{const fb=document.querySelector(".f2-bottom");if(fb){const b=document.createElement("button");b.type="button";b.className="f2-kb";b.textContent="Atajos de teclado ( ? )";b.onclick=kbHelp;fb.appendChild(b)}}
+/* --- 5 · edición rápida: lo que estás viendo, como una tabla; cada celda se guarda en tu hoja al salir de ella --- */
+const QE={rows:null,H:[],list:[],n:0,dirty:0};
+const QE_COLS=[["nombre","Nombre"],["franquicia","Franquicia"],["tipo","Tipo"],["marca","Marca / Editorial"],["linea","Línea / Formato"],["personajes","Personajes"],["autores","Autores"],["precio","Precio (€)"],["imagen","Imagen (enlace)"]];
+async function qeOpen(){if(!OWNER){toast("Entra con tu cuenta para editar");return}
+  let ov=document.getElementById("qeOv");if(!ov){ov=document.createElement("div");ov.id="qeOv";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Edición rápida");document.body.appendChild(ov)}
+  const list=current();QE.dirty=0;QE.n=0;
+  ov.innerHTML=`<div class="qe-h"><h3>Edición rápida</h3><p><b>${list.length} piezas</b> · las que estabas viendo, en el orden de la pantalla. Cada celda se guarda sola al salir de ella · <b>Tab</b> siguiente celda · <b>Intro</b> la de abajo · <b>Esc</b> deshacer lo escrito</p><button type="button" class="x-btn main" id="qeX">Cerrar</button></div><div class="qe-b" id="qeB"><div class="qe-msg">Leyendo tu hoja…</div></div>`;
+  ov.hidden=false;document.body.style.overflow="hidden";document.getElementById("qeX").onclick=qeClose;
+  try{const rows=await sheetValues(COL_TAB);if(!rows.length)throw new Error("la hoja está vacía");QE.rows=rows;QE.H=rows[0].map(h=>norm(h).trim().replace(/\s+/g,"_"));
+    QE.list=list.map(d=>({d,i:findRow(rows,d)})).filter(o=>o.i>0);const cols=QE_COLS.filter(c=>QE.H.includes(c[0]));if(!cols.length||!QE.list.length)throw new Error("no encuentro estas piezas en la hoja");
+    document.getElementById("qeB").innerHTML=`<table class="qe-t"><thead><tr><th>Pieza</th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody id="qeTb"></tbody></table><button type="button" class="x-btn qe-more" id="qeMore" hidden></button>`;
+    QE.cols=cols;qeMore();document.getElementById("qeMore").onclick=qeMore;
+    const tb=document.getElementById("qeTb");
+    tb.addEventListener("change",e=>{if(e.target.tagName==="INPUT")qeSave(e.target)});
+    tb.addEventListener("keydown",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;
+      if(e.key==="Enter"){e.preventDefault();const tr=inp.closest("tr"),nx=e.shiftKey?tr.previousElementSibling:tr.nextElementSibling;const n=nx&&nx.querySelector(`input[data-c="${inp.dataset.c}"]`);if(n){n.focus();n.select()}else inp.blur()}});
+    const f=tb.querySelector("input");if(f)f.focus()}
+  catch(err){document.getElementById("qeB").innerHTML=`<div class="qe-msg">No he podido abrir la edición rápida: ${esc(err.message)}</div>`}}
+function qeMore(){const tb=document.getElementById("qeTb"),L=QE.list.slice(QE.n,QE.n+150);QE.n+=L.length;
+  const val=(i,j,k)=>{const v=QE.rows[i][j];if(v==null)return "";return k==="precio"&&typeof v==="number"?String(v).replace(".",","):String(v)};
+  tb.insertAdjacentHTML("beforeend",L.map(o=>{const d=o.d,u=d.thumb||d.imagen||"";return `<tr><td class="qe-ref">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(d.ref||"")}</td>${QE.cols.map(c=>{const j=QE.H.indexOf(c[0]),v=val(o.i,j,c[0]);return `<td class="c-${c[0]}"><input data-r="${o.i}" data-c="${j}" data-o="${esc(v)}" value="${esc(v)}" aria-label="${esc(c[1])}"${c[0]==="precio"?' inputmode="decimal"':""} spellcheck="false" autocomplete="off"></td>`}).join("")}</tr>`}).join(""));
+  const b=document.getElementById("qeMore"),rest=QE.list.length-QE.n;b.hidden=rest<=0;if(rest>0)b.textContent=`Ver ${Math.min(150,rest)} más · quedan ${rest}`}
+async function qeSave(inp){const i=+inp.dataset.r,j=+inp.dataset.c,key=QE.H[j],iN=QE.H.indexOf("nombre");let v=inp.value.trim();
+  if(key==="precio"){const p=v.replace(/\s|€/g,"").replace(",",".");v=p===""?"":(isNaN(+p)?v:+p)}
+  const old=QE.rows[i][j]==null?"":QE.rows[i][j];if(String(v)===String(old).trim())return;
+  if(key==="nombre"&&!v){inp.value=inp.dataset.o;toast("El nombre no puede quedar vacío");return}
+  inp.classList.remove("ok","ko");inp.classList.add("sv");
+  try{const rng=`${COL_TAB}!A${i+1}:${colLetter(QE.H.length-1)}${i+1}`;
+    const chk=await sheetsApi("/values/"+encodeURIComponent(rng)+"?valueRenderOption=UNFORMATTED_VALUE");const now=(chk&&chk.values&&chk.values[0])||[];
+    if(String(now[iN]==null?"":now[iN]).trim()!==String(QE.rows[i][iN]==null?"":QE.rows[i][iN]).trim())throw new Error("la hoja ha cambiado por otro lado: cierra la edición rápida y vuelve a abrirla");
+    await sheetsApi("/values/"+encodeURIComponent(`${COL_TAB}!${colLetter(j)}${i+1}`)+"?valueInputOption=USER_ENTERED",{method:"PUT",body:{values:[[v]]}});
+    QE.rows[i][j]=v;QE.dirty++;inp.dataset.o=inp.value.trim();inp.classList.remove("sv");inp.classList.add("ok");inp.title="";setTimeout(()=>inp.classList.remove("ok"),1600)}
+  catch(err){inp.classList.remove("sv");inp.classList.add("ko");inp.title=err.message;toast("No se pudo guardar: "+err.message)}}
+async function qeClose(){const ov=document.getElementById("qeOv");if(!ov||ov.hidden)return;const a=document.activeElement;if(a&&a.tagName==="INPUT"&&ov.contains(a)){a.blur();await new Promise(r=>setTimeout(r,60))}
+  while(ov.querySelector("input.sv"))await new Promise(r=>setTimeout(r,120));
+  ov.hidden=true;document.body.style.overflow="";if(QE.dirty){toast(`${QE.dirty} ${QE.dirty===1?"cambio guardado":"cambios guardados"} ✓ Actualizando…`);try{await refreshData()}catch(_){}}}
+addEventListener("keydown",e=>{const ov=document.getElementById("qeOv");if(!ov||ov.hidden)return;const t=e.target,inp=t&&t.tagName==="INPUT"&&ov.contains(t);
+  if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(inp&&t.value!==t.dataset.o){t.value=t.dataset.o;t.classList.remove("ko");t.title=""}else if(inp)t.blur();else qeClose()}
+  else if(/^Arrow/.test(e.key))e.stopPropagation()},true);
+{const b=document.getElementById("qeOpen");if(b)b.onclick=qeOpen}
+/* --- 6 · estadísticas en pantalla grande: universos por tipo de pieza y personajes --- */
+function deskStats(){const box=document.getElementById("statDash");if(!box)return;const U=UNI_LIST.slice(0,12),C=CHAR_LIST.slice(0,9);if(!U.length){box.innerHTML="";return}
+  const mx=Math.max(...U.map(u=>u.n)),cm=C.length?C[0].n:1,img=c=>c.cover?(c.cover.thumb||c.cover.imagen||(c.cover.fotos||[])[0]||""):"";
+  box.innerHTML=`<div class="sc"><h4>Universos, por tipo de pieza</h4><div class="sd-leg"><span><i style="background:#37D0C4"></i>Figuras</span><span><i style="background:#F2A73B"></i>Cómics</span><span><i style="background:#FF6FA3"></i>Mangas</span></div>
+    ${U.map(u=>`<button type="button" class="sd-u" data-u="${u.id}" title="${esc(u.name)}: ${u.fig} figuras · ${u.com} cómics · ${u.man} mangas${u.firm?" · "+u.firm+" firmados":""}"><b>${esc(u.name)}</b><span style="width:${Math.max(4,100*u.n/mx)}%"><i style="width:${100*u.fig/u.n}%;background:#37D0C4"></i><i style="width:${100*u.com/u.n}%;background:#F2A73B"></i><i style="width:${100*u.man/u.n}%;background:#FF6FA3"></i></span><em>${u.n}</em></button>`).join("")}</div>
+    <div class="sc"><h4>Personajes con más piezas</h4>${C.map(c=>`<button type="button" class="sd-c" data-u="${c.id}" style="--uc:${c.c}">${img(c)?`<img src="${esc(img(c))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=noimg></span>'">`:`<span class="noimg"></span>`}<div><b>${esc(c.name)}</b><span><i style="width:${Math.max(4,100*c.n/cm)}%"></i></span></div><em>${c.n}</em></button>`).join("")||`<p class="stat-note">Todavía no hay personajes con suficientes piezas.</p>`}</div>`;
+  box.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>enterUni(b.dataset.u,null))}
 </script>
 </body>
 </html>
