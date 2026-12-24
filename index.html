@@ -5423,7 +5423,8 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
   const cm=c&&c.cm,cand=(c&&c.cand)||[],nm=tcgNm(c,x),r=tcgRar(c),ap=cm&&cm.aprox?"≈ ":"";
   const txt=c&&c.text?esc(String(c.text)).replace(/\[([^\]]{1,40})\]/g,"<mark>$1</mark>"):"";
   const st=[["Coste",c&&c.cost],["Poder",c&&c.power],["Atributo",c&&c.attr]].filter(f=>f[1]!=null&&f[1]!==""&&f[1]!=="NULL");
-  const box=ov.querySelector(".tcg-m");box.style.setProperty("--cc",TCG_COL[tcgColors(c)[0]]||"var(--gold)");box.classList.remove("zoom");
+  const box=ov.querySelector(".tcg-m");const xb=box.parentNode,h0=!ov.hidden&&typeof from==="number"&&!noMotion()?xb.getBoundingClientRect().height:0;
+  box.style.setProperty("--cc",TCG_COL[tcgColors(c)[0]]||"var(--gold)");box.classList.remove("zoom");
   const O=TCGS.order||[],at=O.findIndex(o=>o.k===k&&o.row===x.row);TCGS.cur=at;const dl=tcgDelta(k);
   const ARW=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   box.innerHTML=`<div class="tcm-img">${O.length>1&&at>=0?`<button type="button" class="tcm-nav tcm-prev" id="tcmPrev" aria-label="Carta anterior">${ARW("M15 5l-7 7 7 7")}</button><button type="button" class="tcm-nav tcm-next" id="tcmNext" aria-label="Carta siguiente">${ARW("M9 5l7 7-7 7")}</button>`:""}
@@ -5444,6 +5445,10 @@ function openTcgCard(k,row,from){const x=TCGS.rows.find(r=>(r.variante||r.codigo
       ${OWNER&&cm&&!cm.auto?`<p class="tcm-cm">Cardmarket: <b>${esc(cm.name||("#"+cm.id))}</b></p>`:""}
       ${c&&c.live?`<p class="tcm-cm">Carta recién añadida: su precio de Cardmarket aparecerá tras la actualización de esta noche.</p>`:""}</div>`;
   ov.hidden=false;document.body.style.overflow="hidden";
+  /* al pasar de una carta a otra, la ficha cambia de alto poco a poco en vez de dar un salto */
+  clearTimeout(xb._ht);xb.style.transition="none";xb.style.height="";box.style.overflow="";
+  if(h0){const h1=xb.getBoundingClientRect().height;if(Math.abs(h1-h0)>2){xb.style.height=h0+"px";void xb.offsetHeight;xb.style.transition="height .36s cubic-bezier(.2,.8,.2,1)";xb.style.height=h1+"px";box.style.overflow="hidden";
+    xb._ht=setTimeout(()=>{xb.style.transition="";xb.style.height="";box.style.overflow=""},400)}else xb.style.transition=""}else xb.style.transition="";
   const card=document.getElementById("tcmCard");if(card){tcgTilt(card,16,18);card.onclick=()=>box.classList.toggle("zoom")}
   const pv=document.getElementById("tcmPrev"),nx=document.getElementById("tcmNext");if(pv)pv.onclick=()=>tcgStep(-1);if(nx)nx.onclick=()=>tcgStep(1);box.scrollTop=0;
   const del=document.getElementById("tcmDel");if(del)del.onclick=()=>tcgDelete(x);{const ob=document.getElementById("tcmObjOk");if(ob)ob.onclick=async()=>{const v=parseFloat(String(document.getElementById("tcmObj").value).replace(",","."))||0;ob.disabled=true;try{await tcgPatch(x,{objetivo:v||""});x.obj=v;toast(v?`Te aviso cuando baje de ${fmtE(v)} ✓`:"Objetivo quitado");openTcgCard(k,x.row);tcgDraw()}catch(e){toast("No se pudo guardar: "+e.message);ob.disabled=false}}}
