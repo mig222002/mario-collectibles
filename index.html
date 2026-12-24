@@ -1550,19 +1550,27 @@ html{overscroll-behavior-y:contain}
   .desk-only{display:inline-flex}
   .grid{grid-template-columns:repeat(auto-fill,minmax(var(--cardw,250px),1fr))}
   .tcg-binder{grid-template-columns:repeat(auto-fill,minmax(calc(var(--cardw,250px)*.78),1fr))}
-  body.m-dock{--dockw:clamp(420px,31vw,560px)}
-  body.m-dock .overlay{inset:var(--navh,64px) 0 0 auto;width:var(--dockw);padding:0;background:none!important;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start}
-  body.m-dock .modal,body.m-dock .overlay.has-nav .modal{width:100%;flex:1;min-height:0;max-height:none;border-radius:0;border:0;border-left:1px solid var(--gold-deep);border-top:2px solid rgba(var(--ft),.75);box-shadow:-30px 0 60px -30px #000;transform:translateX(40px)}
+  body.m-dock{--dockw:clamp(520px,39vw,780px)}
+  body.m-dock .overlay{inset:var(--navh,64px) 0 0 auto;width:var(--dockw);padding:14px 14px 14px 0;background:none!important;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start}
+  body.m-dock .modal,body.m-dock .overlay.has-nav .modal{width:100%;flex:1;min-height:0;max-height:none;border-radius:22px;border:1px solid var(--gold-deep);border-top:2px solid rgba(var(--ft),.85);box-shadow:0 0 0 1px rgba(var(--gold-rgb),.10),-34px 0 90px -18px #000,0 30px 80px -30px rgba(var(--ft),.45);transform:translateX(40px)}
+  body.m-dock .m-pager{bottom:26px}
+  body.m-dock .m-visual{min-height:min(50vh,520px)}
+  body.m-dock .m-visual img.main{max-height:min(54vh,600px)}
+  body.m-dock .m-visual .stack{min-height:min(48vh,520px)}
+  body.m-dock .m-title{font-size:clamp(26px,2vw,34px);line-height:1.1}
+  body.m-dock .m-info{padding:26px 30px 90px}
+  body.m-dock .m-visual .zoom-hint{top:auto;bottom:14px}
+  body.m-dock #grid .card{transition:opacity .25s ease}
+  body.m-dock #grid .card:not(.sel):not(:hover):not(:focus-visible){opacity:.5}
+  body.m-dock #grid .card.sel{outline:2px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px rgba(var(--gold-rgb),.14),0 20px 50px -20px rgba(var(--gold-rgb),.5)}
   body.m-dock .overlay.open .modal{transform:none}
   body.m-dock .m-side{display:none!important}
   body.m-dock .m-pager{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5}
   body.m-dock .m-grid{grid-template-columns:1fr}
-  body.m-dock .m-visual{min-height:300px;border-right:0;border-bottom:1px solid var(--line);padding-top:48px}
-  body.m-dock .m-visual img.main{max-height:min(46vh,460px)}
-  body.m-dock .m-info{justify-content:flex-start;padding-bottom:84px}
+  body.m-dock .m-visual{border-right:0;border-bottom:1px solid var(--line);padding-top:48px}
+  body.m-dock .m-info{justify-content:flex-start}
   body.m-dock #view-coleccion{padding-right:var(--dockw)}
   body.m-dock #view-coleccion .wrap{max-width:none}
-  #grid .card.sel{outline:2px solid var(--gold);outline-offset:2px}
 }
 @media(min-width:1500px){#view-coleccion .wrap,#view-tcg .wrap,#view-stats .wrap,#view-firmas .wrap,#view-personajes .wrap{max-width:min(94vw,2100px)}
   .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -5682,6 +5690,7 @@ function deskDockSet(fromRoute){const on=DESK()&&DOCK_PREF&&curView==="coleccion
 function deskAfterModal(d){const m=document.getElementById("modal");if(!m)return;const dock=document.body.classList.contains("m-dock");
   if(DESK()&&curView==="coleccion"&&!m.querySelector(".m-dockbtn")){const b=document.createElement("button");b.type="button";b.className="m-dockbtn";b.textContent=dock?"⤢ Ventana":"⇥ Panel";b.title="Cambiar entre panel lateral y ventana ( P )";b.onclick=e=>{e.stopPropagation();deskDockToggle()};m.appendChild(b)}
   document.querySelectorAll("#grid .card.sel").forEach(c=>c.classList.remove("sel"));
+  if(dock&&!noMotion()){const g=m.querySelector(".m-grid");if(g&&g.animate)g.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}
   if(dock&&d){const c=document.querySelector(`#grid .card[data-id="${d.id}"]`);if(c){c.classList.add("sel");const r=c.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-20)c.scrollIntoView({block:"center",behavior:noMotion()?"auto":"smooth"})}}}
 function deskDockToggle(){const ov=document.getElementById("overlay");if(!ov.classList.contains("open")||!DESK()||curView!=="coleccion")return;
   DOCK_PREF=!document.body.classList.contains("m-dock");try{localStorage.setItem("mc-dock",DOCK_PREF?"1":"0")}catch(_){}
