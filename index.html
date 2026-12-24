@@ -1580,6 +1580,15 @@ html{overscroll-behavior-y:contain}
 .m-dockbtn{position:absolute;top:14px;right:60px;height:38px;padding:0 13px;border-radius:999px;background:rgba(6,6,7,.7);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.04em;z-index:3;cursor:pointer;display:none}
 .m-dockbtn:hover{color:var(--gold-hi);border-color:var(--gold-deep)}
 @media(min-width:1200px) and (hover:hover) and (pointer:fine){.m-dockbtn{display:block}}
+/* ficha en ventana (pantalla ancha): la foto se queda fija y solo se desplaza la columna de datos */
+@media(min-width:900px){
+  body:not(.m-dock) #overlay .modal{overflow:hidden;display:flex;flex-direction:column}
+  body:not(.m-dock) #overlay .m-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);max-height:92vh}
+  body:not(.m-dock) #overlay.has-nav .m-grid{max-height:calc(100vh - 110px)}
+  body:not(.m-dock) #overlay .m-info{overflow-y:auto;min-height:0;justify-content:safe center;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent}
+  body:not(.m-dock) #overlay .m-visual{min-height:min(360px,100%)}
+  body:not(.m-dock) #overlay .m-info>*{flex-shrink:0}
+}
 /* vista previa al pasar el ratón */
 #hvBox{position:fixed;z-index:90;width:340px;padding:12px;border-radius:18px;background:rgba(14,14,17,.98);border:1px solid var(--gold-deep);box-shadow:0 30px 80px -20px #000;pointer-events:none;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .16s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
 #hvBox.on{opacity:1;transform:none}
