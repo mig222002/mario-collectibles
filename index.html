@@ -4784,11 +4784,20 @@ const colLetter=n=>{let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCo
 const COL_TAB=(PRIVATE_RANGE||"Coleccion!A:M").split("!")[0];
 const normCat=c=>{const k=norm(c).trim();return k.startsWith("manga")?"Mangas":/^comic/.test(k)?"Cómics":k.startsWith("figura")?"Figuras y Réplicas":c};
 /* fila de la hoja (1 = cabecera) que corresponde a una pieza; exige que sea única */
-function findRow(rows,d){const H=rows[0].map(h=>norm(h).trim()),ix=k=>H.indexOf(k);const iN=ix("nombre"),iC=ix("categoria"),iM=ix("marca"),iR=ix("ref");
-  const L=[];rows.forEach((r,i)=>{if(!i)return;const nom=String(r[iN]||"").trim();if(!nom)return;
-    if(iR>=0&&d._sheetRef&&String(r[iR]||"").trim()===d._sheetRef){L.push(i);return}
-    if(nom===String(d.nombre||"").trim()&&normCat(r[iC]||"")===d.categoria&&String(r[iM]||"").trim()===String(d.marca||"").trim())L.push(i)});
-  return L.length===1?L[0]:(L.length?-2:-1)}
+function findRow(rows,d){const H=rows[0].map(h=>norm(h).trim()),ix=k=>H.indexOf(k);const iN=ix("nombre"),iC=ix("categoria"),iM=ix("marca");
+  const t=v=>String(v==null?"":v).trim();
+  let L=[];rows.forEach((r,i)=>{if(!i)return;const nom=t(r[iN]);if(!nom)return;
+    if(nom===t(d.nombre)&&normCat(r[iC]||"")===d.categoria&&t(r[iM])===t(d.marca))L.push(i)});
+  if(L.length<2)return L.length?L[0]:-1;
+  /* varias piezas se llaman igual y son de la misma marca (p. ej. cuatro «Izuku Midoriya» de Bandai): se distinguen por el resto
+     de sus datos y, si aun así coinciden, por su orden, que es el mismo en la hoja y en la web */
+  const same=DATA.filter(x=>t(x.nombre)===t(d.nombre)&&x.categoria===d.categoria&&t(x.marca)===t(d.marca));
+  let S=same;
+  [["linea",x=>x.linea],["tipo",x=>x.tipo],["franquicia",x=>x.franquicia],["personajes",x=>x.personajes],["autores",x=>x.autores],["imagen",x=>x._img0||x.imagen],["lugar_firma",x=>x.lugarFirma]].forEach(([k,get])=>{
+    const j=ix(k);if(j<0||L.length<2)return;const v=t(get(d)),N=L.filter(i=>t(rows[i][j])===v);
+    if(N.length&&N.length<L.length){L=N;S=S.filter(x=>t(get(x))===v)}});
+  if(L.length===1)return L[0];
+  const k=S.indexOf(d);return k>=0&&S.length===L.length?L[k]:-2}
 const ED_FIELDS=[["categoria","Categoría"],["nombre","Nombre"],["franquicia","Franquicia"],["tipo","Tipo"],["marca","Marca / Editorial"],["linea","Línea / Formato"],
   ["personajes","Personajes"],["autores","Autores"],["precio","Precio de compra (€)"],["imagen","Imagen (enlace)"],["foto_firma","Foto propia de la firma"],["lugar_firma","Lugar de la firma"]];
 let ED={d:null};
