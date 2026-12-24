@@ -1542,6 +1542,7 @@ html{overscroll-behavior-y:contain}
 .td-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.td-t small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--cc) 70%,#fff)}
 .td-t b{font-family:var(--disp);font-size:18px;line-height:1.15;overflow-wrap:anywhere}.td-t span{font-family:var(--mono);font-size:11px;color:var(--muted)}.td-t em{font-style:normal;color:var(--gold-hi)}
 .td-ch{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s;margin-right:6px}.tcg-deck.open .td-ch{transform:rotate(225deg)}
+.td-lang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}.td-lang select{font:inherit;font-size:12.5px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text)}.tcg-deck:not(.open) .td-lang{display:none}
 .td-fix,.tcg-more{display:block;width:calc(100% - 24px);margin:0 12px 12px;padding:10px;border-radius:10px;border:1px dashed var(--gold);background:none;color:var(--gold-hi);font:inherit;font-size:12.5px;cursor:pointer}
 .tcg-more{grid-column:1/-1;width:100%;margin:0}
 @media (prefers-reduced-motion:reduce){.td-leads img,.td-ch{transition:none}}
@@ -5281,7 +5282,7 @@ function tcgDraw(){const bd=document.getElementById("tcgBinder");if(!bd)return;c
       h+=`<div class="tcg-deck${open?" open":""}" style="--cc:${TCG_COL[tcgColors(hd[0].c)[0]]||"#d4af37"}"><button type="button" class="td-head" data-d="${esc(n)}" aria-expanded="${open}">
           <span class="td-leads">${hd.map(i=>tcgImg(i.c)?`<img src="${esc(tcgImg(i.c))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:"").join("")}</span>
           <span class="td-t"><small>${esc(m&&m[1]?m[1]+(m[3]?" · "+m[3].replace(/[\[\]]/g,""):""):/deck/i.test(n)?"Mazo":"Caja / set")}</small><b>${esc(m&&m[1]?m[2]:n)}</b><span>${nc} ${nc===1?"carta":"cartas"}${nc!==G.length?` · ${G.length} distintas`:""}${tot?` · <em>${fmtE(tot)}</em>`:""}</span></span>
-          <i class="td-ch" aria-hidden="true"></i></button>${fx?`<button type="button" class="td-fix" data-fix="${esc(n)}">${fx.exact?"Contar las 51 cartas que trae el mazo":"Poner las copias de cada carta (el mazo trae 51)"}</button>`:""}</div>`;
+          <i class="td-ch" aria-hidden="true"></i></button>${fx?`<button type="button" class="td-fix" data-fix="${esc(n)}">${fx.exact?"Contar las 51 cartas que trae el mazo":"Poner las copias de cada carta (el mazo trae 51)"}</button>`:""}${OWNER?`<label class="td-lang">Idioma de estas cartas <select data-dl="${esc(n)}">${["Inglés","Japonés","Español","Francés","Chino","Coreano"].map(o=>`<option${o===(G[0].x.idioma||"Inglés")?" selected":""}>${o}</option>`).join("")}</select></label>`:""}</div>`;
       if(open){h+=cardsHTML(G);ord.push(...G)}});
     bd.innerHTML=h;TCGS.order=ord.map(i=>({k:i.k,row:i.x.row}));
     bd.querySelectorAll(".tcg-deck.open").forEach(t=>{const n=t.querySelector(".td-head").dataset.d,k=L.filter(i=>gOf(i)===n).length;let e=t.nextElementSibling;for(let j=0;j<k&&e;j++,e=e.nextElementSibling)e.dataset.g=n});
@@ -5291,6 +5292,7 @@ function tcgDraw(){const bd=document.getElementById("tcgBinder");if(!bd)return;c
         let e=tile.nextElementSibling;for(let j=0;j<G.length&&e;j++,e=e.nextElementSibling){e.dataset.g=n;wire(e)}}
       TCGS.order=[...bd.querySelectorAll(".tcg-card")].map(c=>({k:c.dataset.k,row:+c.dataset.row}))});
     bd.querySelectorAll(".td-fix").forEach(b=>b.onclick=()=>tcgDeckEdit(b.dataset.fix));
+    bd.querySelectorAll("select[data-dl]").forEach(sel=>sel.onchange=()=>tcgDeckLang(sel.dataset.dl,sel.value,sel));
     const mo=document.getElementById("tcgMore");if(mo)mo.onclick=()=>{TCGS.allLoose=true;tcgDraw()}}
   else bd.innerHTML=cardsHTML(L,grp);
   const wire=b=>{let lp=0,held=false;const row=()=>TCGS.rows.find(r=>r.row===+b.dataset.row&&(r.variante||r.codigo)===b.dataset.k);
@@ -5392,6 +5394,14 @@ function tcgDeckEdit(n){const f=TCGS.fix&&TCGS.fix[n];if(!f)return;let ov=docume
         if(r.cantidad!==q[j])data.push({range:`${TCG.sheet}!${colLetter(ci)}${x.row}`,values:[[q[j]]]})});
       if(data.length)await sheetsApi("/values:batchUpdate",{method:"POST",body:{valueInputOption:"USER_ENTERED",data}});
       close();toast(`Mazo guardado: ${q.reduce((a,b)=>a+b,0)} cartas ✓`);await renderTCG(true)}catch(err){toast("No se pudo guardar: "+err.message);btn.disabled=false;btn.textContent="Guardar"}}}
+/* idioma de todo un mazo o caja de una vez (las imágenes en japonés las trae la tarea nocturna) */
+async function tcgDeckLang(n,lang,sel){sel.disabled=true;
+  try{const rows=await sheetValues(TCG.sheet),H=(rows[0]||[]).map(h=>norm(h).trim()),ci=H.indexOf("idioma");if(ci<0)throw new Error("falta la columna idioma");
+    const fresh=tcgParse(rows),data=[];TCGS.rows.filter(x=>!x.wish&&x.notas===n).forEach(x=>{const r=fresh.find(r=>r.row===x.row&&r.variante===x.variante&&r.codigo===x.codigo);if(!r)throw new Error("la hoja ha cambiado, recarga");
+      if(r.idioma!==lang)data.push({range:`${TCG.sheet}!${colLetter(ci)}${x.row}`,values:[[lang]]})});
+    if(data.length)await sheetsApi("/values:batchUpdate",{method:"POST",body:{valueInputOption:"USER_ENTERED",data}});
+    toast(/^jap/i.test(lang)?"Idioma guardado ✓ · las imágenes en japonés llegan con la próxima actualización nocturna":"Idioma guardado ✓");await renderTCG(true)}
+  catch(err){toast("No se pudo guardar: "+err.message);sel.disabled=false}}
 async function tpSearch(){const box=document.getElementById("tpList"),msg=document.getElementById("tpMsg");document.getElementById("tpCards").innerHTML="";document.getElementById("tpFoot").hidden=true;TADD.prod=null;
   const P=await tcgProducts();if(!P.length){msg.textContent="No he podido cargar el catálogo de productos. Prueba otra vez en unos segundos.";return}
   const toks=norm(document.getElementById("tpQ").value).split(/\s+/).filter(Boolean),L=P.filter(p=>{const h=norm(p.name)+" "+norm(p.name).replace(/[^a-z0-9]/g,"");return toks.every(t=>h.includes(t)||h.includes(t.replace(/[^a-z0-9]/g,"")||t))});
