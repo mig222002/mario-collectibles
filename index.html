@@ -1553,7 +1553,8 @@ html{overscroll-behavior-y:contain}
   body.m-dock{--dockw:clamp(520px,39vw,780px)}
   body.m-dock .overlay{inset:var(--navh,64px) 0 0 auto;width:var(--dockw);padding:14px 14px 14px 0;background:none!important;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start}
   body.m-dock .modal,body.m-dock .overlay.has-nav .modal{width:100%;flex:1;min-height:0;max-height:none;border-radius:22px;border:1px solid var(--gold-deep);border-top:2px solid rgba(var(--ft),.85);box-shadow:0 0 0 1px rgba(var(--gold-rgb),.10),-34px 0 90px -18px #000,0 30px 80px -30px rgba(var(--ft),.45);transform:translateX(40px)}
-  body.m-dock .modal{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent}
+  body.m-dock .modal{scrollbar-width:none}
+  body.m-dock .modal::-webkit-scrollbar{display:none}
   body.m-dock .m-pager{bottom:26px}
   body.m-dock .m-visual{min-height:min(50vh,520px)}
   body.m-dock .m-visual img.main{max-height:min(54vh,600px)}
@@ -1586,7 +1587,9 @@ html{overscroll-behavior-y:contain}
   body:not(.m-dock) #overlay .modal{overflow:hidden;display:flex;flex-direction:column}
   body:not(.m-dock) #overlay .m-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);max-height:92vh}
   body:not(.m-dock) #overlay.has-nav .m-grid{max-height:calc(100vh - 110px)}
-  body:not(.m-dock) #overlay .m-info{overflow-y:auto;min-height:0;justify-content:safe center;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent;scrollbar-gutter:stable}
+  body:not(.m-dock) #overlay .m-info{overflow-y:auto;min-height:0;justify-content:safe center;overscroll-behavior:contain;scrollbar-width:none}
+  body:not(.m-dock) #overlay .m-info::-webkit-scrollbar{display:none}
+  body:not(.m-dock) #overlay .m-info::after{content:"";flex:none;position:sticky;bottom:-30px;height:30px;margin:0 -32px -30px;background:linear-gradient(180deg,transparent,rgba(20,20,24,.96));pointer-events:none}
   body:not(.m-dock) #overlay .modal.m-resize .m-info{overflow-y:hidden}
   body:not(.m-dock) #overlay .m-visual{min-height:min(360px,100%)}
   body:not(.m-dock) #overlay .m-info>*{flex-shrink:0}
